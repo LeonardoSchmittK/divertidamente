@@ -18,12 +18,16 @@ if sys.platform == 'win32':
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 
 from modelo_emocao import ModeloEmocao
+from gerador_lstm import GeradorLSTM
 
 app = Flask(__name__)
 CORS(app)
 
-EMOCOES_LIST = ['raiva', 'alegria', 'tristeza', 'nojinho', 'medo']
+EMOCOES_LIST = [
+    'raiva', 'alegria', 'tristeza', 'nojinho', 'medo', 'ansiedade'
+]
 modelos = {}
+geradores = {}
 
 # Tenta carregar todos os modelos já disponíveis
 for nome in EMOCOES_LIST:
@@ -34,6 +38,39 @@ for nome in EMOCOES_LIST:
         print(f"✅ Modelo '{nome}' carregado com sucesso!")
     except Exception as e:
         print(f"⏳ Modelo '{nome}' ainda não disponível: {e}")
+
+    try:
+        gerador = GeradorLSTM(nome)
+        gerador.carregar()
+        geradores[nome] = gerador
+        print(f"✅ Gerador LSTM '{nome}' carregado com sucesso!")
+    except FileNotFoundError as e:
+        print(f"⏳ Gerador LSTM '{nome}' ainda não treinado: {e}")
+
+
+def gerar_resposta_emocao(nome, pensamento):
+    """Gera uma fala com a LSTM e inclui a classificação quando disponível."""
+    gerador = geradores.get(nome)
+    if gerador is None:
+        raise FileNotFoundError(
+            f"Gerador da emoção '{nome}' não treinado. "
+            f"Execute: python treinar.py {nome}"
+        )
+
+    modelo = modelos.get(nome)
+    if modelo:
+        tag, confianca = modelo.classificar(pensamento)
+    else:
+        tag, confianca = 'geracao_lstm', 0.0
+
+    texto = (
+        modelo.responder_intencao(tag)
+        if modelo and tag == 'saudacao' else None
+    )
+    if texto is None:
+        texto = gerador.gerar(pensamento, intencao=tag)
+    return texto, tag, confianca, modelo is not None
+
 
 @app.route('/api/pensamento/emocao/<nome>', methods=['POST'])
 def processar_emocao_individual(nome):
@@ -52,30 +89,23 @@ def processar_emocao_individual(nome):
     if not pensamento:
         return jsonify({'error': 'Pensamento vazio'}), 400
 
-    if nome in modelos:
-        resposta, tag, confianca = modelos[nome].prever(pensamento)
+    try:
+        resposta, tag, confianca, treinado = gerar_resposta_emocao(
+            nome, pensamento
+        )
+    except FileNotFoundError as erro:
         return jsonify({
+            'error': str(erro),
             'emocao': nome,
-            'texto': resposta,
-            'tag': tag,
-            'confianca': float(confianca),
-            'treinado': True
-        })
-    else:
-        # Placeholder enquanto o colega responsável não treina
-        placeholders = {
-            'alegria': 'Ei, não desanima! Vamos focar nas coisas boas e encontrar uma saída alegre pra isso! ✨',
-            'tristeza': 'Eu entendo como você se sente... o peito fica apertado e parece que nada faz sentido... 💧',
-            'nojinho': 'Ai, por favor né? Essa atitude não combina nada com o Lucas. Melhore! 💅',
-            'medo': 'AI MEU DEUS! Respira fundo! E se isso for perigoso demais?! Tem certeza?! ⚡'
-        }
-        return jsonify({
-            'emocao': nome,
-            'texto': f"[{nome.upper()} - Aguardando treino do colega]: {placeholders.get(nome, '...')}",
-            'tag': 'em_desenvolvimento',
-            'confianca': 0.0,
-            'treinado': False
-        })
+        }), 503
+
+    return jsonify({
+        'emocao': nome,
+        'texto': resposta,
+        'tag': tag,
+        'confianca': float(confianca),
+        'treinado': treinado,
+    })
 
 def listar_emocoes():
     """Retorna o status dos modelos treinados."""
@@ -96,26 +126,18 @@ def processar_pensamento():
     respostas = {}
 
     for nome in EMOCOES_LIST:
-        if nome in modelos:
-            resposta, tag, confianca = modelos[nome].prever(pensamento)
-            respostas[nome] = {
-                'texto': resposta,
-                'tag': tag,
-                'confianca': float(confianca)
-            }
-        else:
-            # Resposta temporária enquanto o colega não finaliza o treino
-            placeholders = {
-                'alegria': 'Não desanime! Vai dar tudo certo se a gente mantiver o otimismo!',
-                'tristeza': 'Eu sinto muito por isso... é realmente difícil aguentar às vezes.',
-                'nojinho': 'Sério? Mas que ideia mais sem noção...',
-                'medo': 'Ai caramba, tem certeza disso? E se der tudo errado?!'
-            }
-            respostas[nome] = {
-                'texto': f"[{nome.upper()} - Aguardando treino do integrante]: {placeholders.get(nome, '...')}",
-                'tag': 'pendente',
-                'confianca': 0.0
-            }
+        try:
+            resposta, tag, confianca, _ = gerar_resposta_emocao(
+                nome, pensamento
+            )
+        except FileNotFoundError as erro:
+            return jsonify({'error': str(erro)}), 503
+
+        respostas[nome] = {
+            'texto': resposta,
+            'tag': tag,
+            'confianca': float(confianca),
+        }
 
     return jsonify({
         'pensamento': pensamento,

@@ -48,6 +48,8 @@ front/dist-ssr/
 *.pt
 *.pth
 *.onnx
+emocoes/*/vocabulario_gerador_*.json
+fluxo_ia.svg
 
 # Logs e checkpoints do TensorFlow / Treinamento
 checkpoint
@@ -75,3 +77,6 @@ logs/
 Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+tutorial.md
+!tutorial.md

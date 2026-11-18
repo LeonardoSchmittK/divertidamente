@@ -20,8 +20,9 @@ if sys.platform == 'win32':
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 
 from modelo_emocao import ModeloEmocao
+from gerador_lstm import GeradorLSTM
 
-EMOCOES_VALIDAS = ['raiva', 'medo', 'alegria', 'tristeza', 'nojinho']
+EMOCOES_VALIDAS = ['raiva', 'medo', 'alegria', 'tristeza', 'nojinho','ansiedade']
 
 
 def main():
@@ -33,9 +34,23 @@ def main():
     emocao = sys.argv[1].lower()
 
     if emocao == 'todas':
-        # Atalho para treinar todas de uma vez
+        treinadas = 0
         for e in EMOCOES_VALIDAS:
+            arquivos = (
+                os.path.join('emocoes', e, 'dados_treino.json'),
+                os.path.join('emocoes', e, 'dados_respostas.json'),
+            )
+            if not all(os.path.isfile(caminho) for caminho in arquivos):
+                print(
+                    f"⚠️  Dados de treino incompletos para '{e}'; "
+                    'emoção ignorada.'
+                )
+                continue
             _treinar_emocao(e, _parse_epochs())
+            treinadas += 1
+        if not treinadas:
+            print("❌ Nenhuma emoção tem todos os arquivos de treino necessários.")
+            sys.exit(1)
         return
 
     if emocao not in EMOCOES_VALIDAS:
@@ -57,10 +72,16 @@ def _parse_epochs():
 
 
 def _treinar_emocao(emocao, epochs):
-    """Treina e salva o modelo de uma emoção."""
+    """Treina o classificador e o gerador LSTM da emoção."""
+    gerador = GeradorLSTM(emocao)
+    gerador.carregar_dados()
+
     modelo = ModeloEmocao(emocao)
     modelo.treinar(epochs=epochs)
     modelo.salvar()
+
+    gerador.treinar(epochs=epochs)
+    gerador.salvar()
 
     print(f"\n🎉 Treinamento da emoção '{emocao.upper()}' concluído!")
     print(f"   Teste com: python chatbot.py --emocao {emocao}\n")

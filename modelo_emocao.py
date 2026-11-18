@@ -174,25 +174,41 @@ class ModeloEmocao:
         Returns:
             Tupla (resposta, tag, confianca).
         """
+        tag, confianca = self.classificar(texto)
+
+        # Se a confiança for muito baixa, usa resposta padrão
+        if confianca < 0.25:
+            return self._resposta_padrao(), tag, confianca
+
+        resposta = self.responder_intencao(tag)
+        if resposta is not None:
+            return resposta, tag, confianca
+
+        return self._resposta_padrao(), tag, confianca
+
+    def responder_intencao(self, tag):
+        """Escolhe uma resposta cadastrada, ignorando textos provisórios."""
+        for intencao in self.dados_treino['intencoes']:
+            if intencao['tag'] == tag:
+                respostas = [
+                    resposta for resposta in intencao['respostas']
+                    if 'PREENCHA:' not in resposta
+                ]
+                if not respostas:
+                    return None
+                resposta = random.choice(respostas)
+                return self._inserir_conhecimento(resposta)
+        return None
+
+    def classificar(self, texto):
+        """Retorna somente a intenção prevista e sua confiança."""
         bow = texto_para_bow(texto, self.vocabulario)
         resultado = self.modelo.predict(np.array([bow]), verbose=0)[0]
 
         idx = np.argmax(resultado)
         confianca = float(resultado[idx])
         tag = self.tags[idx]
-
-        # Se a confiança for muito baixa, usa resposta padrão
-        if confianca < 0.25:
-            return self._resposta_padrao(), tag, confianca
-
-        # Busca resposta na intenção correspondente
-        for intencao in self.dados_treino['intencoes']:
-            if intencao['tag'] == tag:
-                resposta = random.choice(intencao['respostas'])
-                resposta = self._inserir_conhecimento(resposta)
-                return resposta, tag, confianca
-
-        return self._resposta_padrao(), tag, confianca
+        return tag, confianca
 
     def _resposta_padrao(self):
         """Retorna resposta genérica quando a confiança é baixa."""

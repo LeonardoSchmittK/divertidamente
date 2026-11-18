@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import './App.css';
 
-// 5 Emoções distribuídas geometricamente em volta do centro
-// Raio circular / elíptico: alegria (topo), tristeza (topo-esq), raiva (baixo-esq), medo (baixo-dir), nojinho (topo-dir)
+// Emoções distribuídas geometricamente em volta do centro
 const EMOCOES = [
   {
     id: 'alegria',
@@ -53,6 +52,16 @@ const EMOCOES = [
     flutuarAnim: 'flutuar-5',
     delayMin: 1400,
     delayMax: 2200
+  },
+  {
+    id: 'ansiedade',
+    nome: 'Ansiedade',
+    cor: '#e87522',
+    icone: '/emocoes/ansiedade.png',
+    posicao: 'center-left',
+    flutuarAnim: 'flutuar-6',
+    delayMin: 1000,
+    delayMax: 1600
   }
 ];
 
@@ -121,24 +130,16 @@ export default function App() {
           body: JSON.stringify({ pensamento: texto })
         });
 
-        if (res.ok) {
-          const dados = await res.json();
-          textoResposta = dados.texto;
-        } else {
-          throw new Error('API offline');
+        const dados = await res.json();
+        if (!res.ok) {
+          throw new Error(dados.error || 'Não foi possível gerar uma resposta.');
         }
-      } catch {
-        // Fallback para demonstração sem backend ativo
-        const fallback = {
-          raiva: texto.toLowerCase().includes('pular') || texto.toLowerCase().includes('desistir')
-            ? 'Pular?! Desistir?! TÁ MALUCO?! Levanta essa cabeça e enfrenta! Tu já passou no vestibular de primeira, esqueceu?!'
-            : 'Para de moleza e resolve isso logo!',
-          alegria: 'Não desanima! Vamos ver o lado positivo e encontrar uma saída legal!',
-          tristeza: 'Eu entendo você... às vezes tudo parece pesado e sem sentido.',
-          nojinho: 'Sério mesmo? Mas que pensamento mais sem graça e de mau gosto.',
-          medo: 'AI NÃO! E se der tudo errado?! Cuidado, pensa bem antes de fazer isso!'
-        };
-        textoResposta = fallback[emo.id] || '...';
+        textoResposta = dados.texto;
+      } catch (erro) {
+        const mensagem = erro instanceof TypeError
+          ? 'Servidor local indisponível. Inicie o backend e confira se a emoção foi treinada.'
+          : erro.message || 'Não foi possível gerar uma resposta.';
+        textoResposta = `⚠️ ${mensagem}`;
       }
 
       // Atualiza o estado circular

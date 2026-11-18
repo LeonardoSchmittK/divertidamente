@@ -364,6 +364,10 @@
   animation: flutuacao5 10s ease-in-out infinite alternate;
 }
 
+.flutuar-6 {
+  animation: flutuacao6 8s ease-in-out infinite alternate;
+}
+
 /* Pequenas translações e oscilações orgânicas diferentes para cada um */
 @keyframes flutuacao1 {
   0% { transform: translate(-50%, 0px); }
@@ -393,6 +397,12 @@
   0% { transform: translate(0px, 0px); }
   50% { transform: translate(10px, -8px); }
   100% { transform: translate(-8px, 12px); }
+}
+
+@keyframes flutuacao6 {
+  0% { transform: translate(0px, 0px); }
+  50% { transform: translate(8px, -10px); }
+  100% { transform: translate(-6px, 8px); }
 }
 
 .bot-avatar-wrap {
@@ -478,6 +488,14 @@
   flex-direction: row;
 }
 
+/* 6. ANSIEDADE (Lateral Esquerda) */
+.node-center-left {
+  top: 50%;
+  left: 3%;
+  flex-direction: row;
+  transform: translateY(-50%);
+}
+
 /* BALÃO DE FALA ULTRA MINIMALISTA */
 .fala-balao {
   background: #ffffff;
@@ -499,7 +517,8 @@
 }
 
 .node-top-left .fala-balao,
-.node-bottom-left .fala-balao {
+.node-bottom-left .fala-balao,
+.node-center-left .fala-balao {
   margin-left: 14px;
 }
 
@@ -561,6 +580,7 @@
   .node-top-left { left: 5%; top: 12%; }
   .node-bottom-right { right: 5%; bottom: 12%; }
   .node-bottom-left { left: 5%; bottom: 12%; }
+  .node-center-left { left: 2%; }
   .fala-balao { max-width: 180px; font-size: 0.8rem; }
   .bot-avatar { width: 54px; height: 54px; }
 }

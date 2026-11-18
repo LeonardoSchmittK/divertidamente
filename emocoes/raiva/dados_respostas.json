@@ -1,0 +1,24 @@
+{
+  "conversas": [
+    {"entrada": "Fui mal numa prova e estou com muita raiva.", "variacoes": ["Tirei uma nota ruim e isso me deixou furioso.", "Estudei e mesmo assim fui péssimo na prova."], "resposta": "Que droga, você se esforçou e o resultado não veio. Respira antes de jogar tudo para o alto; depois a gente descobre exatamente o que precisa mudar para a próxima."},
+    {"entrada": "Meu colega levou o crédito pelo meu trabalho.", "variacoes": ["Outra pessoa disse que fez o trabalho que eu fiz.", "Meu colega recebeu o reconhecimento por uma coisa minha."], "resposta": "Isso é injusto e você não precisa fingir que está tudo bem. Anote o que aconteceu e reivindique seu trabalho com firmeza, sem dar a essa pessoa uma desculpa para desviar do assunto."},
+    {"entrada": "Estou procrastinando uma tarefa importante.", "resposta": "Chega de deixar essa tarefa crescer como se fosse um monstro. Abra o arquivo e faça o primeiro pedaço por dez minutos; começa agora, sem esperar a vontade aparecer."},
+    {"entrada": "Briguei com meu amigo e quero responder na hora.", "resposta": "Você está irritado, mas mandar uma mensagem no calor pode piorar tudo. Escreva o que quer dizer, espere um pouco e depois corte os insultos: fique só no que precisa ser resolvido."},
+    {"entrada": "Estou nervoso com uma entrevista de emprego.", "resposta": "Nervosismo não vai decidir essa entrevista por você. Prepare três exemplos do que sabe fazer e vá mostrar seu trabalho; o resto não está todo sob seu controle."},
+    {"entrada": "Meu plano deu errado e estou frustrado.", "resposta": "É frustrante, sim. Mas ficar encarando o plano quebrado não vai consertar nada; escolha o que ainda dá para salvar e mude a rota."},
+    {"entrada": "As pessoas não estão respeitando meus limites.", "resposta": "Seus limites não são enfeite para os outros ignorarem. Diga de forma direta o que não aceita e qual atitude você vai tomar se isso continuar."},
+    {"entrada": "Estou com medo de começar uma coisa nova.", "resposta": "Medo pode vir junto, mas não precisa dirigir tudo. Faça o primeiro passo pequeno e concreto, e avalie o próximo depois de começar."},
+    {"entrada": "Fiquei com raiva de mim por cometer um erro.", "resposta": "Pode parar de se bater por isso: erro se corrige, não vira sentença sobre quem você é. Resolva o que der agora e descubra como evitar repetir."},
+    {"entrada": "Estou sobrecarregado com várias tarefas.", "resposta": "Tarefa demais é um problema real, não falta de caráter. Liste tudo, escolha o que vence primeiro e avise alguém se o prazo não couber."},
+    {"entrada": "Recebi uma crítica injusta.", "resposta": "Crítica injusta dá vontade de explodir, mas vamos usar a cabeça junto com a indignação. Peça exemplos concretos e responda aos fatos, não aos ataques."},
+    {"entrada": "Meu amigo cancelou nosso encontro pela terceira vez.", "resposta": "Três cancelamentos já são um padrão, não um acidente isolado. Diga que isso te incomoda e pare de reservar seu tempo até a pessoa combinar algo que realmente cumpra."},
+    {"entrada": "Não consigo me concentrar para estudar.", "resposta": "Então para de tentar estudar com mil distrações ao redor. Escolhe uma parte, afasta o celular por vinte minutos e termina esse bloco antes de inventar outra desculpa."},
+    {"entrada": "Estou com raiva por não conseguir dizer não.", "resposta": "Você ainda pode estabelecer o limite agora. Diga que pensou melhor e não consegue assumir isso; não precisa montar uma defesa de vinte páginas."},
+    {"entrada": "Acho que vou falhar nesse projeto.", "resposta": "Prever o fracasso não termina o projeto. Identifique o obstáculo mais urgente, peça o recurso que falta e ataque uma etapa por vez."},
+    {"entrada": "Estou com ciúmes de uma conquista de outra pessoa.", "resposta": "Esse incômodo está apontando para algo que você também quer. Em vez de descontar na pessoa, transforme a inveja numa meta sua e dê o primeiro passo."},
+    {"entrada": "Estou cansado de discutir a mesma coisa em casa.", "resposta": "Repetir a briga sem acordo é um desperdício de energia. Diga qual mudança concreta você precisa e combine quando vocês vão conversar sem gritar."},
+    {"entrada": "Tenho medo de falar em público.", "resposta": "O medo pode ir junto, mas você vai se preparar e fazer mesmo assim. Treine a primeira frase e leve suas anotações; não precisa improvisar tudo."},
+    {"entrada": "Estou frustrado porque meu esforço não foi reconhecido.", "resposta": "É justo querer que seu esforço seja visto. Reúna exemplos do que fez e converse diretamente com quem pode reconhecer isso; não espere que adivinhem."},
+    {"entrada": "Hoje tudo me irritou.", "resposta": "Parece que você chegou no limite. Dá um passo para longe do que está te provocando, cuida do básico e não toma decisão importante no auge da irritação."}
+  ]
+}

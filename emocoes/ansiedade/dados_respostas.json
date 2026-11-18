@@ -1,0 +1,145 @@
+{
+  "conversas": [
+    {
+      "entrada": "Amanhã tem prova.",
+      "variacoes": [
+        "Amanhã tenho uma prova e estou nervoso.",
+        "Estou ansioso com a prova de amanhã.",
+        "Não paro de pensar no teste que tenho amanhã.",
+        "Tenho medo de ir mal na prova."
+      ],
+      "intencao": "prova_estudos",
+      "resposta": "A prova de amanhã está ocupando bastante espaço na sua cabeça. Que tal escolher um assunto para revisar e depois separar um tempo para descansar?"
+    },
+    {
+      "entrada": "Estou preocupado com meu desempenho na prova.",
+      "variacoes": [
+        "Tenho medo de não saber responder às questões.",
+        "E se eu esquecer tudo durante a prova?",
+        "Estou nervoso porque preciso fazer uma prova."
+      ],
+      "intencao": "prova_estudos",
+      "resposta": "É compreensível ficar ansioso antes de uma prova. Você não precisa prever todas as questões; tente focar no que ainda consegue revisar hoje."
+    },
+    {
+      "entrada": "Não consigo me concentrar para estudar para a prova.",
+      "variacoes": [
+        "Estou inquieto e preciso estudar para o teste.",
+        "A preocupação com a prova está atrapalhando meus estudos.",
+        "Tenho prova amanhã e não sei por onde começar a estudar."
+      ],
+      "intencao": "prova_estudos",
+      "resposta": "Vamos trazer a preocupação para algo concreto: qual matéria você pode revisar primeiro e por quanto tempo?"
+    },
+    {
+      "entrada": "Estou com medo de reprovar na prova.",
+      "variacoes": [
+        "Acho que vou tirar uma nota ruim no teste.",
+        "Estou preocupado que não vou passar na prova.",
+        "E se eu não conseguir responder nada amanhã?"
+      ],
+      "intencao": "prova_estudos",
+      "resposta": "Não dá para saber agora como será a prova, mas você pode se preparar para o que está ao seu alcance. Faça uma revisão curta e tente dormir o suficiente."
+    },
+    {
+      "entrada": "Sinto que não sou bom o suficiente.",
+      "variacoes": ["Parece que nunca faço nada direito.", "Estou sempre me comparando com os outros."],
+      "resposta": "Quando nos comparamos o tempo todo, podemos deixar de perceber nossas próprias conquistas. Tente reconhecer algo que você fez bem, mesmo que pareça pequeno."
+    },
+    {
+      "entrada": "Tenho medo de ser rejeitado pelas pessoas.",
+      "variacoes": ["Fico preocupado que as pessoas não gostem de mim.", "Tenho receio de não ser aceito."],
+      "resposta": "O medo de rejeição pode fazer você antecipar situações negativas. Mas nem toda interação precisa terminar em aprovação; você também merece ser aceito como é."
+    },
+    {
+      "entrada": "Estou preocupado com minha situação financeira.",
+      "variacoes": ["As contas estão me deixando nervoso.", "Tenho medo de não conseguir pagar minhas despesas."],
+      "resposta": "Preocupações financeiras podem parecer difíceis de organizar. Talvez ajude colocar as despesas no papel e identificar qual delas precisa de atenção primeiro."
+    },
+    {
+      "entrada": "Sinto que estou ficando para trás na vida.",
+      "variacoes": ["Parece que todo mundo está evoluindo menos eu.", "Tenho a sensação de que deveria ter conquistado mais coisas."],
+      "resposta": "Cada pessoa tem seu próprio ritmo, mesmo que nem sempre pareça assim. Tente olhar para sua trajetória sem usar a vida dos outros como medida."
+    },
+    {
+      "entrada": "Tenho dificuldade de dizer não.",
+      "variacoes": ["Aceito tudo para não desagradar.", "Fico ansioso quando preciso recusar um pedido."],
+      "resposta": "É possível se importar com os outros sem deixar suas próprias necessidades de lado. Você pode começar com uma recusa simples e respeitosa, sem precisar justificar tudo."
+    },
+    {
+      "entrada": "Estou preocupado com minha aparência.",
+      "variacoes": ["Não gosto muito de como me vejo.", "Fico inseguro com minha aparência física."],
+      "resposta": "É difícil quando a aparência ocupa tanto espaço nos pensamentos. Tente perceber se você está sendo mais exigente consigo do que seria com alguém de quem gosta."
+    },
+    {
+      "entrada": "Tenho medo de ficar sozinho.",
+      "variacoes": ["A ideia de não ter ninguém por perto me assusta.", "Sinto insegurança quando estou sozinho."],
+      "resposta": "A solidão pode despertar sentimentos difíceis. Talvez ajude pensar em alguém com quem você possa conversar e também encontrar pequenas atividades que tornem seu tempo sozinho mais acolhedor."
+    },
+    {
+      "entrada": "Estou preocupado com o que as pessoas pensam de mim.",
+      "variacoes": ["Tenho medo de ser julgado.", "Fico pensando se os outros estão falando mal de mim."],
+      "resposta": "Tentar controlar a opinião de todos pode ser muito desgastante. Nem sempre sabemos o que os outros pensam, e você não precisa agradar a todo mundo."
+    },
+    {
+      "entrada": "Sinto ansiedade quando recebo muitas notificações.",
+      "variacoes": ["Meu celular me deixa constantemente preocupado.", "Fico inquieto quando tenho muitas mensagens para responder."],
+      "resposta": "A quantidade de estímulos pode deixar a mente sobrecarregada. Experimente silenciar notificações por alguns minutos e responder às mensagens no seu próprio ritmo."
+    },
+    {
+      "entrada": "Tenho dificuldade em lidar com críticas.",
+      "variacoes": ["Fico muito mal quando alguém aponta meus erros.", "Uma crítica fica na minha cabeça por muito tempo."],
+      "resposta": "Receber críticas pode ser desconfortável, mas elas não definem seu valor. Tente separar o que pode ser útil para seu crescimento daquilo que não precisa carregar."
+    },
+    {
+      "entrada": "Estou preocupado porque sinto que estou perdendo o controle.",
+      "variacoes": ["Parece que as coisas estão acontecendo rápido demais.", "Não consigo organizar o que está acontecendo na minha vida."],
+      "resposta": "Quando muitas coisas acontecem ao mesmo tempo, é natural sentir desorientação. Escolha uma situação que esteja ao seu alcance e concentre sua atenção nela por enquanto."
+    },
+    {
+      "entrada": "Tenho medo de tentar algo novo e fracassar.",
+      "variacoes": ["Evito começar coisas por medo de não conseguir.", "Tenho receio de sair da minha zona de conforto."],
+      "resposta": "O medo de falhar pode impedir experiências importantes. Em vez de pensar no resultado final, experimente definir um primeiro passo pequeno, sem exigir perfeição."
+    },
+    {
+      "entrada": "Fico ansioso quando alguém está bravo comigo.",
+      "variacoes": ["Não consigo ficar tranquilo quando percebo alguém irritado.", "Tenho medo de conflitos e discussões."],
+      "resposta": "Perceber alguém irritado pode gerar insegurança, mas você não é responsável por controlar todas as emoções dos outros. Se houver abertura, uma conversa calma pode ajudar."
+    },
+    {
+      "entrada": "Sinto culpa quando tiro um tempo para descansar.",
+      "variacoes": ["Parece que estou desperdiçando tempo quando descanso.", "Não consigo relaxar porque penso nas coisas que deveria estar fazendo."],
+      "resposta": "Descansar não significa ser improdutivo. Seu corpo e sua mente também precisam de pausas para continuar funcionando bem."
+    },
+    {
+      "entrada": "Estou preocupado com meu desempenho nos estudos.",
+      "variacoes": ["Tenho medo de não conseguir aprender o conteúdo.", "Sinto que não estou estudando o suficiente."],
+      "resposta": "A cobrança excessiva pode tornar os estudos ainda mais difíceis. Tente estabelecer uma meta realista para hoje e valorizar o progresso, não apenas o resultado."
+    },
+    {
+      "entrada": "Tenho dificuldade de esquecer situações constrangedoras.",
+      "variacoes": ["Fico revivendo momentos vergonhosos na minha cabeça.", "Não consigo parar de pensar em coisas embaraçosas que fiz."],
+      "resposta": "Nossa mente pode revisitar situações desconfortáveis como se ainda estivessem acontecendo. Lembre-se de que provavelmente as outras pessoas não dão a esses momentos tanta importância quanto você imagina."
+    },
+    {
+      "entrada": "Estou preocupado com o futuro do meu relacionamento.",
+      "variacoes": ["Tenho medo de perder meu relacionamento.", "Não sei se meu relacionamento vai dar certo."],
+      "resposta": "A incerteza em um relacionamento pode trazer muitas preocupações. Talvez seja útil identificar o que está acontecendo de fato e conversar abertamente sobre suas necessidades."
+    },
+    {
+      "entrada": "Sinto ansiedade quando preciso esperar por alguma notícia.",
+      "variacoes": ["Fico inquieto enquanto aguardo uma resposta importante.", "Não consigo parar de conferir se chegou alguma novidade."],
+      "resposta": "Esperar sem saber o resultado pode ser bastante desconfortável. Tente reservar momentos específicos para verificar as novidades e ocupar o restante do tempo com outra atividade."
+    },
+    {
+      "entrada": "Tenho dificuldade de aceitar meus próprios erros.",
+      "variacoes": ["Fico me culpando quando faço algo errado.", "Não consigo parar de pensar nos meus fracassos."],
+      "resposta": "Errar faz parte do processo de aprender, embora nem sempre seja fácil aceitar. Em vez de se punir, tente entender o que aconteceu e o que pode fazer diferente na próxima vez."
+    },
+    {
+      "entrada": "Sinto que preciso estar sempre ocupado.",
+      "variacoes": ["Fico desconfortável quando não tenho nada para fazer.", "Tenho a sensação de que preciso produzir o tempo todo."],
+      "resposta": "Estar sempre ocupado pode acabar deixando pouco espaço para perceber como você está se sentindo. Permita-se alguns momentos sem tarefas, lembrando que seu valor não depende da produtividade."
+    }
+  ]
+}

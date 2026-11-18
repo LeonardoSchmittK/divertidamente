@@ -23,11 +23,13 @@ if sys.platform == 'win32':
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 
 from modelo_emocao import ModeloEmocao
+from gerador_lstm import GeradorLSTM
 
 # Configuração visual de cada emoção
 EMOCOES = {
     'raiva':    {'emoji': '😡', 'cor': '\033[91m', 'nome': 'RAIVA'},
     'medo':     {'emoji': '😨', 'cor': '\033[95m', 'nome': 'MEDO'},
+    'ansiedade': {'emoji': '😰', 'cor': '\033[33m', 'nome': 'ANSIEDADE'},
     'alegria':  {'emoji': '😄', 'cor': '\033[93m', 'nome': 'ALEGRIA'},
     'tristeza': {'emoji': '😢', 'cor': '\033[94m', 'nome': 'TRISTEZA'},
     'nojinho':  {'emoji': '🤢', 'cor': '\033[92m', 'nome': 'NOJINHO'},
@@ -74,9 +76,10 @@ def carregar_emocoes(filtro=None):
         filtro: lista de nomes de emoção para carregar, ou None para todas.
 
     Returns:
-        Dict {nome: ModeloEmocao} dos modelos carregados com sucesso.
+        Dicionários de classificadores e geradores carregados.
     """
     modelos = {}
+    geradores = {}
     lista = filtro if filtro else list(EMOCOES.keys())
 
     for emocao in lista:
@@ -86,19 +89,21 @@ def carregar_emocoes(filtro=None):
         try:
             modelo = ModeloEmocao(emocao)
             modelo.carregar()
+            gerador = GeradorLSTM(emocao)
+            gerador.carregar()
             modelos[emocao] = modelo
+            geradores[emocao] = gerador
             info = EMOCOES[emocao]
             print(f"  ✅ {info['emoji']} {info['nome']} carregada!")
-        except FileNotFoundError:
+        except FileNotFoundError as erro:
             print(
-                f"  ⚠️  {emocao.capitalize()} ainda não treinada "
-                f"(treine com: python treinar.py {emocao})"
+                f"  ⚠️  {emocao.capitalize()} ainda não está pronta: {erro}"
             )
 
-    return modelos
+    return modelos, geradores
 
 
-def chat_loop(modelos, debug=False):
+def chat_loop(modelos, geradores, debug=False):
     """Loop principal de interação com o usuário."""
     while True:
         try:
@@ -117,7 +122,15 @@ def chat_loop(modelos, debug=False):
 
         for emocao, modelo in modelos.items():
             info = EMOCOES[emocao]
-            resposta, tag, confianca = modelo.prever(pensamento)
+            tag, confianca = modelo.classificar(pensamento)
+            resposta = (
+                modelo.responder_intencao(tag)
+                if tag == 'saudacao' else None
+            )
+            if resposta is None:
+                resposta = geradores[emocao].gerar(
+                    pensamento, intencao=tag
+                )
 
             linha = f"  {info['cor']}{info['emoji']} {info['nome']}: {resposta}{RESET}"
             print(linha)
@@ -145,7 +158,7 @@ def main():
     print("🔄 Carregando emoções...\n")
 
     filtro = [args.emocao.lower()] if args.emocao else None
-    modelos = carregar_emocoes(filtro)
+    modelos, geradores = carregar_emocoes(filtro)
 
     if not modelos:
         print("\n❌ Nenhuma emoção treinada encontrada!")
@@ -154,7 +167,7 @@ def main():
         sys.exit(1)
 
     exibir_base_conhecimento()
-    chat_loop(modelos, debug=args.debug)
+    chat_loop(modelos, geradores, debug=args.debug)
 
 
 if __name__ == '__main__':
