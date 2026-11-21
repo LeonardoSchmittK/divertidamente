@@ -60,6 +60,19 @@ class DadosMedoTests(unittest.TestCase):
             for variacao in conversa.get('variacoes', []):
                 self.assertTrue(variacao.strip())
 
+    def test_entradas_e_variacoes_sem_duplicatas(self):
+        frases = []
+        for conversa in self.respostas['conversas']:
+            frases.append(conversa['entrada'])
+            frases.extend(conversa.get('variacoes', []))
+
+        duplicadas = [
+            frase
+            for frase, quantidade in Counter(frases).items()
+            if quantidade > 1
+        ]
+        self.assertEqual(duplicadas, [])
+
     def test_minimo_de_pares_para_o_gerador(self):
         pares = sum(
             1 + len(conversa.get('variacoes', []))
