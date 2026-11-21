@@ -73,6 +73,16 @@ class GeradorLSTMTests(unittest.TestCase):
         np.testing.assert_array_equal(entrada_prova, [[1, 3, 4, 5, 0]])
         np.testing.assert_array_equal(entrada_social, [[1, 2, 5, 0, 0]])
 
+    def test_formata_capitaliza_inicio_das_frases(self):
+        self.assertEqual(
+            GeradorLSTM._formatar(['olá', '.', 'tudo', 'bem', '?']),
+            'Olá. Tudo bem?',
+        )
+        self.assertEqual(
+            GeradorLSTM._formatar(['tudo', 'bem']),
+            'Tudo bem.',
+        )
+
     def test_resposta_da_intencao_ignora_placeholder(self):
         modelo = ModeloEmocao('ansiedade')
         modelo.dados_treino = {

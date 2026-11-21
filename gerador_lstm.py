@@ -353,7 +353,11 @@ class GeradorLSTM:
         texto = ' '.join(tokens)
         texto = re.sub(r'\s+([.,!?;:])', r'\1', texto).strip()
         if texto:
-            texto = texto[0].upper() + texto[1:]
+            texto = re.sub(
+                r'(^|[.!?]\s+)(\w)',
+                lambda match: match.group(1) + match.group(2).upper(),
+                texto,
+            )
             if texto[-1] not in '.!?':
                 texto += '.'
         return texto
