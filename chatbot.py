@@ -22,7 +22,7 @@ if sys.platform == 'win32':
 # Suprime avisos verbosos do TensorFlow
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 
-from modelo_emocao import ModeloEmocao
+from modelo_emocao import ModeloEmocao, INTENCOES_SIMPLES
 from gerador_lstm import GeradorLSTM
 
 # Configuração visual de cada emoção
@@ -125,7 +125,7 @@ def chat_loop(modelos, geradores, debug=False):
             tag, confianca = modelo.classificar(pensamento)
             resposta = (
                 modelo.responder_intencao(tag)
-                if tag == 'saudacao' else None
+                if tag in INTENCOES_SIMPLES else None
             )
             if resposta is None:
                 resposta = geradores[emocao].gerar(

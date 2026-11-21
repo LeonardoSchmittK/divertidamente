@@ -17,7 +17,7 @@ if sys.platform == 'win32':
 
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 
-from modelo_emocao import ModeloEmocao
+from modelo_emocao import ModeloEmocao, INTENCOES_SIMPLES
 from gerador_lstm import GeradorLSTM
 
 app = Flask(__name__)
@@ -65,7 +65,7 @@ def gerar_resposta_emocao(nome, pensamento):
 
     texto = (
         modelo.responder_intencao(tag)
-        if modelo and tag == 'saudacao' else None
+        if modelo and tag in INTENCOES_SIMPLES else None
     )
     if texto is None:
         texto = gerador.gerar(pensamento, intencao=tag)

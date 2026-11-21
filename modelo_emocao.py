@@ -29,6 +29,9 @@ from preprocessamento import (
 if sys.platform == 'win32':
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
+# Intenções curtas que usam respostas cadastradas em vez da LSTM.
+INTENCOES_SIMPLES = ('saudacao', 'despedida', 'nao_entendi')
+
 
 class ModeloEmocao:
     """Modelo de classificação de intenção para uma emoção específica."""
