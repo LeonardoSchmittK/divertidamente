@@ -1,0 +1,72 @@
+import json
+import unittest
+from collections import Counter
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+PASTA_MEDO = RAIZ / 'emocoes' / 'medo'
+INTENCOES_SIMPLES = {'saudacao', 'despedida', 'nao_entendi'}
+
+
+def carregar(nome):
+    with open(PASTA_MEDO / nome, encoding='utf-8') as arquivo:
+        return json.load(arquivo)
+
+
+class DadosMedoTests(unittest.TestCase):
+    def setUp(self):
+        self.treino = carregar('dados_treino.json')
+        self.respostas = carregar('dados_respostas.json')
+
+    def test_tags_e_padroes_sem_duplicatas(self):
+        tags = [intencao['tag'] for intencao in self.treino['intencoes']]
+        self.assertEqual(len(tags), len(set(tags)))
+
+        padroes = [
+            padrao
+            for intencao in self.treino['intencoes']
+            for padrao in intencao['padroes']
+        ]
+        duplicados = [
+            padrao
+            for padrao, quantidade in Counter(padroes).items()
+            if quantidade > 1
+        ]
+        self.assertEqual(duplicados, [])
+
+    def test_sem_respostas_provisorias(self):
+        for arquivo in ('dados_treino.json', 'dados_respostas.json'):
+            texto = (PASTA_MEDO / arquivo).read_text(encoding='utf-8')
+            self.assertNotIn('PREENCHA:', texto)
+
+    def test_conversas_apontam_para_intencoes_existentes(self):
+        tags = {intencao['tag'] for intencao in self.treino['intencoes']}
+        for conversa in self.respostas['conversas']:
+            self.assertIn(conversa['intencao'], tags)
+
+    def test_toda_intencao_de_conteudo_tem_conversas(self):
+        tags = {
+            intencao['tag'] for intencao in self.treino['intencoes']
+        } - INTENCOES_SIMPLES
+        usadas = {
+            conversa['intencao'] for conversa in self.respostas['conversas']
+        }
+        self.assertEqual(tags - usadas, set())
+
+    def test_conversas_tem_entrada_e_resposta(self):
+        for conversa in self.respostas['conversas']:
+            self.assertTrue(conversa['entrada'].strip())
+            self.assertTrue(conversa['resposta'].strip())
+            for variacao in conversa.get('variacoes', []):
+                self.assertTrue(variacao.strip())
+
+    def test_minimo_de_pares_para_o_gerador(self):
+        pares = sum(
+            1 + len(conversa.get('variacoes', []))
+            for conversa in self.respostas['conversas']
+        )
+        self.assertGreaterEqual(pares, 8)
+
+
+if __name__ == '__main__':
+    unittest.main()
