@@ -6,6 +6,16 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 PASTA_MEDO = RAIZ / 'emocoes' / 'medo'
 INTENCOES_SIMPLES = {'saudacao', 'despedida', 'nao_entendi'}
+PALAVRAS_MEDO = (
+    'medo', 'preocup', 'insegur', 'nervos', 'assust', 'pânico',
+    'receio', 'apavor', 'ansios',
+)
+MARCADORES_MEDO = (
+    'e se', 'medo', 'preocup', 'insegur', 'risco', 'cuidado', 'confer',
+    'melhor', 'plano b', 'vai que', 'nunca se sabe', 'precau', 'pior',
+    'errado', 'problema', 'assust', 'perigo', 'ameaça', 'desconfi',
+    'cautel', 'atento', 'observ', 'evita', 'protege', 'garantia',
+)
 
 
 def carregar(nome):
@@ -52,6 +62,43 @@ class DadosMedoTests(unittest.TestCase):
             conversa['intencao'] for conversa in self.respostas['conversas']
         }
         self.assertEqual(tags - usadas, set())
+
+    def test_cada_intencao_tem_entrada_neutra(self):
+        tags = {
+            intencao['tag'] for intencao in self.treino['intencoes']
+        } - INTENCOES_SIMPLES - {'medo_geral'}
+
+        for tag in tags:
+            frases = [
+                conversa['entrada']
+                for conversa in self.respostas['conversas']
+                if conversa['intencao'] == tag
+            ]
+            frases.extend(
+                variacao
+                for conversa in self.respostas['conversas']
+                if conversa['intencao'] == tag
+                for variacao in conversa.get('variacoes', [])
+            )
+            neutras = [
+                frase for frase in frases
+                if not any(
+                    palavra in frase.casefold()
+                    for palavra in PALAVRAS_MEDO
+                )
+            ]
+            self.assertTrue(
+                neutras,
+                f'a intenção {tag} não tem entrada neutra',
+            )
+
+    def test_respostas_expressam_cautela_do_medo(self):
+        for conversa in self.respostas['conversas']:
+            resposta = conversa['resposta'].casefold()
+            self.assertTrue(
+                any(marcador in resposta for marcador in MARCADORES_MEDO),
+                f'resposta sem cautela do medo: {conversa["resposta"]}',
+            )
 
     def test_conversas_tem_entrada_e_resposta(self):
         for conversa in self.respostas['conversas']:
