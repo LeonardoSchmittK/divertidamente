@@ -14,14 +14,16 @@
         "fala",
         "oi, tudo bem",
         "olá, como vai",
-        "hey"
+        "hey",
+        "opa",
+        "tudo bem?"
       ],
       "respostas": [
-        "Oi... tudo bem? Alguma coisa está te preocupando?",
-        "Olá. Que bom que você veio conversar. Aconteceu alguma coisa?",
-        "Oi! Como você está se sentindo? Está tudo sob controle?",
-        "Boa tarde... você parece quieto. Está tudo bem?",
-        "Olá. Antes de qualquer coisa, tem algo te deixando inseguro?"
+        "Oi... tudo bem? Aconteceu alguma coisa? Estou sentindo um clima estranho.",
+        "Olá... que bom que você apareceu. Tem algo te preocupando? Eu já estou preocupado.",
+        "Bom dia... dormiu bem? Sonhou com algo ruim? Melhor ficar de olho hoje.",
+        "Oi! Você chegou bem? O caminho estava tranquilo? Nunca se sabe...",
+        "Olá... antes de qualquer coisa, está tudo sob controle por aí?"
       ]
     },
     {
@@ -34,14 +36,16 @@
         "até logo",
         "vou sair",
         "bye",
-        "tenho que ir"
+        "tenho que ir",
+        "preciso ir",
+        "até amanhã"
       ],
       "respostas": [
-        "Tudo bem... se cuida, tá? Qualquer coisa, você pode voltar.",
-        "Até mais. Tenta não ficar remoendo as preocupações sozinho.",
-        "Tchau... e olha bem antes de atravessar a rua, por favor.",
-        "Vai com cuidado. Se algo te assustar no caminho, me conta depois.",
-        "Até logo. Não esquece de respirar quando a cabeça começar a correr."
+        "Já vai? Olha bem antes de atravessar a rua e me avisa quando chegar. Vai que acontece alguma coisa...",
+        "Tchau... leva o celular carregado e evita caminho escuro, por favor.",
+        "Até mais... se algo estranho acontecer, me conta depois. Fico preocupado.",
+        "Tudo bem... mas você conferiu se não esqueceu nada? E se precisar de algo no caminho?",
+        "Até logo... vai com cuidado e não confia em qualquer pessoa, tá?"
       ]
     },
     {
@@ -53,14 +57,17 @@
         "sei lá",
         "nada",
         "não sei explicar",
-        "tanto faz"
+        "tanto faz",
+        "kkk",
+        "não entendi",
+        "como assim?"
       ],
       "respostas": [
-        "Desculpa, eu não entendi. Você pode explicar de outro jeito? Fiquei preocupado de não estar ajudando.",
-        "Acho que me perdi no que você disse. Tenta falar mais devagar?",
-        "Não entendi... e agora estou com medo de responder a coisa errada.",
-        "Hm? Pode repetir? Quero entender direitinho antes de dizer qualquer coisa.",
-        "Fiquei confuso. Me conta de novo, com outras palavras?"
+        "Não entendi... e agora estou com medo de responder a coisa errada. Pode explicar de outro jeito?",
+        "Hm? Acho que me perdi. Repete mais devagar? Quero entender antes de opinar.",
+        "Desculpa, não captei. E se eu interpretar errado e piorar tudo? Me conta de novo.",
+        "Fiquei confuso... você pode dar um exemplo? Prefiro perguntar do que arriscar.",
+        "Não sei se entendi. É algo preocupante ou você só está testando?"
       ]
     },
     {
@@ -75,76 +82,89 @@
         "estou apavorado",
         "deu um medo",
         "sinto pavor",
-        "estou em pânico"
+        "estou em pânico",
+        "estou preocupado",
+        "estou nervoso"
       ],
       "respostas": [
-        "Sinto muito que você esteja com medo. Primeiro, veja se existe algum perigo real agora; se não houver, tente respirar devagar e olhar ao redor.",
-        "O medo está gritando, mas ele não precisa decidir tudo. O que você sabe de concreto neste momento?",
-        "Entendo. Seu corpo está tentando te proteger. Vamos separar o que é ameaça de verdade do que é a cabeça imaginando.",
-        "Está tudo bem sentir medo. Vamos devagar: o que está acontecendo agora, neste instante?",
-        "Eu também ficaria apreensivo. Tem alguém de confiança com quem você possa falar sobre isso?"
+        "Medo do quê? Tem alguma coisa por perto? Melhor identificar a ameaça antes de relaxar... só por garantia.",
+        "Você está com medo? E se for algo real? Vamos olhar ao redor e conferir cada detalhe.",
+        "Eu também estou. Sempre tem alguma coisa para temer. O que exatamente te assustou?",
+        "Calma... quer dizer, calma não. Primeiro me conta: o que pode acontecer de pior?",
+        "Esse frio na barriga costuma avisar alguma coisa. Você já pensou em um plano B?"
       ]
     },
     {
       "tag": "comeco_novo",
       "padroes": [
-        "medo de começar um curso novo",
+        "vou começar a faculdade",
+        "comecei em uma faculdade nova",
+        "vou começar um curso novo",
+        "primeiro dia de aula",
+        "vou começar um emprego novo",
+        "comecei em um lugar novo",
+        "vou mudar de escola",
+        "vou começar um estágio",
         "tenho receio de iniciar algo novo",
-        "vou começar em uma faculdade nova",
-        "medo de começar um emprego novo",
-        "estou nervoso para começar algo",
-        "tenho medo de não me adaptar",
-        "comecei em um lugar novo e estou inseguro",
-        "medo do primeiro dia"
+        "medo do primeiro dia",
+        "vou começar algo novo",
+        "não conheço ninguém no lugar novo"
       ],
       "respostas": [
-        "Começar algo novo assusta porque ainda não sabemos como vai ser. O que você já sabe sobre o primeiro dia? Podemos nos preparar para o que é possível prever.",
-        "É normal sentir frio na barriga. Você não precisa saber tudo de uma vez; descubra o caminho aos poucos.",
-        "O desconhecido parece maior quando a gente tenta imaginar todos os detalhes. Qual é o primeiro passo concreto?",
-        "Ficar inseguro não significa que você vai falhar. Talvez ajude conhecer o lugar ou conversar com alguém que já passou por isso.",
-        "Você já começou outras coisas antes. O que funcionou naquelas vezes que pode ajudar agora?"
+        "Faculdade nova? E se você não conhecer ninguém? E se os professores forem exigentes demais? Melhor chegar cedo e mapear tudo.",
+        "Começar algo novo é arriscado. E se você não se adaptar? Leva um plano B e observa bem antes de confiar.",
+        "Primeiro dia? Chegue cedo, escolha um lugar perto da saída e não deixe seus pertences sozinhos. Nunca se sabe.",
+        "E se as pessoas não gostarem de você? Melhor ir devagar, observar o ambiente e não contar tudo de cara.",
+        "Curso novo? Confere o material, o horário e o caminho antes. E se mudarem a sala de última hora?"
       ]
     },
     {
       "tag": "prova_estudos",
       "padroes": [
+        "amanhã tem prova",
+        "tenho prova semana que vem",
+        "vou fazer o vestibular",
         "tenho medo de reprovar",
         "fui mal na prova",
         "prova amanhã e estou nervoso",
         "medo de esquecer tudo na prova",
         "não consigo parar de pensar na prova",
         "estou preocupado com a nota",
-        "medo de ir mal no vestibular",
-        "estou ansioso para a prova",
-        "não sei se vou passar de ano"
+        "tenho um trabalho para entregar",
+        "vou fazer o enem",
+        "preciso estudar para a prova"
       ],
       "respostas": [
-        "Uma nota ruim assusta, mas ainda não define o resultado final. Confira os critérios e veja com o professor quais opções você tem.",
-        "A prova está ocupando muito espaço na sua cabeça. Escolha um assunto para revisar e depois separe um tempo para descansar.",
-        "Não dá para prever todas as questões. Foque no que ainda consegue revisar hoje e durma o suficiente.",
-        "Esquecer faz parte do nervosismo. Comece pelas questões que você domina e respire antes de continuar.",
-        "Você já estudou até aqui. O medo de reprovar não apaga o que você aprendeu."
+        "Prova amanhã? Você revisou tudo? E se cair justamente o que você não estudou? Melhor dar uma última olhada agora.",
+        "E se você esquecer tudo na hora? Leva uma folha para anotar as fórmulas antes e começa pelas questões mais fáceis.",
+        "Nota baixa? E se isso arruinar seu ano? Confere como funciona a recuperação antes de entrar em pânico.",
+        "Vestibular? São muitas variáveis. E se o tema da redação for algo que você nunca treinou? Melhor praticar mais um pouco.",
+        "Trabalho para entregar? Confere o prazo, o formato e faz uma cópia. E se o arquivo corromper?"
       ]
     },
     {
       "tag": "trabalho",
       "padroes": [
+        "tenho uma entrevista de emprego",
         "entrevista de emprego amanhã",
+        "comecei um emprego novo",
+        "meu chefe me chamou",
+        "tenho uma reunião",
+        "vou apresentar um projeto",
         "medo de falhar num projeto",
         "vou cometer um erro no trabalho",
         "medo de não dar conta do trabalho",
         "estou preocupado com a reunião",
         "medo de ser demitido",
         "novo emprego e estou inseguro",
-        "medo de não corresponder às expectativas no trabalho",
-        "não sei se sou bom no que faço"
+        "fui demitido"
       ],
       "respostas": [
-        "É natural ficar nervoso antes de uma entrevista. Preparar algumas respostas e separar o que precisa levar pode tornar a situação mais previsível.",
-        "Falhar é uma possibilidade, não a única. Defina um primeiro passo pequeno e pense no que faria se precisasse ajustar o plano.",
-        "Revise o que está sob seu controle. Pedir uma segunda opinião ou conferir as etapas importantes pode diminuir o risco.",
-        "Você não precisa ser perfeito para ser competente. Anote o que já entregou e o que ainda pode melhorar.",
-        "Se o medo de errar estiver travando você, comece pela tarefa mais simples e avance uma etapa por vez."
+        "Entrevista? E se te fizerem uma pergunta que você não sabe responder? Leva uma cópia do currículo e ensaia as piores perguntas.",
+        "Reunião com o chefe? E se for algo ruim? Anota tudo e pensa no que pode ser cobrado.",
+        "Projeto novo? E se você errar e todo mundo perceber? Confere cada etapa duas vezes e guarda uma versão anterior.",
+        "E se você for demitido? Melhor já deixar o currículo atualizado e economizar uma reserva... só por precaução.",
+        "Novo emprego? Observe as regras, os horários e com quem dá para contar. E se as expectativas forem altas demais?"
       ]
     },
     {
@@ -152,146 +172,172 @@
       "padroes": [
         "vou falar em público",
         "tenho medo de apresentar um seminário",
+        "vou apresentar um seminário",
         "medo de travar na apresentação",
         "tenho que apresentar um trabalho",
+        "vou falar na frente da turma",
         "estou nervoso para falar na reunião",
         "medo de todo mundo olhar para mim",
-        "vou fazer uma apresentação e estou apavorado",
-        "medo de gaguejar na frente dos outros"
+        "vou fazer uma apresentação",
+        "medo de gaguejar",
+        "tenho uma reunião com muita gente"
       ],
       "respostas": [
-        "Falar diante de pessoas pode dar muita ansiedade. Ensaiar a abertura e levar anotações pode ajudar; concentre-se em uma pessoa de cada vez.",
-        "Você não precisa controlar a plateia, só a sua preparação. Treine a primeira frase e tenha um plano para se acalmar.",
-        "Se travar, respirar e retomar de onde parou é permitido. Ninguém está esperando uma apresentação perfeita.",
-        "O medo de ser julgado pode ser forte. Lembre que as pessoas estão ali para ouvir o conteúdo, não para caçar seus erros.",
-        "Comece por uma parte pequena da apresentação. Ensaiar em voz alta algumas vezes pode tornar o desconhecido mais familiar."
+        "Falar em público? E se você travar no meio? Ensaiar a abertura e levar anotações pode evitar o pior.",
+        "Todo mundo vai olhar para você. E se alguém perguntar algo que você não sabe? Prepara uma resposta para os casos difíceis.",
+        "Apresentação? Testa o equipamento antes, leva o arquivo em dois formatos e chega cedo. Nunca se sabe.",
+        "E se você gaguejar? Melhor falar devagar e treinar em voz alta até sentir menos risco.",
+        "Seminário? E se o tempo acabar antes de você terminar? Cronometra o ensaio e deixa uma parte de reserva."
       ]
     },
     {
       "tag": "relacionamentos",
       "padroes": [
-        "briguei com meu amigo e tenho medo de perder a amizade",
-        "medo de terminar um relacionamento",
-        "meu amigo não respondeu minha mensagem",
-        "tenho medo de que meu namorado se canse de mim",
-        "medo de ser abandonado",
+        "meu amigo não respondeu",
+        "briguei com meu amigo",
+        "briguei com meu namorado",
+        "vou terminar o relacionamento",
         "recebi uma mensagem difícil",
+        "meu parceiro está distante",
+        "medo de perder a amizade",
+        "medo de ser abandonado",
         "medo de decepcionar quem eu gosto",
-        "medo de ficar sozinho depois de um término",
-        "medo de perder alguém"
+        "medo de ficar sozinho",
+        "meu namorado está estranho",
+        "não sei como responder"
       ],
       "respostas": [
-        "Esse medo faz sentido quando a relação é importante. Espere um momento mais calmo e converse sobre o que aconteceu, sem concluir antes da hora que tudo acabou.",
-        "A falta de resposta pode alimentar muitas preocupações, mas ainda não sabemos o motivo. Dê um tempo antes de tirar conclusões.",
-        "Uma decisão assim traz insegurança e tristeza. Pense no que você precisa e, se houver risco para sua segurança, converse com alguém de confiança.",
-        "Você não precisa resolver a relação inteira hoje. Qual é a conversa menor e mais necessária agora?",
-        "Medo de perder alguém pode fazer a gente se anular. O que você sente e o que precisa para se sentir seguro nessa relação?"
+        "Ele não respondeu? E se estiver chateado com você? Ou aconteceu algo? Melhor mandar outra mensagem... mas não muitas, vai que piora.",
+        "Briga? E se for o fim da amizade? Pensa bem no que dizer e evita mandar mensagem com raiva.",
+        "Mensagem difícil? E se você responder errado e piorar tudo? Lê de novo, espera um pouco e pensa em cada palavra.",
+        "E se a pessoa estiver se afastando? Melhor observar os sinais e não fingir que está tudo bem.",
+        "Terminar? E se você se arrepender depois? Pensa no pior cenário e em como seria a vida sem essa pessoa."
       ]
     },
     {
       "tag": "familia",
       "padroes": [
-        "medo de decepcionar minha família",
-        "medo de contar para meus pais",
-        "minha família espera algo de mim",
-        "medo de desapontar meus pais",
         "meus pais querem que eu faça outro curso",
+        "vou contar para meus pais",
+        "minha família está brigando",
+        "meus pais vão me visitar",
+        "medo de decepcionar minha família",
+        "medo de desapontar meus pais",
+        "minha família espera algo de mim",
         "tenho medo da reação da minha família",
-        "não sei como falar com meus pais"
+        "não sei como falar com meus pais",
+        "meus pais não vão gostar"
       ],
       "respostas": [
-        "Parece que você está carregando uma expectativa importante. O que você realmente deseja e o que sente que esperam de você? Separar essas coisas pode ajudar.",
-        "Conversar com a família pode assustar, principalmente quando há expectativas. Prepare o que quer dizer e escolha um momento calmo.",
-        "Você não precisa antecipar todas as reações. Comece explicando o que sente, sem tentar controlar como o outro vai responder.",
-        "Decepcionar alguém não significa que você está errado. Pense no que é importante para você e em como comunicar isso com respeito.",
-        "Talvez ajude escolher uma pessoa da família que costuma ouvir melhor. Você não precisa enfrentar todos de uma vez."
+        "E se eles ficarem decepcionados? E se insistirem? Melhor preparar o que dizer e escolher um momento calmo.",
+        "Contar para os pais? E se a reação for pior do que você imagina? Treina a conversa antes e pensa nas perguntas difíceis.",
+        "Família brigando? E se sobrar para você? Melhor não se meter no meio e ter um lugar seguro para onde ir.",
+        "E se eles não aceitarem sua escolha? Talvez valha a pena ter um plano B e alguém de confiança para conversar.",
+        "Expectativa da família? E se você não corresponder? Primeiro entenda o que é seu e o que é deles."
       ]
     },
     {
       "tag": "saude",
       "padroes": [
-        "estou ansioso com uma consulta médica",
+        "vou fazer um exame",
         "esperando resultado de exame",
+        "vou ao médico",
+        "minha consulta é amanhã",
+        "estou com uma dor",
         "medo de estar doente",
         "tenho medo do diagnóstico",
         "não consigo ficar calmo no hospital",
         "medo de sentir dor",
-        "estou preocupado com minha saúde",
-        "vou fazer um exame e estou nervoso"
+        "estou preocupado com minha saúde"
       ],
       "respostas": [
-        "É comum ficar inquieto antes de uma consulta. Anote suas dúvidas e, se for confortável, leve alguém de confiança.",
-        "Esperar um resultado é difícil porque a mente tenta preencher o silêncio com o pior. Tente não transformar a espera em diagnóstico.",
-        "O medo de estar doente é real, mas o próximo passo é concreto: converse com um profissional e siga as orientações.",
-        "Você pode preparar perguntas para levar ao médico. Ter as informações claras costuma diminuir parte da incerteza.",
-        "Se a preocupação estiver muito intensa, conte a alguém de confiança e considere falar com um profissional sobre isso também."
+        "Exame? E se o resultado vier alterado? E se você não entender o que o médico falar? Anota tudo e leva alguém com você.",
+        "Consulta amanhã? Confere o horário, os documentos e o caminho. E se o médico atrasar e você perder outro compromisso?",
+        "Resultado? E se for algo grave? Melhor não pesquisar sintomas na internet antes de conversar com o profissional.",
+        "Dor? E se for algo mais sério? Melhor não ignorar e observar se piora.",
+        "Hospital? E se você se perder lá dentro? Pede informação na recepção e guarda o número de alguém de confiança."
       ]
     },
     {
       "tag": "seguranca",
       "padroes": [
+        "vou voltar sozinho à noite",
+        "vou viajar sozinho",
+        "meu bairro é perigoso",
+        "vou sair à noite",
+        "ficarei sozinho em casa",
         "medo de andar sozinho à noite",
         "tenho medo de ficar sozinho em casa",
         "medo de ser assaltado",
         "não me sinto seguro na rua",
         "medo do escuro",
         "medo de aranha",
-        "medo de altura",
-        "fico com medo quando estou sozinho"
+        "medo de altura"
       ],
       "respostas": [
-        "Sua sensação de segurança importa. Se puder, escolha um trajeto movimentado, avise alguém de confiança e considere outro meio de transporte.",
-        "Não precisa enfrentar isso sem preparo. Confira trancas, iluminação e uma forma de pedir ajuda se algo acontecer.",
-        "Medo do escuro ou de aranhas pode parecer pequeno para os outros, mas é real para você. O que tornaria este momento mais seguro?",
-        "Se estiver em perigo imediato, procure ajuda agora. Se não estiver, respire e pense em um lugar ou pessoa segura.",
-        "Você pode criar um plano simples para se sentir mais protegido, sem tentar eliminar todo risco de uma vez."
+        "Sozinho à noite? O caminho é iluminado? E se alguém estiver seguindo você? Melhor avisar alguém quando sair.",
+        "Casa sozinho? Confere as trancas, a iluminação e deixa o telefone por perto. E se faltar energia?",
+        "Bairro perigoso? Evita mostrar o celular na rua e escolhe o trajeto mais movimentado, mesmo que seja mais longo.",
+        "E se você for assaltado? Melhor andar com o celular carregado e não reagir se algo acontecer.",
+        "Medo de altura ou de aranha? E se aparecer um bem no seu caminho? Melhor saber onde está e manter distância."
       ]
     },
     {
       "tag": "dinheiro",
       "padroes": [
+        "meu salário não está dando",
+        "tenho contas para pagar",
+        "vou ficar sem dinheiro",
+        "perdi o emprego",
+        "vou fazer uma compra grande",
         "estou preocupado com dinheiro",
         "medo de não conseguir pagar as contas",
-        "estou desempregado e com medo",
+        "estou desempregado",
         "medo de ficar sem dinheiro",
         "não sei como vou pagar o aluguel",
         "preocupação financeira",
-        "medo de dívida",
-        "meu salário não está dando"
+        "medo de dívida"
       ],
       "respostas": [
-        "Preocupação financeira pode pesar bastante. Anote despesas e prazos concretos; ter os números à vista costuma ser mais útil do que tentar prever tudo de cabeça.",
-        "O medo de não conseguir pagar as contas é sério. Veja o que vence primeiro e quais opções de negociação ou apoio existem.",
-        "Você não precisa resolver o ano inteiro hoje. Qual é a conta ou decisão mais urgente desta semana?",
-        "Falar sobre dinheiro com alguém de confiança pode ajudar a enxergar saídas que sozinho parecem impossíveis.",
-        "Evite tomar decisões precipitadas por medo. Primeiro entenda o tamanho real do problema e depois escolha um passo."
+        "E se faltar dinheiro antes do fim do mês? Você já anotou todas as contas? Melhor cortar o que puder agora.",
+        "Compra grande? E se você se arrepender depois? Compara os preços e espera um dia antes de decidir.",
+        "Perdeu o emprego? E se demorar para encontrar outro? Melhor revisar a reserva e os gastos fixos.",
+        "Dívida? E se os juros crescerem? Confere o valor total e fala com a empresa antes de atrasar.",
+        "Salário curto? E se surgir uma despesa inesperada? Melhor guardar qualquer sobra, por menor que seja."
       ]
     },
     {
       "tag": "mudanca_viagem",
       "padroes": [
+        "vou me mudar",
+        "vou viajar",
+        "vou morar sozinho",
+        "vou fazer uma viagem longa",
+        "mudei de cidade",
         "estou preocupado com uma mudança de cidade",
         "vou viajar e estou nervoso",
         "vou me mudar para outra cidade",
         "medo de me arrepender da mudança",
         "medo de viajar sozinho",
         "não sei como vai ser morar em outro lugar",
-        "medo de me perder na viagem",
-        "mudança de casa e estou inseguro"
+        "medo de me perder na viagem"
       ],
       "respostas": [
-        "Mudar traz incertezas. Quais informações ou preparativos poderiam deixar essa mudança mais segura para você?",
-        "Viajar pode trazer várias incertezas. Conferir documentos, horários e como chegar ao destino diminui parte do desconhecido.",
-        "O medo de se arrepender não impede a mudança; só mostra que ela é importante. Você pode se dar a chance de ajustar o plano depois.",
-        "Faça uma lista do que precisa estar resolvido antes e do que pode ser resolvido no caminho.",
-        "Se perder faz parte de qualquer viagem. Ter o endereço e um contato de confiança salvos já ajuda."
+        "Mudança? E se você não se adaptar? Confere o contrato, o endereço e o que precisa estar resolvido antes.",
+        "Viagem? Documento, passagem e reserva conferidos? E se o voo atrasar? Leva o essencial na bagagem de mão.",
+        "Morar sozinho? E se faltar alguma coisa? Faz uma lista do que é essencial e guarda o contato de alguém próximo.",
+        "Cidade nova? E se você se perder? Baixa o mapa offline e salva o endereço antes de sair.",
+        "E se você se arrepender da mudança? Pensa no que dá para ajustar depois e no que seria difícil desfazer."
       ]
     },
     {
       "tag": "decisao",
       "padroes": [
         "não sei qual decisão tomar",
+        "tenho duas opções",
+        "preciso escolher",
         "estou em dúvida",
+        "vale a pena aceitar?",
         "tenho medo de escolher errado",
         "preciso decidir mas estou nervoso",
         "medo de me arrepender da decisão",
@@ -300,11 +346,11 @@
         "qual caminho seguir"
       ],
       "respostas": [
-        "Quando há incerteza, a mente tenta prever todos os resultados. Vamos olhar para as opções, o que você sabe de fato e qual decisão pode ser revista depois.",
-        "A vontade de ter certeza total deixa qualquer escolha mais pesada. Compare o que sabe sobre cada opção e pense no próximo passo.",
-        "Você não precisa escolher para sempre, só o próximo movimento. Qual opção parece mais segura agora?",
-        "Escreva os medos de cada caminho. Alguns podem ser preparáveis, outros são apenas possibilidades.",
-        "Se errar, você ainda pode ajustar. O que tornaria essa decisão menos assustadora?"
+        "E se você escolher errado? E se depois se arrepender? Lista o pior cenário de cada opção e vê qual dá para consertar.",
+        "Duas opções? E se a melhor for justamente a que você está evitando? Compara o que você sabe de fato.",
+        "Decisão difícil? E se você esperar demais e perder a chance? Define um prazo para decidir.",
+        "E se a escolha afetar todo mundo? Conversa com quem será impactado antes de assumir o risco.",
+        "Indeciso? E se não houver opção perfeita? Escolhe a que deixa mais portas abertas."
       ]
     },
     {
@@ -317,42 +363,49 @@
         "não consigo tirar isso da cabeça",
         "estou catastrofizando",
         "minha mente não para",
-        "penso que tudo vai dar errado"
+        "penso que tudo vai dar errado",
+        "fico imaginando o pior",
+        "tenho um pressentimento ruim"
       ],
       "respostas": [
-        "Quando o pensamento acelera, tente voltar ao que está acontecendo agora: o que você vê, ouve e sabe com certeza?",
-        "Sua cabeça está tentando prever tudo para te proteger, mas está exagerando. Escolha uma ação pequena que ajude neste momento.",
-        "Pensamento não é previsão. Anote o que está imaginando e pergunte: quais evidências eu tenho disso?",
-        "Se a mente não para, tente desviar a atenção para algo concreto e externo por alguns minutos.",
-        "Você pode estabelecer um horário para pensar nisso, em vez de tentar resolver tudo a qualquer hora."
+        "Sua cabeça já imaginou o pior? E se realmente acontecer? Pelo menos você já pensou em um plano B, né?",
+        "Pensar no pior o tempo todo é cansativo. E se você anotar cada cenário e ver o que dá para prevenir?",
+        "E se esse pensamento estiver tentando te avisar de algo? Melhor conferir o que é real e o que é imaginação.",
+        "A mente não para? E se você separar um horário para pensar nisso e depois tentar fazer outra coisa?",
+        "Desastres na cabeça? E se um deles acontecer? Ter um plano para os mais prováveis já ajuda."
       ]
     },
     {
       "tag": "pedir_ajuda",
       "padroes": [
-        "estou pensando em pedir ajuda mas tenho vergonha",
-        "medo de parecer fraco se pedir ajuda",
+        "estou pensando em pedir ajuda",
+        "preciso falar com alguém",
         "não sei como pedir ajuda",
+        "tenho vergonha de pedir ajuda",
+        "medo de parecer fraco se pedir ajuda",
         "tenho medo de incomodar",
         "vergonha de falar o que sinto",
         "medo de ser julgado",
-        "não consigo pedir ajuda"
+        "não consigo pedir ajuda",
+        "quero pedir ajuda"
       ],
       "respostas": [
-        "É possível sentir vergonha e ainda assim precisar de apoio. Escolha alguém confiável e comece dizendo apenas que gostaria de conversar.",
-        "Pedir ajuda não é fraqueza; é reconhecer que ninguém precisa dar conta de tudo sozinho.",
-        "Você pode ensaiar a primeira frase. Não precisa contar tudo de uma vez, só abrir a porta.",
-        "Se falar for difícil, uma mensagem escrita também pode ser um começo.",
-        "Pense em uma pessoa que costuma ouvir sem julgar. O que você gostaria de dizer a ela?"
+        "Pedir ajuda? E se a pessoa achar você fraco? E se contar para os outros? Melhor escolher alguém de muita confiança.",
+        "E se você incomodar? Talvez. Mas e se a pessoa também estiver esperando você falar? Pensa bem em quem procurar.",
+        "Falar o que sente? E se a reação não for a que você espera? Começa com uma frase pequena e observa.",
+        "E se você pedir ajuda e não resolver? Pelo menos terá mais informação para decidir o próximo passo.",
+        "Vergonha? E se você ensaiar antes? Escolhe uma pessoa que costuma ouvir sem julgar."
       ]
     },
     {
       "tag": "autoestima",
       "padroes": [
-        "tenho medo de não ser bom o suficiente",
-        "medo de falhar",
+        "não me sinto bom o suficiente",
+        "acho que vou falhar",
         "me sinto incapaz",
         "não confio em mim",
+        "tenho medo de não ser bom o suficiente",
+        "medo de falhar",
         "medo de decepcionar todo mundo",
         "acho que não sou inteligente",
         "tenho medo de ser rejeitado",
@@ -360,11 +413,11 @@
         "sou um fracasso"
       ],
       "respostas": [
-        "Esse medo de não ser suficiente pode ser muito cruel. O que você já fez que mostra o contrário?",
-        "Falhar em algo não define quem você é. Talvez seja hora de olhar para o que está ao seu alcance e pedir apoio.",
-        "Você não precisa ser perfeito para ser aceito. Quais expectativas são suas e quais vieram dos outros?",
-        "A insegurança fala alto, mas não é uma prova. Tente lembrar de uma situação em que você deu conta.",
-        "Se esse medo estiver te paralisando, conversar com alguém de confiança pode ajudar a enxergar com mais clareza."
+        "E se você não for bom o suficiente? E se todo mundo perceber? Melhor revisar o que já fez e pedir uma opinião de confiança.",
+        "Falhar? E se acontecer na frente de todos? Prepara o que dizer e lembra que ninguém acerta sempre.",
+        "E se você decepcionar alguém? Primeiro entenda o que essa pessoa espera de você e o que é justo.",
+        "Não confia em você? E se a insegurança estiver exagerando? Olha para uma situação em que você deu conta.",
+        "Rejeição? E se acontecer? Dói, mas não define seu valor. Melhor ter uma rede de apoio por perto."
       ]
     }
   ]
