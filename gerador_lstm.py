@@ -43,6 +43,7 @@ class GeradorLSTM:
         self.intencoes = set()
         self.tamanho_entrada = 0
         self.tamanho_saida = 0
+        self.usa_intencao_decoder = False
         self.recentes = deque(maxlen=8)
         self._contador_variacoes = 0
         self._lock = threading.Lock()
@@ -126,13 +127,23 @@ class GeradorLSTM:
             for sequencia in entradas + respostas
             for token in sequencia
         }
+        tokens.add('geral')
 
         self.vocabulario = list(TOKENS_ESPECIAIS) + sorted(tokens)
         self.ids = {
             token: indice for indice, token in enumerate(self.vocabulario)
         }
+        intencoes_decoder = [
+            self.tokenizar(self._intencao_contexto(intencao))
+            for _, _, intencao in pares
+        ]
         self.tamanho_entrada = max(len(sequencia) for sequencia in entradas)
-        self.tamanho_saida = max(len(resposta) + 1 for resposta in respostas)
+        self.tamanho_saida = max(
+            len(tokens_intencao) + len(tokens_resposta) + 1
+            for tokens_intencao, tokens_resposta
+            in zip(intencoes_decoder, respostas)
+        )
+        self.usa_intencao_decoder = True
 
         encoder_x = np.zeros(
             (len(pares), self.tamanho_entrada), dtype=np.int32
@@ -147,18 +158,27 @@ class GeradorLSTM:
             (len(pares), self.tamanho_saida), dtype=np.float32
         )
 
-        for indice, (tokens_entrada, tokens_resposta) in enumerate(
-            zip(entradas, respostas)
-        ):
+        for indice, (
+            tokens_entrada, tokens_resposta, tokens_intencao
+        ) in enumerate(zip(entradas, respostas, intencoes_decoder)):
             entrada_ids = [self.ids[token] for token in tokens_entrada]
             alvo_ids = [self.ids[token] for token in tokens_resposta]
             alvo_ids.append(TOKEN_END)
-            entrada_decoder = [TOKEN_START] + alvo_ids[:-1]
+            ids_intencao = [
+                self.ids[token] for token in tokens_intencao
+            ]
+            entrada_decoder = (
+                [TOKEN_START] + ids_intencao + alvo_ids[:-1]
+            )
+
+            # O alvo começa depois do <start> e dos tokens da intenção.
+            inicio_alvo = len(entrada_decoder) - len(alvo_ids)
+            fim_alvo = inicio_alvo + len(alvo_ids)
 
             encoder_x[indice, :len(entrada_ids)] = entrada_ids
             decoder_x[indice, :len(entrada_decoder)] = entrada_decoder
-            decoder_y[indice, :len(alvo_ids)] = alvo_ids
-            pesos[indice, :len(alvo_ids)] = 1.0
+            decoder_y[indice, inicio_alvo:fim_alvo] = alvo_ids
+            pesos[indice, inicio_alvo:fim_alvo] = 1.0
 
         self.modelo = self._construir_modelo(len(self.vocabulario))
         self.modelo.fit(
@@ -246,6 +266,7 @@ class GeradorLSTM:
                 'intencoes': sorted(self.intencoes),
                 'tamanho_entrada': self.tamanho_entrada,
                 'tamanho_saida': self.tamanho_saida,
+                'usa_intencao_decoder': self.usa_intencao_decoder,
             }, arquivo, ensure_ascii=False, indent=2)
 
     def carregar(self):
@@ -270,6 +291,9 @@ class GeradorLSTM:
         self.intencoes = set(dados.get('intencoes', []))
         self.tamanho_entrada = dados['tamanho_entrada']
         self.tamanho_saida = dados['tamanho_saida']
+        self.usa_intencao_decoder = bool(
+            dados.get('usa_intencao_decoder', False)
+        )
         self.modelo = keras.models.load_model(caminho_modelo)
 
     def gerar(self, texto, intencao='geral', temperatura=0.55):
@@ -283,7 +307,7 @@ class GeradorLSTM:
             ultima_tentativa = ''
 
             for _ in range(5):
-                tentativa = self._amostrar(entrada, temperatura)
+                tentativa = self._amostrar(entrada, temperatura, intencao)
                 ultima_tentativa = tentativa or ultima_tentativa
                 if tentativa and tentativa.casefold() not in {
                     item.casefold() for item in self.recentes
@@ -297,12 +321,19 @@ class GeradorLSTM:
             self.recentes.append(resposta)
             return resposta
 
+    def _intencao_contexto(self, intencao):
+        """Resolve a intenção para um rótulo presente no treinamento."""
+        if intencao in self.intencoes:
+            return intencao
+        geral = f'{self.nome}_geral'
+        if geral in self.intencoes:
+            return geral
+        return 'geral'
+
     def _codificar_entrada(self, texto, intencao='geral'):
         contexto = [self.nome]
         if self.intencoes:
-            contexto.append(
-                intencao if intencao in self.intencoes else 'geral'
-            )
+            contexto.append(self._intencao_contexto(intencao))
         tokens = self.tokenizar(' '.join(contexto + [texto]))
         ids = [self.ids[token] for token in tokens if token in self.ids]
         ids = ids[:self.tamanho_entrada]
@@ -310,11 +341,25 @@ class GeradorLSTM:
         vetor[0, :len(ids)] = ids
         return vetor
 
-    def _amostrar(self, entrada, temperatura):
-        tokens_gerados = []
-        tokens_decoder = [TOKEN_START]
+    def _prefixo_decoder(self, intencao):
+        """Monta o início do decoder, incluindo a intenção quando treinado."""
+        tokens = [TOKEN_START]
+        if self.usa_intencao_decoder:
+            tokens_intencao = self.tokenizar(
+                self._intencao_contexto(intencao)
+            )
+            tokens.extend(
+                self.ids[token] for token in tokens_intencao
+                if token in self.ids
+            )
+        return tokens
 
-        for _ in range(self.tamanho_saida):
+    def _amostrar(self, entrada, temperatura, intencao='geral'):
+        tokens_gerados = []
+        tokens_decoder = self._prefixo_decoder(intencao)
+        max_passos = self.tamanho_saida - len(tokens_decoder) + 1
+
+        for _ in range(max_passos):
             decoder = np.zeros((1, self.tamanho_saida), dtype=np.int32)
             decoder[0, :len(tokens_decoder)] = tokens_decoder
             previsoes = self.modelo(

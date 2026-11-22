@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from gerador_lstm import GeradorLSTM
+from gerador_lstm import TOKEN_START, GeradorLSTM
 from modelo_emocao import ModeloEmocao
 
 
@@ -72,6 +72,33 @@ class GeradorLSTMTests(unittest.TestCase):
 
         np.testing.assert_array_equal(entrada_prova, [[1, 3, 4, 5, 0]])
         np.testing.assert_array_equal(entrada_social, [[1, 2, 5, 0, 0]])
+
+    def test_resolve_intencao_ausente_para_a_geral_da_emocao(self):
+        gerador = GeradorLSTM('medo')
+        gerador.intencoes = {'medo_geral', 'prova_estudos'}
+
+        self.assertEqual(
+            gerador._intencao_contexto('desconhecida'),
+            'medo_geral',
+        )
+        self.assertEqual(
+            gerador._intencao_contexto('prova_estudos'),
+            'prova_estudos',
+        )
+
+    def test_prefixo_decoder_inclui_intencao_quando_treinado(self):
+        gerador = GeradorLSTM('medo')
+        gerador.intencoes = {'medo_geral'}
+        gerador.ids = {'medo': 7, 'geral': 8}
+
+        gerador.usa_intencao_decoder = True
+        self.assertEqual(
+            gerador._prefixo_decoder('outra'),
+            [TOKEN_START, 7, 8],
+        )
+
+        gerador.usa_intencao_decoder = False
+        self.assertEqual(gerador._prefixo_decoder('outra'), [TOKEN_START])
 
     def test_formata_capitaliza_inicio_das_frases(self):
         self.assertEqual(
