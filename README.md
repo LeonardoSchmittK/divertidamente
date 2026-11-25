@@ -1,83 +1,73 @@
 # DivertIA
 
-DivertIA é um chatbot acadêmico que apresenta seis reações a uma situação escrita em português: Alegria, Raiva, Tristeza, Medo, Nojinho e Ansiedade. O público definido é formado por estudantes e pessoas interessadas em comparar perspectivas sobre estudos e trabalho, relacionamentos e decisões ou mudanças. A equipe de seis integrantes foi autorizada.
+DivertIA é um protótipo acadêmico que recebe uma situação em português e apresenta seis perspectivas emocionais independentes: **Alegria, Raiva, Tristeza, Medo, Nojinho e Ansiedade**. O público definido é formado por estudantes interessados em comparar reações a situações cotidianas de estudos e trabalho, relacionamentos e decisões ou mudanças. A equipe de seis integrantes foi autorizada.
 
-## Problema e escopo
+O sistema classifica o assunto da mensagem; não infere a emoção real da pessoa, não presta atendimento psicológico e não substitui serviços de emergência.
 
-O projeto oferece uma forma lúdica de observar diferentes reações a situações cotidianas. A mensagem é encaminhada aos seis modelos de forma independente. O chatbot classifica a intenção da mensagem; ele não identifica o estado emocional real da pessoa nem substitui aconselhamento profissional.
-
-As três categorias de conteúdo são `estudos_trabalho`, `relacionamentos` e `decisoes_mudancas`. `saudacao`, `despedida` e `nao_entendi` cobrem interações de serviço e fallback. A taxonomia e as fontes dos exemplos estão registradas em `emocoes/ORIGEM_DOS_DADOS.json`.
-
-## Arquitetura
+## Arquitetura e funcionamento
 
 ```mermaid
 flowchart LR
-    U[Mensagem] --> F[React e Vite]
-    F -->|POST por emoção| API[Flask]
-    API --> V[Validação e contexto opcional]
-    V --> P[Tokenização e BoW]
-    P --> M[MLP de intenção da emoção]
-    M -->|Baixa confiança ou não_entendi| R[Resposta de fallback]
-    M -->|Intenção de conteúdo| L[Gerador encoder-decoder LSTM]
+    U[Mensagem em português] --> F[React e Vite]
+    F -->|POST| API[Flask]
+    API --> V[Validação e regra de encaminhamento]
+    V -->|mensagem de crise| H[Contato humano e serviços oficiais]
+    V -->|demais mensagens| P[Tokenização e Bag of Words]
+    P --> M[MLP independente por emoção]
+    M -->|baixa confiança| R[Fallback cadastrado]
+    M -->|intenção de conteúdo| L[LSTM por emoção]
+    L --> Q[Filtro de qualidade]
+    Q -->|saída inválida| R
+    H --> F
     R --> F
-    L --> F
+    Q --> F
 ```
 
-`preprocessamento.py` limpa e tokeniza o texto e cria um vetor Bag of Words. `modelo_emocao.py` contém um classificador MLP independente por emoção, com camadas densas de 128 e 64 unidades e saída softmax. O limiar de fallback é calibrado na partição de validação durante o treino; se não houver erros suficientes para calibrá-lo, o limiar padrão de 25% fica marcado como provisório. Entradas sem cobertura lexical também acionam `nao_entendi`.
+`preprocessamento.py` tokeniza a entrada e constrói vetores BoW. `modelo_emocao.py` classifica entre três intenções de conteúdo (`estudos_trabalho`, `relacionamentos`, `decisoes_mudancas`) e três intenções de serviço (`saudacao`, `despedida`, `nao_entendi`). Cada emoção tem um classificador MLP independente. `gerador_lstm.py` gera respostas para intenções de conteúdo; saudações, despedidas e fallbacks usam respostas cadastradas. A saída LSTM é filtrada por comprimento e repetição e, quando reprovada, usa-se a resposta cadastrada. Nenhum LLM ou serviço externo participa da geração.
 
-`gerador_lstm.py` contém o gerador de respostas encoder-decoder LSTM por emoção. Saudações, despedidas e fallbacks usam respostas cadastradas. Se o classificador estiver treinado e o gerador não estiver disponível, uma resposta cadastrada da intenção mantém o fluxo funcional. Não há chamada a LLM nem a serviço externo de geração.
+Uma regra lexical anterior aos modelos encaminha declarações explícitas de risco ao SAMU (192), UPA/pronto-socorro, pessoa de confiança e CVV (188, gratuito e 24 h). Essa regra não identifica todos os casos e não substitui avaliação humana. Fontes: [CVV](https://cvv.org.br/ligue-188-3/) e [Ministério da Saúde](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/suicidio-prevencao).
 
 ## Entrada, contexto e saída
 
-`POST /api/pensamento/emocao/<emocao>` recebe `pensamento` e, opcionalmente, `contexto`, uma lista de até seis turnos com `role` (`user` ou `assistant`) e `content`. A mensagem aceita até 2.000 caracteres; o contexto é limitado a 2.400 caracteres. O contexto só é enviado ao gerador e não altera a classificação da mensagem atual.
+`POST /api/pensamento/emocao/<emocao>` recebe `pensamento` e `contexto` opcional, limitado a seis turnos e 2.400 caracteres. `POST /api/pensamento` processa as seis emoções e isola falhas individuais. `GET /api/emocoes` informa quais modelos estão disponíveis. Mensagens têm limite de 2.000 caracteres.
 
-Uma resposta bem-sucedida contém `emocao`, `texto`, `tag`, `confianca`, `tipo_resposta` e `status`. `GET /api/emocoes` informa a disponibilidade de cada classificador e gerador. A rota agregada `POST /api/pensamento` retorna o estado das seis emoções, incluindo falhas parciais; a ausência de um modelo não cancela as demais respostas.
+O backend aceita contexto, mas o React atual não envia `historicoChat`. Além disso, o LSTM não foi treinado com exemplos contextuais. Portanto, contexto entre mensagens ainda não está funcional na experiência atual. O frontend foi mantido conforme solicitado; a integração requer incluir os turnos recentes no payload. A tela orbital também exibe fatos pessoais estáticos em `front/src/App.jsx`; sua origem não está documentada e essa revisão visual permanece pendente.
 
-A interface atual já envia uma requisição independente por emoção e continua compatível com a resposta da API. Ela não envia o histórico como `contexto`, então as conversas pelo React ainda são sem memória no backend. A camada orbital também contém fatos estáticos em `front/src/App.jsx`; esses fatos não são enviados ao servidor, e a origem/caráter demonstrativo ainda precisa ser descrito na documentação final.
+## Dados e estado da validação
 
-## Dados e avaliação
+**Treino e avaliação estão bloqueados.** Os conjuntos de padrões, conversas e 30 casos anteriores foram escritos para o projeto, sem fonte real verificável. Foram removidos dos caminhos ativos e preservados em `dados_legados_sinteticos/` apenas para rastreabilidade. `treinar.py`, `avaliar.py` e o carregamento de modelos no servidor recusam o estado atual. O manifesto está em `emocoes/ORIGEM_DOS_DADOS.json`.
 
-Os padrões de classificação ficam em `emocoes/<emoção>/dados_treino.json`; os pares de resposta ficam em `dados_respostas.json`. Os exemplos de origem existente foram reorganizados na taxonomia comum e complementados com exemplos sintéticos em português, sem corpus externo identificado. A autoria e a revisão humana finais estão discriminadas no manifesto de origem.
+Fontes reais avaliadas, mas insuficientes para este projeto:
 
-| Emoção | Tags | Padrões de classificação | Conversas | Entradas com variações |
-|---|---:|---:|---:|---:|
-| Alegria | 6 | 61 | 21 | 25 |
-| Raiva | 6 | 121 | 22 | 26 |
-| Tristeza | 6 | 61 | 22 | 26 |
-| Medo | 6 | 137 | 37 | 181 |
-| Nojinho | 6 | 61 | 21 | 25 |
-| Ansiedade | 6 | 101 | 26 | 79 |
+- [BRIGHTER](https://huggingface.co/datasets/brighter-dataset/BRIGHTER-emotion-categories): texto anotado por emoção e licença CC BY 4.0; não inclui Ansiedade nem respostas conversacionais em português para o domínio definido.
+- [MAIA-DQE](https://aclanthology.org/2023.gem-1.pdf): contém diálogos de suporte e a categoria ansiedade; o subconjunto PT-BR é pequeno, respostas do agente são em inglês e a licença/restrição declarada não comprova a redistribuição necessária.
+- [Portuguese Emotion Recognition — Weak Supervision](https://github.com/diogocortiz/PortugueseEmotionRecognitionWeakSupervision): distribui identificadores de publicações, depende de reobtenção na plataforma e não cobre a taxonomia nem a ansiedade conforme necessária.
 
-`avaliacao/casos_teste.json` contém 30 entradas reservadas: 18 típicas, seis paráfrases, três ambíguas e três fora de escopo. `avaliacao/criterios_resposta.json` define a rubrica de pertinência, identidade emocional, utilidade e segurança. `avaliar.py` grava respostas, acurácia, matriz de confusão, precisão, recall, macro-F1, cobertura do fallback, tempo e campos para avaliação humana. Nenhum resultado de modelo é presumido antes do treino.
+Não foi aprovado nenhum corpus para substituir os conjuntos legados. As seis bases ativas, pares de respostas e casos de teste precisam ser reais, rastreáveis, licenciados para o uso pretendido, separados por origem e revisados antes de liberar treino ou avaliação. Não há métricas de modelo disponíveis.
 
 ## Execução local
 
-Pré-requisitos: Python 3.10–3.13 com as dependências listadas em `requirements.txt`, Node.js e npm. A faixa acompanha as versões do TensorFlow publicadas para instalação por pip ([documentação oficial](https://www.tensorflow.org/install/pip)). Os artefatos treinados são locais e não são incluídos no Git.
+Requisitos: Python 3.10 ou superior, TensorFlow 2.22.x, Flask, Flask-CORS, NumPy, Node.js e npm. TensorFlow 2.22 é necessário para o ambiente Python 3.14 usado nesta auditoria. Instalação:
 
 ```bash
 python -m venv .venv
-```
-
-Ativação e instalação das dependências Python:
-
-```bash
-# Linux/macOS
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Validação dos dados e testes:
+Verificação de sintaxe e testes unitários:
 
 ```bash
-python validar_dados.py
-python -m unittest discover -s tests
+python -m unittest discover -s tests -v
 ```
 
-Inicialização do backend e do frontend em terminais separados:
+`python validar_dados.py` termina com erro intencional enquanto não houver fontes reais aprovadas. O treino e a avaliação também permanecem bloqueados nesse estado. Para iniciar a API, depois de instalar as dependências:
 
 ```bash
 python servidor.py
 ```
+
+Para iniciar a interface, em outro terminal:
 
 ```bash
 cd front
@@ -85,30 +75,16 @@ npm install
 npm run dev
 ```
 
-O Vite atende em `http://localhost:5173` e encaminha `/api` para `http://127.0.0.1:5000`. Os pesos atuais de classificação e geração precisam ser produzidos localmente para que cada emoção apareça como disponível na API.
+## Situação frente aos requisitos A3
 
-## Treino e avaliação por emoção
-
-Cada responsável treina sua emoção com o mesmo pipeline de classificação e geração. O treino grava o modelo, o pré-processamento, os parâmetros usados e o limiar de fallback na pasta da emoção.
-
-```bash
-python treinar.py ansiedade 200 --seed 42
-python avaliar.py --emocao ansiedade
-```
-
-Os nomes aceitos são `alegria`, `raiva`, `tristeza`, `medo`, `nojinho` e `ansiedade`. A avaliação grava os CSVs e JSONs em `avaliacao/resultados/`, inclusive `resultados_consolidados.csv` e `metricas_consolidadas.json` ao avaliar todas as emoções.
-
-## Componentes e situação A3
-
-| Parte | Implementação |
+| Requisito | Estado verificado |
 |---|---|
-| Frontend | React/Vite, seis personagens, modo orbital e modo chat. |
-| API | Flask, rotas individuais e agregada, status por emoção e falha isolada. |
-| IA/PLN própria | Bag of Words, MLP de intenção e gerador LSTM. |
-| Contexto | Contrato opcional no backend; a interface atual não o envia. |
-| Dados e testes | Seis datasets na taxonomia comum, validador e 30 casos congelados. |
-| Métricas | Avaliador reproduzível; resultados e revisão textual aguardam o treino. |
-| Equipe | Seis integrantes autorizados; atribuições individuais e evidências ficam no relatório. |
-| Relatório | A entrega A3 requer relatório técnico com pelo menos seis páginas e análise dos resultados treinados. |
+| R1 — Conversação | Parcial: API e contrato disponíveis; React não transmite contexto e o gerador não foi treinado com contexto. |
+| R2 — Domínio e dados | Bloqueado: bases anteriores eram sintéticas e foram arquivadas; não há corpus real aprovado. |
+| R3 — IA própria | Código BoW + MLP + LSTM e baseline Multinomial Naive Bayes implementados; treino e comparação dependem de dados válidos. |
+| R4 — Fluxo e fallback | Implementados validação, falha isolada, filtro LSTM e encaminhamento; falta smoke test com Flask, TensorFlow e interface. |
+| R5 — Testes | Há testes unitários; os 30 casos antigos eram sintéticos e estão arquivados. Falta conjunto de avaliação real e registrar saídas. |
+| R6 — Métricas | Avaliador calcula métricas e compara o MLP com Naive Bayes; sem treino válido não há resultados. |
+| R7 — Execução | Comandos e dependências documentados; ambiente atual não tem Flask/TensorFlow e pesos válidos não existem. |
 
-Os arquivos locais `.keras` e `.pkl` não são versionados. Artefatos sem metadados ou treinados com dados anteriores são recusados por verificações de tags e hashes e precisam ser refeitos. O código, o contrato de API, os dados preparados, o validador e o avaliador estão versionados; os resultados finais, o relatório e as evidências de contribuição são produzidos após os seis treinos.
+O relatório completo, as pendências da equipe e a análise das fontes estão em [RELATORIO_DE_IMPLEMENTACAO_E_DECISOES_A3.md](RELATORIO_DE_IMPLEMENTACAO_E_DECISOES_A3.md) e [PLANO_DE_TRABALHO_A3.md](PLANO_DE_TRABALHO_A3.md).
