@@ -17,9 +17,12 @@ from nucleo_chatbot import (
     ErroEntrada,
     estado_emocoes,
     instante_utc,
+    detectar_mensagem_de_crise,
     processar_emocao,
+    resposta_de_encaminhamento,
     validar_pensamento,
 )
+from validar_dados import validar_datasets
 
 
 if sys.platform == 'win32':
@@ -33,11 +36,20 @@ geradores = {}
 
 def carregar_modelos_disponiveis():
     """Carrega cada classificador e gerador sem interromper as outras emoções."""
+    modelos.clear()
+    geradores.clear()
+    erros_origem = validar_datasets()
+    if erros_origem:
+        logging.error(
+            'Modelos não serão carregados enquanto a origem dos dados não '
+            'estiver aprovada: %s',
+            '; '.join(erros_origem),
+        )
+        return
+
     from gerador_lstm import GeradorLSTM
     from modelo_emocao import ModeloEmocao
 
-    modelos.clear()
-    geradores.clear()
     for nome in EMOCOES:
         try:
             modelo = ModeloEmocao(nome)
@@ -94,6 +106,8 @@ def create_app(registros=None):
         if erro:
             return erro
         pensamento, contexto = entrada
+        if detectar_mensagem_de_crise(pensamento):
+            return jsonify(resposta_de_encaminhamento(nome))
         resultado = processar_emocao(
             nome, pensamento, contexto, obter_registros().get(nome)
         )
@@ -110,6 +124,15 @@ def create_app(registros=None):
         if erro:
             return erro
         pensamento, contexto = entrada
+        if detectar_mensagem_de_crise(pensamento):
+            return jsonify({
+                'pensamento': pensamento,
+                'timestamp': instante_utc(),
+                'status': 'encaminhamento',
+                'respostas': {
+                    nome: resposta_de_encaminhamento(nome) for nome in EMOCOES
+                },
+            })
         disponiveis = obter_registros()
         respostas = {
             nome: processar_emocao(

@@ -17,17 +17,6 @@ from tensorflow.keras import layers
 TOKENS_ESPECIAIS = ('<pad>', '<unk>', '<start>', '<end>')
 TOKEN_PAD, TOKEN_UNK, TOKEN_START, TOKEN_END = range(4)
 TOKEN_RE = re.compile(r"[^\W_]+(?:['’][^\W_]+)?|[.,!?;:]", re.UNICODE)
-VARIACOES = (
-    'E o que você acha que poderia ajudar agora?',
-    'Qual parte disso você gostaria de resolver primeiro?',
-    'O que mais importa para você nessa situação?',
-    'Que pequeno passo parece possível neste momento?',
-    'Quer me contar um pouco mais sobre o que aconteceu?',
-    'Como você gostaria que as coisas seguissem daqui?',
-)
-AUGMENTOS_ENTRADA = ('', 'me ajuda com isso: ', 'quero conversar sobre: ')
-
-
 @keras.utils.register_keras_serializable(package='DivertidaMente')
 def mascara_tokens(tokens):
     return tf.not_equal(tokens, TOKEN_PAD)
@@ -50,7 +39,6 @@ class GeradorLSTM:
         self.usa_intencao_decoder = False
         self.semente_treino = 42
         self.recentes = deque(maxlen=8)
-        self._contador_variacoes = 0
         self._lock = threading.Lock()
 
     @staticmethod
@@ -157,11 +145,7 @@ class GeradorLSTM:
             intencao
             for _, _, intencao in self._expandir_conversas(conversas)
         }
-        pares = [
-            (prefixo + entrada, resposta, intencao)
-            for entrada, resposta, intencao in pares_originais
-            for prefixo in AUGMENTOS_ENTRADA
-        ]
+        pares = pares_originais
         entradas = [
             self.tokenizar(f'{self.nome} {intencao} {entrada}')
             for entrada, _, intencao in pares
@@ -402,7 +386,7 @@ class GeradorLSTM:
                     break
 
             if resposta is None:
-                resposta = self._acrescentar_variacao(ultima_tentativa)
+                resposta = ultima_tentativa
 
             self.recentes.append(resposta)
             return resposta
@@ -504,28 +488,3 @@ class GeradorLSTM:
             if texto[-1] not in '.!?':
                 texto += '.'
         return texto
-
-    def _acrescentar_variacao(self, resposta):
-        if not resposta:
-            resposta = 'Vamos pensar nisso com calma.'
-        recentes = {item.casefold() for item in self.recentes}
-        inicio = self._contador_variacoes % len(VARIACOES)
-
-        for deslocamento in range(len(VARIACOES)):
-            indice = (inicio + deslocamento) % len(VARIACOES)
-            candidato = f'{resposta.rstrip()} {VARIACOES[indice]}'
-            if candidato.casefold() not in recentes:
-                self._contador_variacoes = indice + 1
-                return candidato
-
-        for primeiro in range(len(VARIACOES)):
-            for segundo in range(len(VARIACOES)):
-                candidato = (
-                    f'{resposta.rstrip()} {VARIACOES[primeiro]} '
-                    f'{VARIACOES[segundo]}'
-                )
-                if candidato.casefold() not in recentes:
-                    self._contador_variacoes = primeiro + segundo + 1
-                    return candidato
-
-        return f'{resposta.rstrip()} {VARIACOES[inicio]}'

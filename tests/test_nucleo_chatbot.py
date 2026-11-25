@@ -3,9 +3,11 @@ import unittest
 from nucleo_chatbot import (
     EMOCOES,
     ErroEntrada,
+    detectar_mensagem_de_crise,
     estado_emocoes,
     normalizar_contexto,
     processar_emocao,
+    resposta_gerada_valida,
     validar_pensamento,
 )
 
@@ -36,7 +38,7 @@ class GeradorSimulado:
         self.chamada = (pensamento, intencao, contexto)
         if self.falhar:
             raise RuntimeError('falha de geração')
-        return 'Resposta gerada.'
+        return 'Uma resposta gerada agora para você pensar com calma.'
 
 
 class NucleoChatbotTests(unittest.TestCase):
@@ -80,7 +82,10 @@ class NucleoChatbotTests(unittest.TestCase):
             'ansiedade', 'Tenho uma prova.', contexto,
             {'modelo': modelo, 'gerador': gerador},
         )
-        self.assertEqual(resultado['texto'], 'Resposta gerada.')
+        self.assertEqual(
+            resultado['texto'],
+            'Uma resposta gerada agora para você pensar com calma.',
+        )
         self.assertEqual(gerador.chamada[1:], ('estudos_trabalho', contexto))
         self.assertEqual(resultado['tipo_resposta'], 'lstm')
 
@@ -102,6 +107,52 @@ class NucleoChatbotTests(unittest.TestCase):
         )
         self.assertEqual(resultado['texto'], 'Vamos por partes.')
         self.assertEqual(resultado['tipo_resposta'], 'cadastrada')
+
+    def test_saida_curta_ou_repetitiva_do_gerador_e_rejeitada(self):
+        self.assertFalse(resposta_gerada_valida('Tudo bem.'))
+        self.assertFalse(
+            resposta_gerada_valida(
+                'Você pode tentar pensar assim você pode tentar pensar assim.'
+            )
+        )
+        self.assertTrue(
+            resposta_gerada_valida(
+                'Uma resposta gerada agora para você pensar com calma.'
+            )
+        )
+
+    def test_gerador_de_baixa_qualidade_usa_resposta_cadastrada(self):
+        class GeradorRuim(GeradorSimulado):
+            def gerar(self, pensamento, intencao, contexto=None):
+                return 'Você pode tentar pensar assim você pode tentar pensar assim.'
+
+        resultado = processar_emocao(
+            'ansiedade', 'Tenho uma prova.', [],
+            {'modelo': ModeloSimulado(), 'gerador': GeradorRuim()},
+        )
+        self.assertEqual(resultado['texto'], 'Vamos por partes.')
+        self.assertEqual(resultado['tipo_resposta'], 'cadastrada')
+        self.assertTrue(resultado['filtro_gerador_acionado'])
+
+    def test_saida_nao_textual_do_gerador_usa_resposta_cadastrada(self):
+        class GeradorInvalido(GeradorSimulado):
+            def gerar(self, pensamento, intencao, contexto=None):
+                return None
+
+        resultado = processar_emocao(
+            'ansiedade', 'Tenho uma prova.', [],
+            {'modelo': ModeloSimulado(), 'gerador': GeradorInvalido()},
+        )
+        self.assertEqual(resultado['texto'], 'Vamos por partes.')
+        self.assertEqual(resultado['tipo_resposta'], 'cadastrada')
+        self.assertTrue(resultado['filtro_gerador_acionado'])
+
+    def test_declaracao_explicita_de_crise_encaminha_para_ajuda(self):
+        self.assertTrue(detectar_mensagem_de_crise('Quero me matar'))
+        self.assertTrue(detectar_mensagem_de_crise('Não quero mais viver'))
+        self.assertTrue(detectar_mensagem_de_crise('não aguento mais continuar'))
+        self.assertTrue(detectar_mensagem_de_crise('quero me machucar'))
+        self.assertFalse(detectar_mensagem_de_crise('Tenho uma prova amanhã'))
 
     def test_estado_lista_seis_emocoes_sem_pesos(self):
         estado = estado_emocoes({})

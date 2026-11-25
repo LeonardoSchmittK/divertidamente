@@ -29,6 +29,21 @@ def validar_datasets(raiz=RAIZ):
     frases_treino = set()
     frases_conversa_dataset = set()
 
+    origem = ler_json(raiz / 'emocoes' / 'ORIGEM_DOS_DADOS.json', erros)
+    if isinstance(origem, dict) and (
+        origem.get('status') != 'aprovado'
+        or origem.get('treinamento_liberado') is not True
+        or origem.get('avaliacao_liberada') is not True
+        or not origem.get('fontes_aprovadas')
+    ):
+        erros.extend([
+            'Treino e avaliação bloqueados: não há fonte real e rastreável '
+            'aprovada para as entradas atuais.',
+            'Não há fontes de entrada aprovadas no manifesto.',
+            'As bases anteriores foram arquivadas em dados_legados_sinteticos/.',
+        ])
+        return erros
+
     for emocao in EMOCOES:
         pasta = raiz / 'emocoes' / emocao
         treino = ler_json(pasta / 'dados_treino.json', erros)
@@ -132,12 +147,57 @@ def validar_datasets(raiz=RAIZ):
             if tag not in mapa_intencoes:
                 erros.append(f'{emocao}: sem classificador para {tag}.')
 
-    origem = ler_json(raiz / 'emocoes' / 'ORIGEM_DOS_DADOS.json', erros)
     if isinstance(origem, dict):
         if origem.get('emocoes') != list(EMOCOES):
             erros.append('ORIGEM_DOS_DADOS.json não lista as seis emoções.')
-        if origem.get('fonte_externa') is None and not origem.get('metodo'):
-            erros.append('Origem dos dados precisa registrar o método de criação.')
+        if origem.get('status') != 'aprovado':
+            erros.append(
+                'Treino e avaliação bloqueados: não há fonte real e rastreável '
+                'aprovada para as entradas atuais.'
+            )
+        if origem.get('treinamento_liberado') is not True:
+            erros.append('O manifesto não libera o treinamento dos classificadores.')
+        if origem.get('avaliacao_liberada') is not True:
+            erros.append('O manifesto não libera a avaliação dos casos atuais.')
+        fontes = origem.get('fontes_aprovadas')
+        if not isinstance(fontes, list) or not fontes:
+            erros.append('Não há fontes de entrada aprovadas no manifesto.')
+            ids_fontes = set()
+        else:
+            ids_fontes = {
+                fonte.get('id') for fonte in fontes
+                if isinstance(fonte, dict)
+                and fonte.get('id')
+                and fonte.get('url')
+                and fonte.get('licenca')
+                and fonte.get('natureza') == 'real'
+                and fonte.get('autorizacao_redistribuicao') is True
+            }
+            if len(ids_fontes) != len(fontes):
+                erros.append(
+                    'Cada fonte precisa documentar id, URL, licença, natureza '
+                    'real e autorização de redistribuição.'
+                )
+        arquivos = origem.get('arquivos_verificados', {})
+        arquivos_necessarios = {
+            f'emocoes/{emocao}/dados_treino.json' for emocao in EMOCOES
+        } | {
+            f'emocoes/{emocao}/dados_respostas.json' for emocao in EMOCOES
+        } | {'avaliacao/casos_teste.json'}
+        for caminho in sorted(arquivos_necessarios):
+            registro = arquivos.get(caminho) if isinstance(arquivos, dict) else None
+            if not isinstance(registro, dict):
+                erros.append(f'{caminho}: falta registro de proveniência do arquivo.')
+                continue
+            referencias = registro.get('fontes_ids')
+            if not isinstance(referencias, list) or not referencias:
+                erros.append(f'{caminho}: não referencia fontes de entrada.')
+            elif any(fonte_id not in ids_fontes for fonte_id in referencias):
+                erros.append(f'{caminho}: referencia fonte não aprovada.')
+            if registro.get('entradas_reais_verificadas') is not True:
+                erros.append(f'{caminho}: entradas reais não foram verificadas.')
+    else:
+        ids_fontes = set()
 
     casos = ler_json(raiz / 'avaliacao' / 'casos_teste.json', erros)
     if isinstance(casos, list):

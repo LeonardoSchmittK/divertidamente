@@ -3,19 +3,149 @@
 import argparse
 import csv
 import json
+import math
 import random
 import sys
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 
 from nucleo_chatbot import EMOCOES, INTENCOES_CONTEUDO
+from nucleo_chatbot import processar_emocao
+from preprocessamento import tokenizar
+from validar_dados import validar_datasets
 
 
 RAIZ = Path(__file__).resolve().parent
 ROTULOS = (*INTENCOES_CONTEUDO, 'nao_entendi')
+
+
+class BaselineNaiveBayes:
+    """Baseline Multinomial Naive Bayes com limiar calibrado na validação."""
+
+    def __init__(self, alpha=1.0, seed=42):
+        self.alpha = alpha
+        self.seed = seed
+        self.classes = []
+        self.vocabulario = set()
+        self.contagens = {}
+        self.total_por_classe = {}
+        self.priors = {}
+        self.limiar = 0.25
+
+    @staticmethod
+    def _texto(padrao):
+        if isinstance(padrao, dict):
+            return padrao.get('texto', '')
+        return padrao
+
+    def _ajustar_contagens(self, documentos_por_classe):
+        self.classes = sorted(documentos_por_classe)
+        self.vocabulario = {
+            token
+            for documentos in documentos_por_classe.values()
+            for texto in documentos
+            for token in tokenizar(texto)
+        }
+        total_documentos = sum(map(len, documentos_por_classe.values()))
+        self.contagens = {}
+        self.total_por_classe = {}
+        self.priors = {}
+        for classe in self.classes:
+            contagem = Counter(
+                token
+                for texto in documentos_por_classe[classe]
+                for token in tokenizar(texto)
+            )
+            self.contagens[classe] = contagem
+            self.total_por_classe[classe] = sum(contagem.values())
+            self.priors[classe] = (
+                len(documentos_por_classe[classe]) / total_documentos
+            )
+
+    def _probabilidades(self, texto):
+        tokens = [token for token in tokenizar(texto) if token in self.vocabulario]
+        if not tokens or not self.classes:
+            return 'nao_entendi', 0.0
+        scores = {}
+        tamanho_vocabulario = max(1, len(self.vocabulario))
+        for classe in self.classes:
+            denominador = (
+                self.total_por_classe[classe]
+                + self.alpha * tamanho_vocabulario
+            )
+            score = math.log(max(self.priors[classe], 1e-12))
+            score += sum(
+                math.log(
+                    (self.contagens[classe][token] + self.alpha)
+                    / denominador
+                )
+                for token in tokens
+            )
+            scores[classe] = score
+        maior = max(scores.values())
+        normalizador = sum(math.exp(score - maior) for score in scores.values())
+        classe = max(scores, key=scores.get)
+        confianca = math.exp(scores[classe] - maior) / normalizador
+        return classe, confianca
+
+    @staticmethod
+    def _calibrar_limiar(probabilidades, rotulos_reais):
+        previsoes = [classe for classe, _ in probabilidades]
+        confiancas = [confianca for _, confianca in probabilidades]
+        incorretas = [previsto != real for previsto, real in zip(previsoes, rotulos_reais)]
+        if not any(incorretas):
+            return 0.25
+        melhor = None
+        for limiar in sorted({0.0, 1.0, *confiancas}):
+            rejeitadas = [confianca < limiar for confianca in confiancas]
+            tp = sum(rejeitada and incorreta for rejeitada, incorreta in zip(rejeitadas, incorretas))
+            fp = sum(rejeitada and not incorreta for rejeitada, incorreta in zip(rejeitadas, incorretas))
+            fn = sum(not rejeitada and incorreta for rejeitada, incorreta in zip(rejeitadas, incorretas))
+            denominador = 2 * tp + fp + fn
+            f1 = 2 * tp / denominador if denominador else 0.0
+            candidato = (f1, -limiar, limiar)
+            if melhor is None or candidato > melhor:
+                melhor = candidato
+        return melhor[2]
+
+    def ajustar(self, dados):
+        grupos = defaultdict(list)
+        for intencao in dados.get('intencoes', []):
+            for padrao in intencao.get('padroes', []):
+                grupos[intencao['tag']].append(self._texto(padrao))
+
+        treino = defaultdict(list)
+        validacao = defaultdict(list)
+        rng = np.random.default_rng(self.seed)
+        for classe, documentos in sorted(grupos.items()):
+            if len(documentos) < 2:
+                raise ValueError(f'{classe} precisa de treino e validação.')
+            indices = rng.permutation(len(documentos))
+            n_validacao = max(1, min(round(len(documentos) * 0.2), len(documentos) - 1))
+            for indice in indices[:n_validacao]:
+                validacao[classe].append(documentos[indice])
+            for indice in indices[n_validacao:]:
+                treino[classe].append(documentos[indice])
+
+        self._ajustar_contagens(treino)
+        probs_validacao = []
+        rotulos_validacao = []
+        for classe in sorted(validacao):
+            for texto in validacao[classe]:
+                probs_validacao.append(self._probabilidades(texto))
+                rotulos_validacao.append(classe)
+        self.limiar = self._calibrar_limiar(probs_validacao, rotulos_validacao)
+        self._ajustar_contagens(grupos)
+        return self
+
+    def prever(self, texto):
+        classe, confianca = self._probabilidades(texto)
+        if confianca < self.limiar:
+            return 'nao_entendi', confianca
+        return classe, confianca
 
 
 def calcular_metricas(casos, observados):
@@ -96,45 +226,53 @@ def calcular_metricas(casos, observados):
 
 
 def executar_emocao(nome, casos, pasta_saida):
-    from gerador_lstm import GeradorLSTM
-    from modelo_emocao import INTENCOES_SIMPLES, ModeloEmocao
+    from modelo_emocao import ModeloEmocao
 
     modelo = ModeloEmocao(nome)
     modelo.carregar()
-    gerador = GeradorLSTM(nome)
     try:
+        from gerador_lstm import GeradorLSTM
+        gerador = GeradorLSTM(nome)
         gerador.carregar()
-    except (FileNotFoundError, ValueError, OSError):
+    except (ImportError, FileNotFoundError, ValueError, OSError):
         gerador = None
+
+    baseline = BaselineNaiveBayes().ajustar(modelo.dados_treino)
 
     random.seed(42)
     np.random.seed(42)
     linhas = []
     observados = []
+    observados_baseline = []
     for caso in casos:
         inicio = time.perf_counter()
-        texto, observado, confianca = modelo.prever(caso['mensagem'])
-        tipo_resposta = 'fallback' if observado == 'nao_entendi' else 'cadastrada'
-        if observado not in INTENCOES_SIMPLES and gerador is not None:
-            try:
-                texto = gerador.gerar(
-                    caso['mensagem'], intencao=observado, temperatura=0
-                )
-                tipo_resposta = 'lstm'
-            except (RuntimeError, ValueError, KeyError):
-                texto = modelo.responder_intencao(observado) or texto
+        resultado = processar_emocao(
+            nome, caso['mensagem'], [], {'modelo': modelo, 'gerador': gerador}
+        )
+        texto = resultado['texto']
+        observado = resultado['tag'] or 'nao_entendi'
+        confianca = resultado['confianca'] or 0.0
+        tipo_resposta = resultado['tipo_resposta'] or 'erro'
+        filtro_acionado = resultado.get('filtro_gerador_acionado', False)
+        observado_baseline, _ = baseline.prever(caso['mensagem'])
         duracao_ms = (time.perf_counter() - inicio) * 1000
         esperado = caso['intencao_esperada']
         aprovado = esperado == observado
         observados.append(observado)
+        observados_baseline.append(observado_baseline)
         linhas.append({
             'id': caso['id'],
             'tipo': caso['tipo'],
             'mensagem': caso['mensagem'],
             'intencao_esperada': esperado,
             'intencao_obtida': observado,
+            'intencao_baseline_nb': observado_baseline,
+            'resultado_baseline_nb': (
+                'aprovado' if observado_baseline == esperado else 'reprovado'
+            ),
             'confianca': f'{confianca:.6f}',
             'fallback': str(observado == 'nao_entendi').lower(),
+            'filtro_gerador_acionado': str(filtro_acionado).lower(),
             'texto_obtido': texto,
             'resultado_intencao': 'aprovado' if aprovado else 'reprovado',
             'tempo_ms': f'{duracao_ms:.2f}',
@@ -152,6 +290,19 @@ def executar_emocao(nome, casos, pasta_saida):
         writer.writerows(linhas)
 
     metricas = calcular_metricas(casos, observados)
+    metricas['comparacao_alternativa'] = {
+        'baseline': 'Multinomial Naive Bayes com BoW e suavização de Laplace',
+        'limiar_fallback_calibrado': baseline.limiar,
+        'metricas_baseline': calcular_metricas(casos, observados_baseline),
+        'diferenca_macro_f1_mlp_menos_baseline': (
+            metricas['macro_f1']
+            - calcular_metricas(casos, observados_baseline)['macro_f1']
+        ),
+    }
+    metricas['taxa_filtro_gerador'] = (
+        sum(linha['filtro_gerador_acionado'] == 'true' for linha in linhas)
+        / len(linhas) if linhas else 0.0
+    )
     metricas.update({
         'emocao': nome,
         'limiar_fallback': modelo.limiar_fallback,
@@ -167,7 +318,7 @@ def executar_emocao(nome, casos, pasta_saida):
     return linhas, metricas
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(
         description='Avalia classificadores treinados com os casos congelados.'
     )
@@ -176,7 +327,13 @@ def main():
         '--saida', type=Path, default=RAIZ / 'avaliacao' / 'resultados',
         help='Pasta para CSVs e métricas (padrão: avaliacao/resultados).',
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    erros_origem = validar_datasets()
+    if erros_origem:
+        print('Avaliação cancelada; as fontes dos dados precisam ser aprovadas:', file=sys.stderr)
+        for erro in erros_origem:
+            print(f'- {erro}', file=sys.stderr)
+        return 1
     casos = json.loads(
         (RAIZ / 'avaliacao' / 'casos_teste.json').read_text(encoding='utf-8')
     )
@@ -189,7 +346,7 @@ def main():
             linhas, metricas = executar_emocao(nome, casos, args.saida)
             consolidadas.extend({**linha, 'emocao': nome} for linha in linhas)
             metricas_consolidadas[nome] = metricas
-        except (FileNotFoundError, ValueError, OSError, RuntimeError) as erro:
+        except (ImportError, FileNotFoundError, ValueError, OSError, RuntimeError) as erro:
             falhas += 1
             print(f'{nome}: avaliação não executada: {erro}', file=sys.stderr)
 

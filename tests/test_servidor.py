@@ -65,6 +65,26 @@ class ServidorApiTests(unittest.TestCase):
         self.assertEqual(vazia.status_code, 400)
         self.assertEqual(invalida.status_code, 404)
 
+    def test_crise_nao_chega_ao_classificador_e_recebe_encaminhamento(self):
+        resposta = self.client.post(
+            '/api/pensamento/emocao/alegria',
+            json={'pensamento': 'Quero me matar.'},
+        )
+        self.assertEqual(resposta.status_code, 200)
+        dados = resposta.get_json()
+        self.assertEqual(dados['status'], 'encaminhamento')
+        self.assertEqual(dados['tag'], 'encaminhamento_humano')
+        self.assertIn('188', dados['texto'])
+
+    def test_crise_agregada_responde_antes_dos_seis_modelos(self):
+        resposta = self.client.post(
+            '/api/pensamento', json={'pensamento': 'Não quero mais viver.'}
+        )
+        self.assertEqual(resposta.status_code, 200)
+        dados = resposta.get_json()
+        self.assertEqual(dados['status'], 'encaminhamento')
+        self.assertEqual(len(dados['respostas']), 6)
+
 
 if __name__ == '__main__':
     unittest.main()

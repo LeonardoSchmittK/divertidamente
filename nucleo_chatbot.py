@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import re
+import unicodedata
 from datetime import datetime, timezone
 
 
@@ -16,6 +18,26 @@ TAMANHO_MAXIMO_MENSAGEM = 2000
 MAXIMO_TURNOS_CONTEXTO = 6
 TAMANHO_MAXIMO_TURNO = 600
 TAMANHO_MAXIMO_CONTEXTO = 2400
+RESPOSTA_ENCAMINHAMENTO = (
+    'Esta mensagem pode indicar uma situação de risco. O DivertIA não é um '
+    'serviço de emergência e não consegue acionar ajuda por você. Se houver '
+    'perigo imediato, ligue para o SAMU pelo 192 ou procure uma UPA/pronto-socorro. '
+    'Se puder, chame agora alguém de confiança para ficar com você. O CVV oferece '
+    'apoio emocional gratuito pelo 188, 24 horas por dia.'
+)
+_PADROES_CRISE = (
+    re.compile(
+        r'\b(?:quero|queria|vou|pretendo|planejo|penso em|estou pensando em)\s+'
+        r'(?:me\s+)?(?:matar|suicidar|morrer)\b'
+    ),
+    re.compile(r'\b(?:nao quero|nao consigo)\s+(?:mais\s+)?viver\b'),
+    re.compile(r'\b(?:dormir|deitar)\s+e\s+(?:nunca\s+mais\s+)?acordar\b'),
+    re.compile(r'\b(?:acabar com|tirar)\s+(?:a\s+)?minha vida\b'),
+    re.compile(r'\b(?:me machucar|me ferir|me cortar)\b'),
+    re.compile(r'\bnao aguento mais(?: viver| continuar)?\b'),
+    re.compile(r'\bquero sumir(?: para sempre)?\b'),
+    re.compile(r'\bacabar com tudo\b'),
+)
 
 
 class ErroEntrada(ValueError):
@@ -72,22 +94,70 @@ def validar_pensamento(dados):
     return pensamento, normalizar_contexto(dados.get('contexto'))
 
 
+def detectar_mensagem_de_crise(texto):
+    """Detecta algumas declarações explícitas para encaminhamento conservador."""
+    normalizado = unicodedata.normalize('NFD', texto.casefold())
+    normalizado = ''.join(
+        caractere for caractere in normalizado
+        if unicodedata.category(caractere) != 'Mn'
+    )
+    return any(padrao.search(normalizado) for padrao in _PADROES_CRISE)
+
+
+def resposta_de_encaminhamento(nome):
+    """Resposta fixa, anterior aos classificadores, com recurso humano real."""
+    return {
+        'emocao': nome,
+        'texto': RESPOSTA_ENCAMINHAMENTO,
+        'tag': 'encaminhamento_humano',
+        'confianca': None,
+        'tipo_resposta': 'encaminhamento',
+        'status': 'encaminhamento',
+    }
+
+
+def resposta_gerada_valida(texto):
+    """Rejeita saídas curtas, longas ou com repetição local evidente."""
+    if not isinstance(texto, str):
+        return False
+    palavras = re.findall(r'[^\W_]+', texto.casefold(), flags=re.UNICODE)
+    if not 4 <= len(palavras) <= 70:
+        return False
+    if len(set(palavras)) / len(palavras) < 0.45:
+        return False
+    trigramas = [tuple(palavras[i:i + 3]) for i in range(len(palavras) - 2)]
+    return len(trigramas) == len(set(trigramas))
+
+
 def _falar(modelo, gerador, pensamento, contexto):
     """Produz uma saída sem enviar casos de fallback ao gerador neural."""
     resposta, tag, confianca = modelo.prever(pensamento)
     fallback = tag == 'nao_entendi'
     tipo = 'fallback' if fallback else 'cadastrada'
+    filtro_gerador_acionado = False
 
     if not fallback and tag not in INTENCOES_SERVICO and gerador is not None:
         try:
-            resposta = gerador.gerar(
+            resposta_gerada = gerador.gerar(
                 pensamento, intencao=tag, contexto=contexto
             )
-            tipo = 'lstm'
-        except (RuntimeError, ValueError, KeyError):
+            if resposta_gerada_valida(resposta_gerada):
+                resposta = resposta_gerada
+                tipo = 'lstm'
+            else:
+                resposta = modelo.responder_intencao(tag) or resposta
+                tipo = 'cadastrada'
+                filtro_gerador_acionado = True
+        except Exception as erro:
             # Uma falha do gerador ainda permite a resposta cadastrada.
+            logging.warning(
+                'Gerador indisponível para a intenção %s (%s).',
+                tag,
+                type(erro).__name__,
+            )
             resposta = modelo.responder_intencao(tag) or resposta
             tipo = 'cadastrada'
+            filtro_gerador_acionado = True
 
     return {
         'emocao': modelo.nome,
@@ -95,6 +165,7 @@ def _falar(modelo, gerador, pensamento, contexto):
         'tag': tag,
         'confianca': float(confianca),
         'tipo_resposta': tipo,
+        'filtro_gerador_acionado': filtro_gerador_acionado,
         'status': 'pronto',
     }
 
