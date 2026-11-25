@@ -12,7 +12,6 @@ Uso:
 
 import sys
 import os
-import json
 import argparse
 
 # Garante que prints com caracteres especiais funcionem no Windows
@@ -24,15 +23,16 @@ os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 
 from modelo_emocao import ModeloEmocao, INTENCOES_SIMPLES
 from gerador_lstm import GeradorLSTM
+from nucleo_chatbot import EMOCOES as EMOCOES_IDS
 
 # Configuração visual de cada emoção
 EMOCOES = {
-    'raiva':    {'emoji': '😡', 'cor': '\033[91m', 'nome': 'RAIVA'},
-    'medo':     {'emoji': '😨', 'cor': '\033[95m', 'nome': 'MEDO'},
-    'ansiedade': {'emoji': '😰', 'cor': '\033[33m', 'nome': 'ANSIEDADE'},
-    'alegria':  {'emoji': '😄', 'cor': '\033[93m', 'nome': 'ALEGRIA'},
+    'raiva': {'emoji': '😡', 'cor': '\033[91m', 'nome': 'RAIVA'},
+    'alegria': {'emoji': '😄', 'cor': '\033[93m', 'nome': 'ALEGRIA'},
     'tristeza': {'emoji': '😢', 'cor': '\033[94m', 'nome': 'TRISTEZA'},
-    'nojinho':  {'emoji': '🤢', 'cor': '\033[92m', 'nome': 'NOJINHO'},
+    'nojinho': {'emoji': '🤢', 'cor': '\033[92m', 'nome': 'NOJINHO'},
+    'medo': {'emoji': '😨', 'cor': '\033[95m', 'nome': 'MEDO'},
+    'ansiedade': {'emoji': '😰', 'cor': '\033[33m', 'nome': 'ANSIEDADE'},
 }
 RESET = '\033[0m'
 
@@ -49,25 +49,6 @@ def exibir_banner():
     """)
 
 
-def exibir_base_conhecimento():
-    """Mostra um resumo da pessoa na base de conhecimento."""
-    try:
-        with open('base_conhecimento.json', 'r', encoding='utf-8') as f:
-            base = json.load(f)
-    except FileNotFoundError:
-        print("⚠️  base_conhecimento.json não encontrado!")
-        return
-
-    p = base['pessoa']
-    print(f"📋  Pessoa: {p['nome']}, {p['idade']} anos ({p['aniversario']})")
-    print(f"    📍 {p['cidade']}/{p['estado']}")
-    print(f"    🎓 {p['curso']} — {p['faculdade']} ({p['semestre']}º semestre)")
-    print(f"    🐾 Pet: {p['pet']['nome']} ({p['pet']['raca']})")
-    print(f"    🎮 Hobbies: {', '.join(p['hobbies'])}")
-    print(f"    😰 Medos: {', '.join(p['medos'])}")
-    print()
-
-
 def carregar_emocoes(filtro=None):
     """
     Carrega os modelos treinados.
@@ -80,7 +61,7 @@ def carregar_emocoes(filtro=None):
     """
     modelos = {}
     geradores = {}
-    lista = filtro if filtro else list(EMOCOES.keys())
+    lista = filtro if filtro else list(EMOCOES_IDS)
 
     for emocao in lista:
         if emocao not in EMOCOES:
@@ -89,22 +70,26 @@ def carregar_emocoes(filtro=None):
         try:
             modelo = ModeloEmocao(emocao)
             modelo.carregar()
+            modelos[emocao] = modelo
+        except Exception as erro:  # falha de uma emoção não cancela as outras
+            print(f"  ⚠️  Classificador de {emocao} indisponível: {erro}")
+            continue
+
+        try:
             gerador = GeradorLSTM(emocao)
             gerador.carregar()
-            modelos[emocao] = modelo
             geradores[emocao] = gerador
-            info = EMOCOES[emocao]
-            print(f"  ✅ {info['emoji']} {info['nome']} carregada!")
-        except FileNotFoundError as erro:
-            print(
-                f"  ⚠️  {emocao.capitalize()} ainda não está pronta: {erro}"
-            )
+        except Exception as erro:
+            print(f"  ℹ️  {emocao}: respostas cadastradas serão usadas ({erro})")
+        info = EMOCOES[emocao]
+        print(f"  ✅ {info['emoji']} {info['nome']} carregada!")
 
     return modelos, geradores
 
 
 def chat_loop(modelos, geradores, debug=False):
     """Loop principal de interação com o usuário."""
+    contexto = []
     while True:
         try:
             pensamento = input("\n💭 Pensamento: ").strip()
@@ -120,25 +105,32 @@ def chat_loop(modelos, geradores, debug=False):
 
         print(f"\n{'─' * 55}")
 
+        respostas_turno = []
         for emocao, modelo in modelos.items():
             info = EMOCOES[emocao]
-            tag, confianca = modelo.classificar(pensamento)
-            resposta = (
-                modelo.responder_intencao(tag)
-                if tag in INTENCOES_SIMPLES else None
-            )
-            if resposta is None:
-                resposta = geradores[emocao].gerar(
-                    pensamento, intencao=tag
-                )
+            resposta, tag, confianca = modelo.prever(pensamento)
+            if tag not in INTENCOES_SIMPLES and emocao in geradores:
+                try:
+                    resposta = geradores[emocao].gerar(
+                        pensamento, intencao=tag, contexto=contexto
+                    )
+                except (RuntimeError, ValueError, KeyError):
+                    resposta = modelo.responder_intencao(tag) or resposta
 
             linha = f"  {info['cor']}{info['emoji']} {info['nome']}: {resposta}{RESET}"
             print(linha)
+            respostas_turno.append((emocao, resposta))
 
             if debug:
                 print(f"       [tag: {tag} | confiança: {confianca:.2%}]")
 
         print(f"{'─' * 55}")
+        contexto.append({'papel': 'user', 'texto': pensamento})
+        contexto.extend(
+            {'papel': 'assistant', 'texto': resposta}
+            for _, resposta in respostas_turno
+        )
+        contexto = contexto[-6:]
 
 
 def main():
@@ -166,7 +158,6 @@ def main():
         print(f"   Opções: {', '.join(EMOCOES.keys())}")
         sys.exit(1)
 
-    exibir_base_conhecimento()
     chat_loop(modelos, geradores, debug=args.debug)
 
 

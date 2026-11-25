@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "escopo": "Exemplos sintéticos em português brasileiro para intenções conversacionais nas seis emoções do DivertIA.",
+  "metodo": "Exemplos existentes foram reorganizados na taxonomia comum e complementados com padrões e respostas de apoio elaborados para este projeto.",
+  "fonte_externa": null,
+  "licenca_externa": null,
+  "revisao_humana": "Pendente de registro pelos integrantes no relatório; os exemplos devem ser revisados antes do treino final.",
+  "intencoes": [
+    "estudos_trabalho",
+    "relacionamentos",
+    "decisoes_mudancas"
+  ],
+  "emocoes": [
+    "raiva",
+    "alegria",
+    "tristeza",
+    "nojinho",
+    "medo",
+    "ansiedade"
+  ]
+}

@@ -1,150 +1,138 @@
-"""
-API Flask para integrar o frontend React (Vite) com os modelos Keras/TensorFlow.
+"""API Flask para a interface React do DivertIA.
 
-Execução:
-    python servidor.py
+Execução local: ``python servidor.py``. Os pesos são carregados somente ao
+iniciar o servidor e cada emoção falha de forma independente.
 """
 
+import logging
 import os
 import sys
-from flask import Flask, request, jsonify
-from flask_cors import CORS
-from datetime import datetime
+from pathlib import Path
 
-# UTF-8 para Windows
+from flask import Flask, jsonify, request
+from flask_cors import CORS
+
+from nucleo_chatbot import (
+    EMOCOES,
+    ErroEntrada,
+    estado_emocoes,
+    instante_utc,
+    processar_emocao,
+    validar_pensamento,
+)
+
+
 if sys.platform == 'win32':
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
 
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
-
-from modelo_emocao import ModeloEmocao, INTENCOES_SIMPLES
-from gerador_lstm import GeradorLSTM
-
-app = Flask(__name__)
-CORS(app)
-
-EMOCOES_LIST = [
-    'raiva', 'alegria', 'tristeza', 'nojinho', 'medo', 'ansiedade'
-]
+RAIZ_PROJETO = Path(__file__).resolve().parent
 modelos = {}
 geradores = {}
 
-# Tenta carregar todos os modelos já disponíveis
-for nome in EMOCOES_LIST:
-    try:
-        m = ModeloEmocao(nome)
-        m.carregar()
-        modelos[nome] = m
-        print(f"✅ Modelo '{nome}' carregado com sucesso!")
-    except Exception as e:
-        print(f"⏳ Modelo '{nome}' ainda não disponível: {e}")
 
-    try:
-        gerador = GeradorLSTM(nome)
-        gerador.carregar()
-        geradores[nome] = gerador
-        print(f"✅ Gerador LSTM '{nome}' carregado com sucesso!")
-    except FileNotFoundError as e:
-        print(f"⏳ Gerador LSTM '{nome}' ainda não treinado: {e}")
+def carregar_modelos_disponiveis():
+    """Carrega cada classificador e gerador sem interromper as outras emoções."""
+    from gerador_lstm import GeradorLSTM
+    from modelo_emocao import ModeloEmocao
 
-
-def gerar_resposta_emocao(nome, pensamento):
-    """Gera uma fala com a LSTM e inclui a classificação quando disponível."""
-    gerador = geradores.get(nome)
-    if gerador is None:
-        raise FileNotFoundError(
-            f"Gerador da emoção '{nome}' não treinado. "
-            f"Execute: python treinar.py {nome}"
-        )
-
-    modelo = modelos.get(nome)
-    if modelo:
-        tag, confianca = modelo.classificar(pensamento)
-    else:
-        tag, confianca = 'geracao_lstm', 0.0
-
-    texto = (
-        modelo.responder_intencao(tag)
-        if modelo and tag in INTENCOES_SIMPLES else None
-    )
-    if texto is None:
-        texto = gerador.gerar(pensamento, intencao=tag)
-    return texto, tag, confianca, modelo is not None
-
-
-@app.route('/api/pensamento/emocao/<nome>', methods=['POST'])
-def processar_emocao_individual(nome):
-    """
-    Recebe um pensamento e devolve a resposta de UMA emoção específica.
-    Permite ao front consultar as emoções de forma assíncrona/independente,
-    fazendo com que cada bot reaja no seu próprio tempo!
-    """
-    nome = nome.lower()
-    if nome not in EMOCOES_LIST:
-        return jsonify({'error': f"Emoção '{nome}' inválida"}), 400
-
-    data = request.get_json() or {}
-    pensamento = data.get('pensamento', '').strip()
-
-    if not pensamento:
-        return jsonify({'error': 'Pensamento vazio'}), 400
-
-    try:
-        resposta, tag, confianca, treinado = gerar_resposta_emocao(
-            nome, pensamento
-        )
-    except FileNotFoundError as erro:
-        return jsonify({
-            'error': str(erro),
-            'emocao': nome,
-        }), 503
-
-    return jsonify({
-        'emocao': nome,
-        'texto': resposta,
-        'tag': tag,
-        'confianca': float(confianca),
-        'treinado': treinado,
-    })
-
-def listar_emocoes():
-    """Retorna o status dos modelos treinados."""
-    return jsonify({
-        nome: (nome in modelos)
-        for nome in EMOCOES_LIST
-    })
-
-@app.route('/api/pensamento', methods=['POST'])
-def processar_pensamento():
-    """Recebe um pensamento e devolve as respostas de cada emoção."""
-    data = request.get_json() or {}
-    pensamento = data.get('pensamento', '').strip()
-
-    if not pensamento:
-        return jsonify({'error': 'Pensamento vazio'}), 400
-
-    respostas = {}
-
-    for nome in EMOCOES_LIST:
+    modelos.clear()
+    geradores.clear()
+    for nome in EMOCOES:
         try:
-            resposta, tag, confianca, _ = gerar_resposta_emocao(
-                nome, pensamento
-            )
-        except FileNotFoundError as erro:
-            return jsonify({'error': str(erro)}), 503
+            modelo = ModeloEmocao(nome)
+            modelo.carregar()
+            modelos[nome] = modelo
+            logging.info('Classificador %s carregado.', nome)
+        except Exception as erro:  # noqa: BLE001 - falha isolada por emoção
+            logging.warning('Classificador %s indisponível: %s', nome, erro)
 
-        respostas[nome] = {
-            'texto': resposta,
-            'tag': tag,
-            'confianca': float(confianca),
+        try:
+            gerador = GeradorLSTM(nome, pasta_raiz=RAIZ_PROJETO)
+            gerador.carregar()
+            geradores[nome] = gerador
+            logging.info('Gerador %s carregado.', nome)
+        except Exception as erro:  # noqa: BLE001 - pode usar resposta cadastrada
+            logging.warning('Gerador %s indisponível: %s', nome, erro)
+
+
+def _registros_atuais():
+    return {
+        nome: {
+            'modelo': modelos.get(nome),
+            'gerador': geradores.get(nome),
         }
+        for nome in EMOCOES
+    }
 
-    return jsonify({
-        'pensamento': pensamento,
-        'timestamp': datetime.now().strftime('%H:%M'),
-        'respostas': respostas
-    })
+
+def create_app(registros=None):
+    """Cria a API; ``registros`` permite testar rotas sem carregar pesos."""
+    app = Flask(__name__)
+    CORS(app)
+
+    def obter_registros():
+        return registros if registros is not None else _registros_atuais()
+
+    @app.get('/api/emocoes')
+    def listar_emocoes():
+        return jsonify(estado_emocoes(obter_registros()))
+
+    def ler_entrada():
+        try:
+            return validar_pensamento(request.get_json(silent=True)), None
+        except ErroEntrada as erro:
+            return None, (jsonify({'error': str(erro)}), 400)
+
+    @app.post('/api/pensamento/emocao/<nome>')
+    def processar_emocao_individual(nome):
+        nome = nome.casefold()
+        if nome not in EMOCOES:
+            return jsonify({'error': f"Emoção '{nome}' inválida."}), 404
+
+        entrada, erro = ler_entrada()
+        if erro:
+            return erro
+        pensamento, contexto = entrada
+        resultado = processar_emocao(
+            nome, pensamento, contexto, obter_registros().get(nome)
+        )
+        if resultado['status'] == 'nao_treinado':
+            return jsonify(resultado), 503
+        if resultado['status'] == 'erro':
+            logging.error('Falha durante a resposta de %s.', nome)
+            return jsonify(resultado), 500
+        return jsonify(resultado)
+
+    @app.post('/api/pensamento')
+    def processar_pensamento():
+        entrada, erro = ler_entrada()
+        if erro:
+            return erro
+        pensamento, contexto = entrada
+        disponiveis = obter_registros()
+        respostas = {
+            nome: processar_emocao(
+                nome, pensamento, contexto, disponiveis.get(nome)
+            )
+            for nome in EMOCOES
+        }
+        parcial = any(item['status'] != 'pronto' for item in respostas.values())
+        return jsonify({
+            'pensamento': pensamento,
+            'timestamp': instante_utc(),
+            'status': 'parcial' if parcial else 'pronto',
+            'respostas': respostas,
+        })
+
+    return app
+
+
+app = create_app()
+
 
 if __name__ == '__main__':
-    print("\n🚀 Servidor Divertida Mente rodando em http://127.0.0.1:5000\n")
-    app.run(port=5000, debug=False)
+    logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
+    carregar_modelos_disponiveis()
+    print('\nServidor DivertIA em http://127.0.0.1:5000\n')
+    app.run(host='127.0.0.1', port=5000, debug=False)

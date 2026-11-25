@@ -4,6 +4,14 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+try:
+    import tensorflow  # noqa: F401
+except ModuleNotFoundError as erro:
+    raise unittest.SkipTest(
+        'TensorFlow não está instalado; testes do gerador exigem '
+        'requirements.txt.'
+    ) from erro
+
 import numpy as np
 
 from gerador_lstm import TOKEN_START, GeradorLSTM

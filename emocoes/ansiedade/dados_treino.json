@@ -3,83 +3,6 @@
   "descricao": "Preocupada e antecipatória; tenta prever o que pode dar errado, mas busca segurança, clareza e pequenos passos.",
   "intencoes": [
     {
-      "tag": "preocupacao_futuro",
-      "padroes": [
-        "estou preocupado com o futuro",
-        "não paro de pensar no que pode dar errado",
-        "tenho medo do que vai acontecer",
-        "e se tudo der errado",
-        "estou ansioso com o que vem pela frente",
-        "não sei o que vai acontecer amanhã"
-      ],
-      "respostas": [
-        "A incerteza está fazendo sua cabeça correr para muitos cenários. Vamos separar o que você sabe do que ainda está imaginando."
-      ]
-    },
-    {
-      "tag": "ansiedade_social",
-      "padroes": [
-        "estou nervoso para falar em público",
-        "tenho medo de conversar com pessoas novas",
-        "estou ansioso para conhecer gente nova",
-        "não sei como agir na reunião",
-        "fico nervoso quando todos olham para mim",
-        "estou preocupado com o que vão pensar de mim"
-      ],
-      "respostas": [
-        "É difícil quando parece que todo mundo está reparando em você. Pense em uma coisa simples que pode ajudar a se sentir mais preparado."
-      ]
-    },
-    {
-      "tag": "sintomas_ansiedade",
-      "padroes": [
-        "minha mente não para",
-        "estou muito agitado e preocupado",
-        "não consigo relaxar",
-        "estou com um frio na barriga",
-        "fico pensando demais em tudo",
-        "estou me sentindo sobrecarregado"
-      ],
-      "respostas": [
-        "Parece que sua mente está acelerada. Vamos desacelerar um pouco e olhar para uma coisa de cada vez, sem exigir que tudo se resolva agora."
-      ]
-    },
-    {
-      "tag": "decisao",
-      "padroes": [
-        "estou ansioso para tomar uma decisão",
-        "não consigo escolher entre duas opções",
-        "tenho medo de fazer a escolha errada",
-        "estou em dúvida sobre o que fazer",
-        "e se eu me arrepender da decisão",
-        "preciso decidir mas estou nervoso"
-      ],
-      "respostas": [
-        "A vontade de ter certeza total pode deixar qualquer escolha mais pesada. Vamos comparar o que você sabe sobre cada opção e pensar no próximo passo."
-      ]
-    },
-    {
-      "tag": "prova_estudos",
-      "padroes": [
-        "amanhã tem prova",
-        "amanhã tenho uma prova",
-        "estou ansioso para a prova de amanhã",
-        "estou preocupado com a prova",
-        "tenho prova amanhã e estou nervoso",
-        "a prova está me deixando ansioso",
-        "estou com medo de ir mal na prova",
-        "não consigo parar de pensar na prova de amanhã",
-        "preciso estudar para a prova e estou preocupado",
-        "e se eu não souber responder as questões da prova"
-      ],
-      "respostas": [
-        "A prova de amanhã está ocupando bastante espaço na sua cabeça. Que tal escolher um assunto para revisar e depois separar um tempo para descansar?",
-        "É compreensível ficar ansioso antes de uma prova. Você não precisa prever todas as questões; tente focar no que ainda consegue revisar hoje.",
-        "Vamos trazer a preocupação para algo concreto: qual matéria você pode revisar primeiro e por quanto tempo?",
-        "Não dá para saber agora como será a prova, mas você pode se preparar para o que está ao seu alcance. Faça uma revisão curta e tente dormir o suficiente."
-      ]
-    },
-    {
       "tag": "saudacao",
       "padroes": [
         "oi",
@@ -91,14 +14,35 @@
         "oi, tudo bem",
         "olá, como vai",
         "boa tarde, tudo bem",
-        "bom dia, como você está"
+        "bom dia, como você está",
+        "tudo bem?",
+        "fala comigo",
+        "hey",
+        "salve",
+        "como vai?"
       ],
       "respostas": [
-        "Oi! Como você está se sentindo agora?",
-        "Olá! O que está passando pela sua cabeça hoje?",
-        "Boa tarde! Como você está se sentindo?",
-        "Oi, que bom ter você por aqui. Como posso te ouvir hoje?",
-        "Olá! Quer conversar sobre alguma coisa?"
+        "Oi. O que está ocupando seus pensamentos agora?",
+        "Olá. Vamos tentar organizar essa preocupação por partes?"
+      ]
+    },
+    {
+      "tag": "despedida",
+      "padroes": [
+        "tchau",
+        "até mais",
+        "até logo",
+        "falou",
+        "preciso ir agora",
+        "vou sair agora",
+        "encerramos por aqui",
+        "até a próxima",
+        "me despeço",
+        "até amanhã"
+      ],
+      "respostas": [
+        "Até mais. Faça uma pausa e retome uma coisa de cada vez.",
+        "Tchau. Lembre-se de respirar e voltar ao que está ao seu alcance."
       ]
     },
     {
@@ -108,10 +52,109 @@
         "???",
         "não sei explicar",
         "tanto faz",
-        "hm"
+        "hm",
+        "...",
+        "qwertyuiop",
+        "hã?",
+        "blablabla",
+        "[texto ilegível]",
+        "não faz sentido nenhum",
+        "mensagem confusa"
       ],
       "respostas": [
-        "Não sei se entendi bem. Você consegue me contar um pouco mais sobre o que está acontecendo?"
+        "Não consegui acompanhar. Pode explicar com uma frase de cada vez?",
+        "A mensagem ficou confusa para mim. Tenta escrever de novo, sem pressa."
+      ]
+    },
+    {
+      "tag": "estudos_trabalho",
+      "padroes": [
+        "amanhã tem prova",
+        "amanhã tenho uma prova",
+        "estou ansioso para a prova de amanhã",
+        "estou preocupado com a prova",
+        "tenho prova amanhã e estou nervoso",
+        "a prova está me deixando ansioso",
+        "estou com medo de ir mal na prova",
+        "não consigo parar de pensar na prova de amanhã",
+        "preciso estudar para a prova e estou preocupado",
+        "e se eu não souber responder as questões da prova",
+        "Tenho uma prova esta semana.",
+        "Estou preocupado com os estudos.",
+        "Meu trabalho acumulou tarefas.",
+        "Fui mal numa avaliação.",
+        "Preciso terminar uma atividade.",
+        "Tenho uma apresentação na faculdade.",
+        "Não consigo avançar nessa matéria.",
+        "Recebi uma tarefa com prazo curto.",
+        "A entrevista de emprego me deixou preocupado.",
+        "Quero organizar minha rotina de estudo."
+      ],
+      "respostas": [
+        "A prova está tomando espaço na sua cabeça. Escolha um tópico para revisar e marque também a hora de parar.",
+        "Muita tarefa pode dar sensação de urgência. Anote tudo e escolha só a próxima ação possível."
+      ]
+    },
+    {
+      "tag": "relacionamentos",
+      "padroes": [
+        "estou nervoso para falar em público",
+        "tenho medo de conversar com pessoas novas",
+        "estou ansioso para conhecer gente nova",
+        "não sei como agir na reunião",
+        "fico nervoso quando todos olham para mim",
+        "estou preocupado com o que vão pensar de mim",
+        "Tive um desentendimento com um amigo.",
+        "Estou preocupado com meu relacionamento.",
+        "Minha família discorda da minha escolha.",
+        "Um amigo parou de falar comigo.",
+        "Não sei como conversar com alguém importante.",
+        "Fiquei magoado com uma pessoa próxima.",
+        "Estou tentando colocar limites numa relação.",
+        "Sinto falta de alguém.",
+        "Meu colega e eu estamos em conflito.",
+        "Quero fazer novas amizades."
+      ],
+      "respostas": [
+        "É fácil imaginar vários cenários quando alguém demora a responder. Tente separar o que você sabe do que está supondo.",
+        "Essa conversa parece importante. Escreva o que precisa dizer e escolha um momento tranquilo para falar."
+      ]
+    },
+    {
+      "tag": "decisoes_mudancas",
+      "padroes": [
+        "estou preocupado com o futuro",
+        "não paro de pensar no que pode dar errado",
+        "tenho medo do que vai acontecer",
+        "e se tudo der errado",
+        "estou ansioso com o que vem pela frente",
+        "não sei o que vai acontecer amanhã",
+        "minha mente não para",
+        "estou muito agitado e preocupado",
+        "não consigo relaxar",
+        "estou com um frio na barriga",
+        "fico pensando demais em tudo",
+        "estou me sentindo sobrecarregado",
+        "estou ansioso para tomar uma decisão",
+        "não consigo escolher entre duas opções",
+        "tenho medo de fazer a escolha errada",
+        "estou em dúvida sobre o que fazer",
+        "e se eu me arrepender da decisão",
+        "preciso decidir mas estou nervoso",
+        "Preciso tomar uma decisão importante.",
+        "Estou pensando em mudar de curso.",
+        "Não sei qual caminho escolher.",
+        "Uma mudança está me deixando inseguro.",
+        "Tenho duas opções e estou indeciso.",
+        "Estou preocupado com o que vem pela frente.",
+        "Quero pedir ajuda para resolver uma situação.",
+        "Meu plano precisa mudar.",
+        "Estou avaliando uma nova oportunidade.",
+        "Não sei por onde começar."
+      ],
+      "respostas": [
+        "A incerteza pode fazer a mente correr. Coloque as opções no papel e decida apenas qual informação falta.",
+        "Você não precisa resolver o futuro inteiro agora. Escolha um passo pequeno para hoje."
       ]
     }
   ]

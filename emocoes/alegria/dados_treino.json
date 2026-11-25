@@ -4,18 +4,118 @@
   "intencoes": [
     {
       "tag": "saudacao",
-      "padroes": ["oi", "olá", "e aí", "bom dia"],
-      "respostas": ["PREENCHA: respostas da ALEGRIA para saudação"]
+      "padroes": [
+        "oi",
+        "olá",
+        "e aí",
+        "bom dia",
+        "boa tarde",
+        "tudo bem?",
+        "fala comigo",
+        "hey",
+        "salve",
+        "como vai?"
+      ],
+      "respostas": [
+        "Oi! Que bom ter você por aqui. O que vamos conversar?",
+        "Olá! Espero que seu dia tenha espaço para alguma coisa boa."
+      ]
     },
     {
       "tag": "despedida",
-      "padroes": ["tchau", "até mais", "falou"],
-      "respostas": ["PREENCHA: respostas da ALEGRIA para despedida"]
+      "padroes": [
+        "tchau",
+        "até mais",
+        "falou",
+        "até logo",
+        "preciso ir agora",
+        "vou sair agora",
+        "encerramos por aqui",
+        "até a próxima",
+        "me despeço",
+        "até amanhã"
+      ],
+      "respostas": [
+        "Até mais! Leva com você alguma coisa boa deste momento.",
+        "Tchau! Um passo de cada vez também conta como progresso."
+      ]
     },
     {
       "tag": "nao_entendi",
-      "padroes": ["asdfgh", "???", "hm"],
-      "respostas": ["PREENCHA: respostas da ALEGRIA quando não entende"]
+      "padroes": [
+        "asdfgh",
+        "???",
+        "hm",
+        "...",
+        "qwertyuiop",
+        "não sei explicar",
+        "hã?",
+        "blablabla",
+        "[texto ilegível]",
+        "não faz sentido nenhum",
+        "mensagem confusa"
+      ],
+      "respostas": [
+        "Não consegui acompanhar, mas quero entender. Pode explicar de outro jeito?",
+        "A mensagem ficou meio embaralhada. Tenta mais uma vez?"
+      ]
+    },
+    {
+      "tag": "estudos_trabalho",
+      "padroes": [
+        "Tenho uma prova esta semana.",
+        "Estou preocupado com os estudos.",
+        "Meu trabalho acumulou tarefas.",
+        "Fui mal numa avaliação.",
+        "Preciso terminar uma atividade.",
+        "Tenho uma apresentação na faculdade.",
+        "Não consigo avançar nessa matéria.",
+        "Recebi uma tarefa com prazo curto.",
+        "A entrevista de emprego me deixou preocupado.",
+        "Quero organizar minha rotina de estudo."
+      ],
+      "respostas": [
+        "Uma dificuldade não apaga o que você já aprendeu. Vamos escolher um passo pequeno para avançar?",
+        "Tem algo para celebrar no esforço também. O que você pode ajustar para a próxima tentativa?"
+      ]
+    },
+    {
+      "tag": "relacionamentos",
+      "padroes": [
+        "Tive um desentendimento com um amigo.",
+        "Estou preocupado com meu relacionamento.",
+        "Minha família discorda da minha escolha.",
+        "Um amigo parou de falar comigo.",
+        "Não sei como conversar com alguém importante.",
+        "Fiquei magoado com uma pessoa próxima.",
+        "Estou tentando colocar limites numa relação.",
+        "Sinto falta de alguém.",
+        "Meu colega e eu estamos em conflito.",
+        "Quero fazer novas amizades."
+      ],
+      "respostas": [
+        "Que bom quando existe espaço para conversar. Diga com carinho o que você sente e escute o outro lado.",
+        "Relações importantes também passam por momentos difíceis. Um gesto honesto pode abrir caminho."
+      ]
+    },
+    {
+      "tag": "decisoes_mudancas",
+      "padroes": [
+        "Preciso tomar uma decisão importante.",
+        "Estou pensando em mudar de curso.",
+        "Não sei qual caminho escolher.",
+        "Uma mudança está me deixando inseguro.",
+        "Tenho duas opções e estou indeciso.",
+        "Estou preocupado com o que vem pela frente.",
+        "Quero pedir ajuda para resolver uma situação.",
+        "Meu plano precisa mudar.",
+        "Estou avaliando uma nova oportunidade.",
+        "Não sei por onde começar."
+      ],
+      "respostas": [
+        "Uma nova possibilidade pode trazer coisa boa. Vamos comparar as opções e encontrar um primeiro passo?",
+        "Você não precisa ter o plano inteiro agora. Escolher uma etapa já põe as coisas em movimento."
+      ]
     }
   ]
 }

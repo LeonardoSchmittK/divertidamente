@@ -1,91 +1,58 @@
-"""
-Script de treinamento individual de uma emoção.
+"""Treina classificador e gerador de uma emoção por vez.
 
-Uso:
-    python treinar.py <emoção> [epochs]
-
-Exemplos:
-    python treinar.py raiva          # Treina raiva com 200 epochs (padrão)
-    python treinar.py alegria 500    # Treina alegria com 500 epochs
+Uso: ``python treinar.py <emocao|todas> [epochs] [--seed 42]``.
 """
 
-import sys
+import argparse
 import os
+import sys
 
-# Garante que prints com caracteres especiais funcionem no Windows
-if sys.platform == 'win32':
-    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
 
-# Suprime avisos verbosos do TensorFlow
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
-
-from modelo_emocao import ModeloEmocao
-from gerador_lstm import GeradorLSTM
-
-EMOCOES_VALIDAS = ['raiva', 'medo', 'alegria', 'tristeza', 'nojinho','ansiedade']
+from nucleo_chatbot import EMOCOES
+from validar_dados import validar_datasets
 
 
-def main():
-    if len(sys.argv) < 2:
-        print("❌ Uso: python treinar.py <emoção> [epochs]")
-        print(f"   Emoções disponíveis: {', '.join(EMOCOES_VALIDAS)}")
-        sys.exit(1)
-
-    emocao = sys.argv[1].lower()
-
-    if emocao == 'todas':
-        treinadas = 0
-        for e in EMOCOES_VALIDAS:
-            arquivos = (
-                os.path.join('emocoes', e, 'dados_treino.json'),
-                os.path.join('emocoes', e, 'dados_respostas.json'),
-            )
-            if not all(os.path.isfile(caminho) for caminho in arquivos):
-                print(
-                    f"⚠️  Dados de treino incompletos para '{e}'; "
-                    'emoção ignorada.'
-                )
-                continue
-            _treinar_emocao(e, _parse_epochs())
-            treinadas += 1
-        if not treinadas:
-            print("❌ Nenhuma emoção tem todos os arquivos de treino necessários.")
-            sys.exit(1)
-        return
-
-    if emocao not in EMOCOES_VALIDAS:
-        print(f"❌ Emoção '{emocao}' não reconhecida.")
-        print(f"   Emoções disponíveis: {', '.join(EMOCOES_VALIDAS)}")
-        sys.exit(1)
-
-    _treinar_emocao(emocao, _parse_epochs())
-
-
-def _parse_epochs():
-    """Lê o número de epochs da linha de comando (padrão 200)."""
-    if len(sys.argv) >= 3:
-        try:
-            return int(sys.argv[2])
-        except ValueError:
-            print("⚠️  Epochs inválido, usando 200")
-    return 200
-
-
-def _treinar_emocao(emocao, epochs):
-    """Treina o classificador e o gerador LSTM da emoção."""
-    gerador = GeradorLSTM(emocao)
-    gerador.carregar_dados()
+def _treinar_emocao(emocao, epochs, seed):
+    from gerador_lstm import GeradorLSTM
+    from modelo_emocao import ModeloEmocao
 
     modelo = ModeloEmocao(emocao)
-    modelo.treinar(epochs=epochs)
+    historico = modelo.treinar(epochs=epochs, seed=seed)
     modelo.salvar()
 
-    gerador.treinar(epochs=epochs)
+    gerador = GeradorLSTM(emocao)
+    gerador.treinar(epochs=epochs, seed=seed)
     gerador.salvar()
 
-    print(f"\n🎉 Treinamento da emoção '{emocao.upper()}' concluído!")
-    print(f"   Teste com: python chatbot.py --emocao {emocao}\n")
+    ultima_epoca = len(historico.history.get('loss', []))
+    print(
+        f"Treino de {emocao} concluído; classificador: {ultima_epoca} épocas, "
+        f"limiar de fallback {'calibrado' if modelo.limiar_calibrado else 'provisório'}."
+    )
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Treina os modelos DivertIA.')
+    parser.add_argument('emocao', choices=(*EMOCOES, 'todas'))
+    parser.add_argument('epochs', nargs='?', type=int, default=200)
+    parser.add_argument('--seed', type=int, default=42)
+    args = parser.parse_args(argv)
+    if args.epochs < 1:
+        parser.error('epochs precisa ser maior que zero.')
+
+    erros = validar_datasets()
+    if erros:
+        print('Treinamento cancelado; corrija os dados primeiro:', file=sys.stderr)
+        for erro in erros:
+            print(f'- {erro}', file=sys.stderr)
+        return 1
+
+    emocoes = list(EMOCOES) if args.emocao == 'todas' else [args.emocao]
+    for emocao in emocoes:
+        _treinar_emocao(emocao, args.epochs, args.seed)
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

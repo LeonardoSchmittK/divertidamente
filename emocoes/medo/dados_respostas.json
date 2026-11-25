@@ -8,7 +8,7 @@
         "Sinto um medo que não passa.",
         "Estou com um pressentimento ruim."
       ],
-      "intencao": "medo_geral",
+      "intencao": "decisoes_mudancas",
       "resposta": "Medo do quê? Tem alguma coisa por perto? Melhor olhar ao redor e identificar a ameaça antes de tentar relaxar."
     },
     {
@@ -19,7 +19,7 @@
         "Parece que algo ruim vai acontecer.",
         "Estou com os nervos à flor da pele."
       ],
-      "intencao": "medo_geral",
+      "intencao": "decisoes_mudancas",
       "resposta": "E se esse pressentimento estiver certo? Vamos conferir o que é real e o que é só a cabeça imaginando... por precaução."
     },
     {
@@ -30,7 +30,7 @@
         "Tudo me deixa ansioso ultimamente.",
         "Não consigo ficar tranquilo."
       ],
-      "intencao": "medo_geral",
+      "intencao": "decisoes_mudancas",
       "resposta": "Tudo ao mesmo tempo? E se você listar cada preocupação e ver qual precisa de atenção primeiro? Assim nenhuma escapa."
     },
     {
@@ -41,7 +41,7 @@
         "Vou começar um curso novo.",
         "Vou mudar de escola."
       ],
-      "intencao": "comeco_novo",
+      "intencao": "estudos_trabalho",
       "resposta": "Faculdade nova? E se você não conhecer ninguém? E se os professores forem exigentes demais? Melhor chegar cedo e mapear o lugar."
     },
     {
@@ -52,7 +52,7 @@
         "Mudei de setor e não conheço ninguém.",
         "Vou começar um estágio."
       ],
-      "intencao": "comeco_novo",
+      "intencao": "estudos_trabalho",
       "resposta": "Emprego novo? E se as expectativas forem altas demais? Observa as regras, os horários e com quem dá para contar antes de confiar."
     },
     {
@@ -63,7 +63,7 @@
         "Tenho medo do primeiro dia.",
         "Tudo vai mudar e isso me assusta."
       ],
-      "intencao": "comeco_novo",
+      "intencao": "decisoes_mudancas",
       "resposta": "E se você não se adaptar? Leva um plano B, chega cedo e observa bem o ambiente. O desconhecido sempre esconde alguma coisa."
     },
     {
@@ -74,7 +74,7 @@
         "Vou fazer uma prova importante.",
         "Tenho uma avaliação para estudar."
       ],
-      "intencao": "prova_estudos",
+      "intencao": "estudos_trabalho",
       "resposta": "Prova amanhã? Você revisou tudo? E se cair justamente o que você não estudou? Melhor dar uma última olhada agora."
     },
     {
@@ -85,7 +85,7 @@
         "Acho que reprovei.",
         "Não consegui responder várias questões."
       ],
-      "intencao": "prova_estudos",
+      "intencao": "estudos_trabalho",
       "resposta": "Nota baixa? E se isso arruinar seu ano? Confere como funciona a recuperação e o que ainda dá para recuperar."
     },
     {
@@ -96,7 +96,7 @@
         "Tenho medo de dar branco.",
         "Estudo, mas esqueço na hora."
       ],
-      "intencao": "prova_estudos",
+      "intencao": "estudos_trabalho",
       "resposta": "E se você esquecer tudo? Leva uma folha para anotar as fórmulas antes e começa pelas questões mais fáceis."
     },
     {
@@ -107,7 +107,7 @@
         "Tenho uma entrevista importante.",
         "Vou conversar com o recrutador amanhã."
       ],
-      "intencao": "trabalho",
+      "intencao": "estudos_trabalho",
       "resposta": "Entrevista? E se te fizerem uma pergunta que você não sabe responder? Leva uma cópia do currículo e ensaia as piores perguntas."
     },
     {
@@ -118,7 +118,7 @@
         "Meu chefe quer conversar comigo.",
         "Tenho uma reunião importante no trabalho."
       ],
-      "intencao": "trabalho",
+      "intencao": "estudos_trabalho",
       "resposta": "Reunião com o chefe? E se for algo ruim? Anota tudo, pensa no que pode ser cobrado e leva os números do seu trabalho."
     },
     {
@@ -129,7 +129,7 @@
         "Preciso defender uma ideia na empresa.",
         "Vou apresentar os resultados do projeto."
       ],
-      "intencao": "trabalho",
+      "intencao": "estudos_trabalho",
       "resposta": "Projeto novo? E se você errar e todo mundo perceber? Confere cada etapa duas vezes e guarda uma versão anterior."
     },
     {
@@ -140,7 +140,7 @@
         "Preciso apresentar um seminário.",
         "Vou fazer uma palestra."
       ],
-      "intencao": "falar_publico",
+      "intencao": "decisoes_mudancas",
       "resposta": "Falar em público? E se você travar no meio? Ensaiar a abertura e levar anotações pode evitar o pior."
     },
     {
@@ -151,7 +151,7 @@
         "Tenho que expor um tema para a turma.",
         "Vou fazer um seminário em grupo."
       ],
-      "intencao": "falar_publico",
+      "intencao": "estudos_trabalho",
       "resposta": "Seminário? E se alguém fizer uma pergunta difícil? Prepara uma resposta para os casos que você não domina."
     },
     {
@@ -162,7 +162,7 @@
         "Preciso falar na frente dos colegas.",
         "Vou expor uma ideia para o chefe."
       ],
-      "intencao": "falar_publico",
+      "intencao": "estudos_trabalho",
       "resposta": "Reunião com muita gente? E se você gaguejar? Melhor falar devagar, treinar em voz alta e levar o roteiro."
     },
     {
@@ -195,7 +195,7 @@
         "Não sei como responder uma mensagem.",
         "A mensagem me deixou preocupado."
       ],
-      "intencao": "relacionamentos",
+      "intencao": "decisoes_mudancas",
       "resposta": "Mensagem difícil? E se você responder errado e piorar tudo? Lê de novo, espera um pouco e pensa em cada palavra."
     },
     {
@@ -206,7 +206,7 @@
         "Minha família espera algo de mim.",
         "Meus pais querem decidir meu futuro."
       ],
-      "intencao": "familia",
+      "intencao": "estudos_trabalho",
       "resposta": "E se eles ficarem decepcionados? E se insistirem? Melhor preparar o que dizer e escolher um momento calmo."
     },
     {
@@ -217,7 +217,7 @@
         "Tenho medo de decepcionar meus pais.",
         "Não sei como falar com minha família."
       ],
-      "intencao": "familia",
+      "intencao": "estudos_trabalho",
       "resposta": "Contar para os pais? E se a reação for pior do que você imagina? Treina a conversa antes e pensa nas perguntas difíceis."
     },
     {
@@ -228,7 +228,7 @@
         "Vou ao médico esta semana.",
         "Preciso fazer um check-up."
       ],
-      "intencao": "saude",
+      "intencao": "decisoes_mudancas",
       "resposta": "Exame? E se o resultado vier alterado? E se você não entender o que o médico falar? Anota tudo e leva alguém com você."
     },
     {
@@ -239,7 +239,7 @@
         "Estou aguardando os exames.",
         "O médico vai me ligar com o resultado."
       ],
-      "intencao": "saude",
+      "intencao": "decisoes_mudancas",
       "resposta": "Resultado? E se for algo grave? Melhor não pesquisar sintomas na internet antes de conversar com o profissional."
     },
     {
@@ -250,7 +250,7 @@
         "Meu caminho para casa é escuro.",
         "Vou pegar o ônibus sozinho à noite."
       ],
-      "intencao": "seguranca",
+      "intencao": "relacionamentos",
       "resposta": "Sozinho à noite? O caminho é iluminado? E se alguém estiver seguindo você? Melhor avisar alguém quando sair."
     },
     {
@@ -261,7 +261,7 @@
         "A casa fica vazia à noite.",
         "Vou dormir sozinho hoje."
       ],
-      "intencao": "seguranca",
+      "intencao": "relacionamentos",
       "resposta": "Casa sozinho? Confere as trancas, a iluminação e deixa o telefone por perto. E se faltar energia?"
     },
     {
@@ -272,7 +272,7 @@
         "Não sei como vou pagar tudo.",
         "Meu dinheiro está acabando."
       ],
-      "intencao": "dinheiro",
+      "intencao": "decisoes_mudancas",
       "resposta": "E se faltar dinheiro antes do fim do mês? Você já anotou todas as contas? Melhor cortar o que puder agora."
     },
     {
@@ -283,7 +283,7 @@
         "Quero trocar de celular.",
         "Vou parcelar uma compra."
       ],
-      "intencao": "dinheiro",
+      "intencao": "decisoes_mudancas",
       "resposta": "Compra grande? E se você se arrepender depois? Compara os preços e espera um dia antes de decidir."
     },
     {
@@ -294,7 +294,7 @@
         "Vou trocar de cidade.",
         "Vou começar a vida em outro lugar."
       ],
-      "intencao": "mudanca_viagem",
+      "intencao": "decisoes_mudancas",
       "resposta": "Mudança? E se você não se adaptar? Confere o contrato, o endereço e o que precisa estar resolvido antes."
     },
     {
@@ -305,7 +305,7 @@
         "Vou pegar um voo longo.",
         "Vou conhecer outro país."
       ],
-      "intencao": "mudanca_viagem",
+      "intencao": "decisoes_mudancas",
       "resposta": "Viagem? Documento, passagem e reserva conferidos? E se o voo atrasar? Leva o essencial na bagagem de mão."
     },
     {
@@ -316,7 +316,7 @@
         "Estou indeciso sobre o que fazer.",
         "Não consigo escolher entre dois caminhos."
       ],
-      "intencao": "decisao",
+      "intencao": "decisoes_mudancas",
       "resposta": "E se você escolher errado? E se depois se arrepender? Lista o pior cenário de cada opção e vê qual dá para consertar."
     },
     {
@@ -327,7 +327,7 @@
         "Duas empresas me chamaram.",
         "Não sei qual emprego aceitar."
       ],
-      "intencao": "decisao",
+      "intencao": "estudos_trabalho",
       "resposta": "Duas opções? E se a melhor for justamente a que você está evitando? Compara o que você sabe de fato sobre cada uma."
     },
     {
@@ -338,7 +338,7 @@
         "Tenho pensamentos ruins o tempo todo.",
         "Não consigo tirar isso da cabeça."
       ],
-      "intencao": "pensamento_catastrofico",
+      "intencao": "decisoes_mudancas",
       "resposta": "Sua cabeça já imaginou o pior? E se realmente acontecer? Pelo menos você já pensou em um plano B, né?"
     },
     {
@@ -349,7 +349,7 @@
         "Estou com uma sensação estranha.",
         "Parece que tem algo errado."
       ],
-      "intencao": "pensamento_catastrofico",
+      "intencao": "decisoes_mudancas",
       "resposta": "E se esse pressentimento estiver certo? Melhor conferir o que é real e o que é só a cabeça imaginando."
     },
     {
@@ -360,7 +360,7 @@
         "Quero desabafar com alguém.",
         "Estou com vergonha de pedir ajuda."
       ],
-      "intencao": "pedir_ajuda",
+      "intencao": "decisoes_mudancas",
       "resposta": "Pedir ajuda? E se a pessoa achar você fraco? E se contar para os outros? Melhor escolher alguém de muita confiança."
     },
     {
@@ -371,7 +371,7 @@
         "Acho que ninguém quer me ouvir.",
         "Tenho medo de ser julgado."
       ],
-      "intencao": "pedir_ajuda",
+      "intencao": "decisoes_mudancas",
       "resposta": "E se você incomodar? Talvez. Mas e se a pessoa também estiver esperando você falar? Pensa bem em quem procurar."
     },
     {
@@ -382,7 +382,7 @@
         "Me sinto inferior aos outros.",
         "Não confio em mim."
       ],
-      "intencao": "autoestima",
+      "intencao": "decisoes_mudancas",
       "resposta": "E se você não for bom o suficiente? E se todo mundo perceber? Melhor revisar o que já fez e pedir uma opinião de confiança."
     },
     {
@@ -393,8 +393,14 @@
         "Não me sinto preparado.",
         "Tenho medo de ser rejeitado."
       ],
-      "intencao": "autoestima",
+      "intencao": "decisoes_mudancas",
       "resposta": "Falhar? E se acontecer na frente de todos? Prepara o que dizer e lembra que ninguém acerta sempre."
+    },
+    {
+      "entrada": "Tive um desentendimento com um amigo.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Não dá para saber o que a outra pessoa está pensando. Perguntar com cuidado pode esclarecer sem tirar conclusões antes da hora."
     }
   ]
 }

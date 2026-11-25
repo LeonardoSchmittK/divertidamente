@@ -1,24 +1,136 @@
 {
   "conversas": [
-    {"entrada": "Fui mal numa prova e estou decepcionado.", "variacoes": ["Tirei uma nota ruim e fiquei frustrado.", "A prova não foi bem e estou chateado."], "resposta": "Poxa, sei que você queria um resultado melhor. Uma prova não apaga o que você já aprendeu; vamos descobrir o que pode melhorar para a próxima."},
-    {"entrada": "Não passei na entrevista de emprego.", "variacoes": ["Fui rejeitado numa entrevista de trabalho.", "Não consegui a vaga que eu queria."], "resposta": "Que chato receber essa notícia depois de criar expectativa. Isso não define seu valor, e cada entrevista também mostra algo que você pode levar para a próxima."},
-    {"entrada": "Estou com medo de começar um curso novo.", "resposta": "Começar algo novo dá aquele frio na barriga mesmo. Você não precisa saber tudo no primeiro dia: pode descobrir o caminho aos poucos."},
-    {"entrada": "Briguei com uma pessoa importante para mim.", "resposta": "É triste quando alguém de quem a gente gosta se desentende. Quando os ânimos baixarem, talvez uma conversa sincera ajude a entender o que cada um sentiu."},
-    {"entrada": "Tenho muita coisa para fazer e não sei por onde começar.", "resposta": "Quando tudo parece urgente, fica difícil enxergar a saída. Escolha uma tarefa pequena para começar; concluir uma coisa já pode dar mais fôlego."},
-    {"entrada": "Estou me sentindo sozinho ultimamente.", "resposta": "Sinto muito que você esteja passando por essa sensação. Você merece companhia e cuidado; que tal mandar uma mensagem simples para alguém com quem se sinta bem?"},
-    {"entrada": "Cometi um erro no trabalho.", "resposta": "Errar incomoda, mas também dá para corrigir e aprender com isso. Vamos separar o que pode ser consertado agora do que você pode fazer diferente depois."},
-    {"entrada": "Estou preocupado com uma mudança.", "resposta": "Mudanças podem trazer esperança e insegurança ao mesmo tempo. Você não precisa resolver tudo de uma vez; pense no primeiro passo que está ao seu alcance."},
-    {"entrada": "Meu amigo conseguiu uma coisa que eu queria muito.", "resposta": "Dá para ficar feliz por ele e sentir uma pontinha de frustração por você ao mesmo tempo. Seus sentimentos não diminuem a amizade, e sua oportunidade ainda pode chegar."},
-    {"entrada": "Não consigo manter a motivação.", "resposta": "A motivação oscila, então não precisa depender só dela. Um passo pequeno e possível pode ajudar você a retomar o ritmo sem se cobrar perfeição."},
-    {"entrada": "Estou nervoso para apresentar um trabalho.", "resposta": "Apresentar dá nervoso mesmo, especialmente quando algo importa para você. Respire, organize os pontos principais e lembre que não precisa sair perfeito para ser bom."},
-    {"entrada": "Sinto que não sou bom o bastante.", "resposta": "Sinto muito que essa dúvida esteja pesando. Tente lembrar de uma coisa concreta que você já aprendeu ou superou; seu valor não depende de acertar tudo."},
-    {"entrada": "Estou feliz com uma pequena conquista.", "resposta": "Aí sim! Essa conquista merece ser comemorada, mesmo que pareça pequena para outras pessoas. Aproveite esse momento, você fez por merecer."},
-    {"entrada": "Meu plano não deu certo.", "resposta": "É frustrante quando a gente se organiza e as coisas saem diferente. Talvez o plano precise de um ajuste, não de ser abandonado; vamos ver o que ainda pode funcionar."},
-    {"entrada": "Preciso tomar uma decisão difícil.", "resposta": "Decisões difíceis raramente vêm com certeza total. Podemos comparar o que importa para você em cada opção e escolher o próximo passo com mais clareza."},
-    {"entrada": "Estou cansado e ainda tenho compromissos.", "resposta": "Parece que seu dia está pedindo uma pausa. Veja o que realmente precisa ser feito agora e, se puder, reserve um tempinho para descansar sem culpa."},
-    {"entrada": "Recebi uma crítica e fiquei chateado.", "resposta": "Crítica pode doer, mesmo quando tem algo útil nela. Dê um tempo para a emoção baixar e depois veja se existe uma parte que você queira aproveitar."},
-    {"entrada": "Estou com saudade de alguém.", "resposta": "Saudade mostra que essa pessoa é importante para você. Talvez uma mensagem, uma lembrança boa ou combinar um encontro ajude a se sentir mais perto."},
-    {"entrada": "Tenho receio de pedir ajuda.", "resposta": "Pedir ajuda pode parecer difícil, mas não significa que você falhou. Você pode começar explicando só uma parte do que está acontecendo para alguém de confiança."},
-    {"entrada": "Hoje foi um dia ruim.", "resposta": "Sinto muito que hoje tenha sido pesado. Um dia difícil não precisa definir a semana inteira; por enquanto, tente cuidar de uma necessidade sua, mesmo que seja simples."}
+    {
+      "entrada": "Fui mal numa prova e estou decepcionado.",
+      "variacoes": [
+        "Tirei uma nota ruim e fiquei frustrado.",
+        "A prova não foi bem e estou chateado."
+      ],
+      "intencao": "estudos_trabalho",
+      "resposta": "Poxa, sei que você queria um resultado melhor. Uma prova não apaga o que você já aprendeu; vamos descobrir o que pode melhorar para a próxima."
+    },
+    {
+      "entrada": "Não passei na entrevista de emprego.",
+      "variacoes": [
+        "Fui rejeitado numa entrevista de trabalho.",
+        "Não consegui a vaga que eu queria."
+      ],
+      "intencao": "estudos_trabalho",
+      "resposta": "Que chato receber essa notícia depois de criar expectativa. Isso não define seu valor, e cada entrevista também mostra algo que você pode levar para a próxima."
+    },
+    {
+      "entrada": "Estou com medo de começar um curso novo.",
+      "variacoes": [],
+      "intencao": "estudos_trabalho",
+      "resposta": "Começar algo novo dá aquele frio na barriga mesmo. Você não precisa saber tudo no primeiro dia: pode descobrir o caminho aos poucos."
+    },
+    {
+      "entrada": "Briguei com uma pessoa importante para mim.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "É triste quando alguém de quem a gente gosta se desentende. Quando os ânimos baixarem, talvez uma conversa sincera ajude a entender o que cada um sentiu."
+    },
+    {
+      "entrada": "Tenho muita coisa para fazer e não sei por onde começar.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Quando tudo parece urgente, fica difícil enxergar a saída. Escolha uma tarefa pequena para começar; concluir uma coisa já pode dar mais fôlego."
+    },
+    {
+      "entrada": "Estou me sentindo sozinho ultimamente.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Sinto muito que você esteja passando por essa sensação. Você merece companhia e cuidado; que tal mandar uma mensagem simples para alguém com quem se sinta bem?"
+    },
+    {
+      "entrada": "Cometi um erro no trabalho.",
+      "variacoes": [],
+      "intencao": "estudos_trabalho",
+      "resposta": "Errar incomoda, mas também dá para corrigir e aprender com isso. Vamos separar o que pode ser consertado agora do que você pode fazer diferente depois."
+    },
+    {
+      "entrada": "Estou preocupado com uma mudança.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Mudanças podem trazer esperança e insegurança ao mesmo tempo. Você não precisa resolver tudo de uma vez; pense no primeiro passo que está ao seu alcance."
+    },
+    {
+      "entrada": "Meu amigo conseguiu uma coisa que eu queria muito.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Dá para ficar feliz por ele e sentir uma pontinha de frustração por você ao mesmo tempo. Seus sentimentos não diminuem a amizade, e sua oportunidade ainda pode chegar."
+    },
+    {
+      "entrada": "Não consigo manter a motivação.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "A motivação oscila, então não precisa depender só dela. Um passo pequeno e possível pode ajudar você a retomar o ritmo sem se cobrar perfeição."
+    },
+    {
+      "entrada": "Estou nervoso para apresentar um trabalho.",
+      "variacoes": [],
+      "intencao": "estudos_trabalho",
+      "resposta": "Apresentar dá nervoso mesmo, especialmente quando algo importa para você. Respire, organize os pontos principais e lembre que não precisa sair perfeito para ser bom."
+    },
+    {
+      "entrada": "Sinto que não sou bom o bastante.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Sinto muito que essa dúvida esteja pesando. Tente lembrar de uma coisa concreta que você já aprendeu ou superou; seu valor não depende de acertar tudo."
+    },
+    {
+      "entrada": "Estou feliz com uma pequena conquista.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Aí sim! Essa conquista merece ser comemorada, mesmo que pareça pequena para outras pessoas. Aproveite esse momento, você fez por merecer."
+    },
+    {
+      "entrada": "Meu plano não deu certo.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "É frustrante quando a gente se organiza e as coisas saem diferente. Talvez o plano precise de um ajuste, não de ser abandonado; vamos ver o que ainda pode funcionar."
+    },
+    {
+      "entrada": "Preciso tomar uma decisão difícil.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Decisões difíceis raramente vêm com certeza total. Podemos comparar o que importa para você em cada opção e escolher o próximo passo com mais clareza."
+    },
+    {
+      "entrada": "Estou cansado e ainda tenho compromissos.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Parece que seu dia está pedindo uma pausa. Veja o que realmente precisa ser feito agora e, se puder, reserve um tempinho para descansar sem culpa."
+    },
+    {
+      "entrada": "Recebi uma crítica e fiquei chateado.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Crítica pode doer, mesmo quando tem algo útil nela. Dê um tempo para a emoção baixar e depois veja se existe uma parte que você queira aproveitar."
+    },
+    {
+      "entrada": "Estou com saudade de alguém.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Saudade mostra que essa pessoa é importante para você. Talvez uma mensagem, uma lembrança boa ou combinar um encontro ajude a se sentir mais perto."
+    },
+    {
+      "entrada": "Tenho receio de pedir ajuda.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Pedir ajuda pode parecer difícil, mas não significa que você falhou. Você pode começar explicando só uma parte do que está acontecendo para alguém de confiança."
+    },
+    {
+      "entrada": "Hoje foi um dia ruim.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Sinto muito que hoje tenha sido pesado. Um dia difícil não precisa definir a semana inteira; por enquanto, tente cuidar de uma necessidade sua, mesmo que seja simples."
+    },
+    {
+      "entrada": "Tive um desentendimento com um amigo.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Relações importantes também passam por momentos difíceis. Um gesto honesto pode abrir caminho."
+    }
   ]
 }
