@@ -1,6 +1,6 @@
 # Treinamento individual das emoções
 
-Medo é a referência e já está treinado. Os outros cinco integrantes usam este roteiro para preparar, treinar e validar **somente a própria emoção**. O exemplo usa Alegria.
+Medo é a referência e já está treinado. Usem esse roteiro para preparar, treinar e validar a própria emoção. O exemplo usa Alegria.
 
 | Voz | Identificador | O que aparece na reação |
 | --- | --- | --- |
@@ -9,15 +9,15 @@ Medo é a referência e já está treinado. Os outros cinco integrantes usam est
 | Tristeza | `tristeza` | Melancolia dramática por pequenos acontecimentos. |
 | Nojinho | `nojinho` | Crítica exagerada ao absurdo, ao gosto ou ao estilo. |
 | Ansiedade | `ansiedade` | Uma sequência acelerada de possibilidades e detalhes. |
-| Medo | `medo` | Alarme imediato e susto de desenho. Referência de davidcrech. |
+| Medo | `medo` | Alarme imediato e susto de desenho. |
 
 ## 1. Preparar a base pronta
 
 Se esta é sua primeira cópia do repositório, clone a branch da entrega.
 
 ~~~powershell
-git clone --branch base-para-treinamento https://github.com/davidcrech/BASE-A3-IA.git
-Set-Location BASE-A3-IA
+git clone --branch base-para-treinamento <url-do-repo>
+Set-Location <repo>
 ~~~
 
 Se já tem uma cópia, atualize `base-para-treinamento` antes de editar. No Windows, crie o ambiente com Python 3.12. Se `.venv` já existir, pule o primeiro comando abaixo.
@@ -70,7 +70,7 @@ Você encontrará os resultados em `avaliacao/resultados/alegria/`.
 - `metricas.json` reúne acurácia, macro-F1, matriz de confusão e comparação com Naive Bayes.
 - `revisao.csv` é a sua leitura humana. Registre nome e notas de 1 a 5 em pertinência, identidade emocional, entretenimento e respeito. Dê exemplos para notas 1, 2 e 5. Se repetir a avaliação durante ajustes, use `--saida var/nova-avaliacao` para preservar os registros anteriores.
 
-Como meta inicial da equipe, compare seu resultado com a [referência de Medo](../avaliacao/resultados/medo/analise.md). Confirme as seis falas, a réplica encadeada em uma vitória, o pedido de contexto quando falta assunto e a continuidade na mesma sessão. Anote qualquer fala que pareça genérica, lenta ou desrespeitosa.
+Como meta inicial, compare seu resultado com a [referência de Medo](../avaliacao/resultados/medo/analise.md). Confirme as seis falas, a réplica encadeada em uma vitória, o pedido de contexto quando falta assunto e a continuidade na mesma sessão. Anote qualquer fala que pareça genérica ou lenta.
 
 ## 5. Entregar o que você fez
 
