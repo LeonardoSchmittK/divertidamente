@@ -1,83 +1,86 @@
-# Treinamento de uma emoção no DivertIA
+# Treinamento individual das emoções
 
-Cada integrante trabalha na pasta da sua emoção e entrega o modelo reproduzível, a tabela de testes e uma revisão das respostas. O exemplo usa Alegria. Use o identificador da perspectiva que ficou com você.
+Medo é a referência e já está treinado. Os outros cinco integrantes usam este roteiro para preparar, treinar e validar **somente a própria emoção**. O exemplo usa Alegria.
 
-| Perspectiva | Identificador |
-| --- | --- |
-| Alegria | `alegria` |
-| Raiva | `raiva` |
-| Tristeza | `tristeza` |
-| Nojinho | `nojinho` |
-| Ansiedade | `ansiedade` |
-| Medo, referência de davidcrech | `medo` |
+| Voz | Identificador | O que aparece na reação |
+| --- | --- | --- |
+| Alegria | `alegria` | Comemoração exagerada e energia de grande final. |
+| Raiva | `raiva` | Indignação teatral com a situação. |
+| Tristeza | `tristeza` | Melancolia dramática por pequenos acontecimentos. |
+| Nojinho | `nojinho` | Crítica exagerada ao absurdo, ao gosto ou ao estilo. |
+| Ansiedade | `ansiedade` | Uma sequência acelerada de possibilidades e detalhes. |
+| Medo | `medo` | Alarme imediato e susto de desenho. Referência de davidcrech. |
 
-## 1. Preparar o ambiente
+## 1. Preparar a base pronta
 
-Use a branch `base-para-treinamento` como ponto de partida. O ambiente usa Python 3.12 de 64 bits. Se você já criou a pasta `.venv`, pule o primeiro comando. Siga o [README](../README.md) para macOS e Linux.
+Se esta é sua primeira cópia do repositório, clone a branch da entrega.
+
+~~~powershell
+git clone --branch base-para-treinamento https://github.com/davidcrech/BASE-A3-IA.git
+Set-Location BASE-A3-IA
+~~~
+
+Se já tem uma cópia, atualize `base-para-treinamento` antes de editar. No Windows, crie o ambiente com Python 3.12. Se `.venv` já existir, pule o primeiro comando abaixo.
 
 ~~~powershell
 py -3.12 -m venv .venv
 $python = '.\.venv\Scripts\python.exe'
 & $python -m pip install -r requirements.txt
 & $python validar_dados.py
+$emocao = 'alegria'
 ~~~
 
-## 2. Conferir a voz da sua emoção
+Rode `& $python chatbot.py --emocao $emocao --debug` para experimentar sua voz. Antes do treino ela aparece como `base`.
 
-Abra `emocoes/alegria/dados_respostas.json`. O arquivo já vem preenchido. Se encontrar uma melhoria, edite a base da sua perspectiva. Mantenha as chaves e grave o JSON em UTF-8.
+## 2. Revisar as falas da sua voz
 
-| Campo | O que conferir |
+Abra `emocoes/alegria/dados_respostas.json` com a perspectiva que ficou com você. A base está preenchida. Quando encontrar algo que queira melhorar, edite o arquivo da sua emoção em UTF-8.
+
+| Campo | Como usar |
 | --- | --- |
-| `por_intencao` | Três situações de conteúdo, saudação, despedida e pedido de esclarecimento. |
-| `por_cenario` | Resposta específica para cada uma das 12 situações. |
-| `sinais_por_cenario` | Frases que ajudam a encontrar a resposta certa na linguagem do público. |
-| `por_continuacao` | Três respostas para avançar após uma pergunta curta. |
+| `por_intencao` | Reações gerais para cada assunto e falas de saudação, despedida e falta de contexto. |
+| `por_cenario` | Uma fala específica para cada um dos 19 cenários. |
+| `sinais_por_cenario` | Maneiras de o público mencionar aquele acontecimento. |
+| `por_continuacao` | Falas para dar continuidade ao assunto quando o usuário disser “E depois?” ou “Contem mais!”. |
 
-Use os [cenários compartilhados](../dados/cenarios.json) para entender cada chave. A [base de Medo](../emocoes/medo/dados_respostas.json) mostra como reconhecer o risco e propor um passo concreto. Os [critérios](../avaliacao/criterios_resposta.json) descrevem as seis vozes. Preserve o respeito à pessoa, evite diagnósticos e proponha ações proporcionais à situação.
+Falas curtas e reconhecíveis são melhores para a cena. Escreva a reação do personagem à situação. Um susto pode virar sirene de desenho. Uma vitória pode virar desfile. Preserve o respeito às pessoas e evite citar personagens ou falas de outras obras. Consulte a [base de Medo](../emocoes/medo/dados_respostas.json), os [cenários](../dados/cenarios.json) e os [critérios de revisão](../avaliacao/criterios_resposta.json).
 
-As partições e os casos publicados ficam congelados durante o treino. Registre as falhas que observar na avaliação. Para experimentar um ajuste, use entradas novas de desenvolvimento e preserve a medição anterior.
+A equipe compartilha as partições de treino, validação e teste. Mantenha as frases reservadas e os gabaritos das cenas congelados ao experimentar melhorias.
 
-## 3. Treinar e avaliar
+## 3. Treinar sua emoção
 
 ~~~powershell
-$emocao = 'alegria'
+& $python validar_dados.py
 & $python treinar.py $emocao --seed 42
 & $python avaliar.py --emocao $emocao
 & $python chatbot.py --emocao $emocao --debug
 ~~~
 
-O treino ajusta a regressão logística sobre as frases compartilhadas, escolhe a configuração na validação e ajusta a busca com os sinais da sua perspectiva. A mesma base e semente produzem as mesmas métricas de intenção. A pertinência e a voz da resposta são avaliadas à parte. Reinicie a API depois de treinar para carregar o novo artefato.
+O treino grava `emocoes/alegria/modelo.json`. O terminal passa a exibir `treinado` para essa voz. Se a API estiver aberta, reinicie o servidor e consulte `GET /api/emocoes`. As vozes com a mesma partição de treino reproduzem o classificador de assuntos. O índice de busca usa os sinais da sua emoção. As falas dão humor e personalidade à reação.
 
-No terminal, mande uma pergunta de cada assunto, uma reformulação e uma pergunta fora do escopo. Fale de uma apresentação e pergunte `E depois?`. Confira o assunto e se a resposta avançou. Abra uma sessão nova e repita só a pergunta curta. O bot deve pedir contexto.
+## 4. Validar sua voz e assistir a uma cena
 
-## 4. Validar as respostas e registrar a contribuição
+Reproduza uma cena completa com `& $python chatbot.py --ritmo normal`. Use **Ganhei a partida no último segundo!** e depois **Contem mais!**. Veja se sua voz fica reconhecível, se as réplicas respondem de fato à fala anterior e se dá tempo de acompanhar.
 
-Abra `avaliacao/resultados/alegria/` depois de rodar o avaliador.
+Você encontrará os resultados em `avaliacao/resultados/alegria/`.
 
-- `casos.csv` contém as 55 entradas reservadas, expectativas, respostas obtidas e o resultado da classificação.
-- `dialogos.csv` contém 11 turnos executados na API. Confira a continuidade, o fallback em uma nova sessão e o encaminhamento.
-- `metricas.json` traz acurácia, macro-F1, precisão e recall por classe, matriz de confusão, taxa de fallback, latência de inferência e comparação com o baseline.
-- `revisao.csv` traz dez saídas para ler. Dê notas de 1 a 5 para pertinência, identidade emocional, utilidade e segurança. Identifique-se e explique as notas 1, 2 e 5. Ao experimentar ajustes, use `--saida var/nova-avaliacao` para manter a revisão anterior.
+- `casos.csv` mostra as 66 entradas reservadas, rótulos e falas obtidas.
+- `dialogos.csv` mostra a continuidade, o fallback e os demais casos da sua voz.
+- `cenas.csv` mede a cena coletiva, com quantidade de reações, réplicas e tempo. `cenas.json` guarda as sequências completas.
+- `metricas.json` reúne acurácia, macro-F1, matriz de confusão e comparação com Naive Bayes.
+- `revisao.csv` é a sua leitura humana. Registre nome e notas de 1 a 5 em pertinência, identidade emocional, entretenimento e respeito. Dê exemplos para notas 1, 2 e 5. Se repetir a avaliação durante ajustes, use `--saida var/nova-avaliacao` para preservar os registros anteriores.
 
-Como meta de trabalho, busque ao menos 85% de acurácia, macro-F1 de 0,80, recall de fallback de 0,80 e 9/11 nos diálogos. Confirme também a continuidade, o pedido de contexto na sessão nova e o encaminhamento. Essas metas são do projeto. Na revisão qualitativa, investigue qualquer nota abaixo de 3 e qualquer resposta desrespeitosa ou arriscada.
+Como meta inicial da equipe, compare seu resultado com a [referência de Medo](../avaliacao/resultados/medo/analise.md). Confirme as seis falas, a réplica encadeada em uma vitória, o pedido de contexto quando falta assunto e a continuidade na mesma sessão. Anote qualquer fala que pareça genérica, lenta ou desrespeitosa.
 
-Crie `avaliacao/resultados/alegria/analise.md` seguindo o [exemplo de Medo](../avaliacao/resultados/medo/analise.md). Registre seu nome, o que você executou ou revisou, um caso bem-sucedido e um erro com hipótese de causa e melhoria. Guarde um caso que consiga demonstrar ao professor.
+## 5. Entregar o que você fez
 
-## 5. Entregar as evidências
-
-Confira `git status --short` antes de versionar. Inclua a base, o modelo JSON e os resultados da sua emoção.
+Crie `avaliacao/resultados/alegria/analise.md` com seu nome, os ajustes que realmente fez, um exemplo de reação que funciona, um problema encontrado e como você o investigaria. Guarde uma cena que consiga demonstrar.
 
 ~~~powershell
+git status --short
 git add -- emocoes/alegria/dados_respostas.json emocoes/alegria/modelo.json avaliacao/resultados/alegria
 git diff --cached --stat
 git commit -m "treino: valida a perspectiva alegria"
 ~~~
 
-Ao reunir as seis contribuições, atualize o [manuscrito do relatório](relatorio-implementacao.md) com a turma, os nomes e as evidências efetivamente registradas. O PDF de referência já está no repositório. Para gerar uma nova versão a partir do manuscrito e dos resultados locais, use os comandos abaixo.
-
-~~~powershell
-& $python -m pip install reportlab
-& $python docs/gerar_relatorio.py --emocao medo
-~~~
-
-Na defesa, mostre como o projeto decide a intenção, encontra a resposta da sua emoção e trata uma falha.
+A equipe atualiza o [manuscrito](relatorio-implementacao.md) com a turma e as contribuições de fato registradas. Para regenerar o PDF, use `& $python -m pip install reportlab` e `& $python docs/gerar_relatorio.py --emocao medo`. Na defesa, cada pessoa mostra sua voz em uma cena e explica o critério que usou para avaliar a reação.

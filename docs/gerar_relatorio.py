@@ -18,7 +18,7 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import CondPageBreak, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import CondPageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 
 DOCS = Path(__file__).resolve().parent
@@ -26,7 +26,8 @@ RAIZ = DOCS.parent
 EMOCOES = ('medo', 'alegria', 'raiva', 'tristeza', 'nojinho', 'ansiedade')
 ROTULOS = {
     'estudos_trabalho': 'Estudos e trabalho', 'relacionamentos': 'Relacionamentos',
-    'decisoes_mudancas': 'Decisões e mudanças', 'saudacao': 'Saudação',
+    'decisoes_mudancas': 'Decisões e mudanças', 'cotidiano': 'Cotidiano',
+    'saudacao': 'Saudação',
     'despedida': 'Despedida', 'nao_entendi': 'Esclarecimento',
 }
 AZUL = colors.HexColor('#194967')
@@ -100,22 +101,25 @@ def dados(emocao):
         tabela_dados.append([rotulo, *(contagem[chave, p] for p in ('treino', 'validacao', 'teste'))])
     tabela_dados.append(['Total', *(sum(linha[i] for linha in tabela_dados[1:]) for i in (1, 2, 3))])
     fontes = Counter(registro['fonte'] for registro in corpus)
+    total_falas = sum(len(respostas[grupo]) for grupo in ('por_intencao', 'por_cenario', 'por_continuacao'))
     resumo = (f"{len(corpus)} entradas, com {fontes['tatoeba']} do Tatoeba e "
               f"{fontes['autoral']} simuladas. A base contém {len(cenario)} cenários "
-              f"e {sum(map(len, respostas.values()))} respostas para {emocao.capitalize()}.")
+              f"e {total_falas} falas para {emocao.capitalize()}, somando reações gerais, "
+              "reações de cenário e continuações.")
     return [*tabela(tabela_dados, [2.4, 1, 1, 1]), paragrafo(resumo, NOTA)]
 
 
 def fluxo():
-    desenho = Drawing(LARGURA, 141)
+    desenho = Drawing(LARGURA, 176)
     rotas = [
         ('Entrada e triagem', 'Risco explícito', 'Encaminhar para apoio humano'),
-        ('Contexto e classificação', 'Sem entendimento', 'Pedir esclarecimento'),
-        ('Busca por cenário', 'Sem cenário', 'Usar resposta geral da intenção'),
-        ('Resposta específica da emoção', '', ''),
+        ('Contexto e classificação', 'Tema desconhecido', 'Reação livre ou esclarecimento'),
+        ('Busca por cenário', 'Sem cenário', 'Reação geral da personagem'),
+        ('Reações das personagens', 'Sem gancho comum', 'Apresentar elenco sem réplicas'),
+        ('Cena com troca entre vozes', '', ''),
     ]
     for i, (etapa, decisao, saida) in enumerate(rotas):
-        y = 115 - i * 35
+        y = 150 - i * 35
         desenho.add(Rect(0, y, 159, 23, fillColor=FUNDO, strokeColor=LINHA))
         desenho.add(String(79, y+8, etapa, fontName='Helvetica-Bold', fontSize=9.4,
                            fillColor=AZUL, textAnchor='middle'))
@@ -128,6 +132,21 @@ def fluxo():
                                fontSize=8, fillColor=AZUL))
             desenho.add(String(265, y+8, saida, fontName='Helvetica', fontSize=9, fillColor=TEXTO))
     return [desenho, paragrafo('Figura 1. Caminho principal da mensagem e saídas alternativas.', NOTA)]
+
+
+def vozes(cenas):
+    cena = next(c for c in cenas if c['caso'] == 'vitoria_no_jogo')
+    linhas = [['Início', 'Personagem', 'Fala obtida na API']]
+    for evento in cena['eventos']:
+        personagem = evento['emocao'].capitalize()
+        if evento['tipo'] == 'replica':
+            personagem += ' para ' + evento['alvo'].capitalize()
+        segundos = f"{evento['inicio_ms'] / 1000:.1f} s".replace('.', ',')
+        linhas.append([segundos, personagem, evento['texto']])
+    duracao = f"{cena['duracao_ms'] / 1000:.1f}".replace('.', ',')
+    return [paragrafo(f"“{cena['mensagem']}”"),
+            paragrafo(f"Gancho {cena['gancho'] or 'ausente'}. A sequência dura {duracao} s.", NOTA),
+            *tabela(linhas, [0.7, 1.2, 4.3])]
 
 
 def exemplo_codigo():
@@ -143,30 +162,41 @@ def metricas(resultado):
     linhas = [['Medida no teste', 'Regressão logística', 'Naive Bayes']]
     linhas.append(['Acertos / casos', *[f"{r['acertos']} / {r['total_casos']}" for r in (modelo, referencia)]])
     for chave, rotulo in [('acuracia', 'Acurácia'), ('macro_f1', 'Macro-F1'),
-                          ('taxa_fallback', 'Taxa de fallback')]:
+                          ('taxa_fallback', 'Rótulo de esclarecimento')]:
         linhas.append([rotulo, porcento(modelo[chave]), porcento(referencia[chave])])
     dialogos = resultado['dialogos']
+    cenas = resultado['cenas']
     config = resultado['modelo']
     texto = (f"A perspectiva {resultado['emocao'].capitalize()} usou C = {config['C']} e "
              f"limiar {config['limiar']:.2f}. O macro-F1 na validação foi "
              f"{porcento(config['macro_f1_validacao'])}. Para "
              f"{resultado['recuperadas']} das {modelo['total_casos']} entradas, a resposta veio "
              f"de um cenário específico. Nos diálogos, {dialogos['acertos']} de {dialogos['total']} "
-             "turnos atenderam aos critérios conjuntos de intenção, uso de contexto e cenário solicitado.")
+             "turnos atenderam aos critérios de intenção, contexto e cenário solicitado. "
+             f"Na rota agregada, {cenas['acertos']} de {cenas['total']} cenas atenderam "
+             "às expectativas de gancho, vozes, réplicas e sequência.")
     return [*tabela(linhas, [1.7, 1.3, 1]), paragrafo(texto)]
 
 
 def explicar_falha(caso):
     esperado, observado = caso['intencao_esperada'], caso['intencao_obtida']
     exemplos = {
+        ('autoral-cotidiano_vitoria_chefao-1', 'estudos_trabalho'): (
+            'A expressão “passei do chefão” descreve uma vitória em jogo. “Passei” também aparece '
+            'em contextos de prova. Verificar a cobertura de chefes e fases no treino e testar novas '
+            'frases que usem o mesmo verbo em jogos e em avaliações.'),
+        ('autoral-prova_nervosismo-3', 'cotidiano'): (
+            'A frase nomeia a avaliação e a matéria, mas a classificação genérica perde a prova. '
+            'Testar variações de “deu branco” nos dois domínios ajuda a verificar se a confusão vem '
+            'da expressão compartilhada ou da cobertura insuficiente do vocabulário escolar.'),
         ('tatoeba-7590858', 'decisoes_mudancas'): (
             'A palavra “prova” indicava o domínio de estudo. A pergunta sobre a possibilidade de passar '
-            'acabou na classe de decisão. A resposta geral pergunta qual escolha poderia ser testada. '
+            'acabou na classe de decisão. A busca passou a procurar ganchos de escolha e mudança. '
             'Para investigar o peso da formulação, comparar na validação outras perguntas que comecem '
             'com “será que” e mantenham um assunto explícito.'),
         ('tatoeba-9015650', 'estudos_trabalho'): (
             'A relação entre irmãos é central, mas o modelo aceitou a classe de trabalho e estudo. '
-            'A resposta sobre um obstáculo e o peso do resultado perde a relação familiar. '
+            'A personagem reage ao assunto de escola ou trabalho e perde a relação familiar. '
             'Preparar novos cenários com parentesco e convivência para verificar se há cobertura '
             'de conflitos expressos sem palavras como “briga”.'),
         ('autoral-informal_minima-1', 'nao_entendi'): (
@@ -178,7 +208,7 @@ def explicar_falha(caso):
     if analise:
         return analise
     if observado == 'nao_entendi':
-        return ('A conversa perde uma oportunidade de responder dentro do domínio. Verificar a pontuação '
+        return ('O sistema perde uma oportunidade de usar o gancho específico. Verificar a pontuação '
                 'e o vocabulário de treino antes de mudar o limiar. Um limiar menor também pode aceitar '
                 'perguntas que deveriam ser esclarecidas.')
     if esperado == 'nao_entendi':
@@ -197,7 +227,8 @@ def explicar_falha(caso):
 def falhas(casos, origens):
     erros = [c for c in casos if c['intencao_esperada'] != c['intencao_obtida']]
     escolhidos, pares = [], set()
-    for caso in erros:
+    # Mostra uma falha sobre jogos quando há uma, junto de outros tipos de confusão.
+    for caso in sorted(erros, key=lambda item: item['intencao_esperada'] != 'cotidiano'):
         par = (caso['intencao_esperada'], caso['intencao_obtida'])
         if par not in pares:
             escolhidos.append(caso)
@@ -215,7 +246,8 @@ def falhas(casos, origens):
         if origem['fonte'] == 'tatoeba':
             credito = f" [{origem['autor']}, Tatoeba]({origem['referencia']})"
         secao += [paragrafo(f"{caso['id']}  |  De {esperada.lower()} para {obtida.lower()}", SUBTITULO),
-                  paragrafo(f"“{caso['mensagem']}”{credito}"),
+                  paragrafo(f"Usuário — “{caso['mensagem']}”{credito}"),
+                  paragrafo(f"Fala obtida — “{caso['texto_obtido']}”", NOTA),
                   paragrafo(explicar_falha(caso))]
     return secao
 
@@ -242,6 +274,7 @@ def gerar(emocao, saida):
     try:
         resultado = ler_json(pasta / 'metricas.json')
         casos = ler_csv(pasta / 'casos.csv')
+        cenas = ler_json(pasta / 'cenas.json')
     except FileNotFoundError as erro:
         raise SystemExit(f'Execute antes: python avaliar.py --emocao {emocao}\nArquivo ausente: {erro.filename}') from erro
     if resultado['emocao'] != emocao or len(casos) != resultado['classificacao']['total_casos']:
@@ -251,7 +284,7 @@ def gerar(emocao, saida):
         raise ValueError('O corpus foi alterado depois desta avaliação. Refaça o treino e a avaliação.')
     origens = {item['id']: item for item in ler_json(RAIZ / 'dados/intencoes.json')}
     blocos = {'dados': dados(emocao), 'fluxo': fluxo(), 'codigo': exemplo_codigo(),
-              'metricas': metricas(resultado), 'falhas': falhas(casos, origens)}
+              'metricas': metricas(resultado), 'falhas': falhas(casos, origens), 'vozes': vozes(cenas)}
     conteudo = (DOCS / 'relatorio-implementacao.md').read_text(encoding='utf-8').splitlines()
     itens = []
     linhas_tabela = []
@@ -265,7 +298,7 @@ def gerar(emocao, saida):
             linhas_tabela.clear()
         if linha.startswith('## '):
             if itens:
-                itens.append(PageBreak() if linha.startswith('## Referências') else CondPageBreak(225))
+                itens.append(CondPageBreak(465 if linha.startswith('## Referências') else 225))
                 itens.append(Spacer(1, 8))
             else:
                 itens.append(paragrafo('DivertIA', estilo('Projeto', 'Helvetica-Bold', 34, 40, AZUL)))
