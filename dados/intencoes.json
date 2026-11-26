@@ -1,0 +1,3110 @@
+[
+  {
+    "id": "tatoeba-3341541",
+    "texto": "Amanhã farei uma prova de inglês.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "prova_rotina",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/3341541",
+    "autor": "Ricardo14",
+    "criado_em": "2014-06-25 23:25:47",
+    "atualizado_em": "2014-06-25 23:25:47"
+  },
+  {
+    "id": "tatoeba-9847375",
+    "texto": "Eu odeio prova de raciocínio lógico.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "prova_rotina",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9847375",
+    "autor": "Ricardo14",
+    "criado_em": "2021-03-17 04:18:52",
+    "atualizado_em": "2021-03-17 04:18:52"
+  },
+  {
+    "id": "autoral-prova_rotina-3",
+    "texto": "Tenho duas provas na mesma semana e não sei em qual matéria começar.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "prova_rotina"
+  },
+  {
+    "id": "tatoeba-8642149",
+    "texto": "Acho que não fui bem na prova.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "prova_desempenho",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8642149",
+    "autor": "Ricardo14",
+    "criado_em": "2020-03-28 23:37:18",
+    "atualizado_em": "2020-03-28 23:37:18"
+  },
+  {
+    "id": "autoral-prova_desempenho-2",
+    "texto": "Acho que fiz uma prova boa, mas errei as questões que mais valiam.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "prova_desempenho"
+  },
+  {
+    "id": "tatoeba-7241244",
+    "texto": "Vou ficar de recuperação.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "recuperacao",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7241244",
+    "autor": "Ricardo14",
+    "criado_em": "2018-10-01 02:59:32",
+    "atualizado_em": "2018-10-01 02:59:32"
+  },
+  {
+    "id": "autoral-recuperacao-2",
+    "texto": "Fiquei abaixo da média e tenho recuperação no mês que vem.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "recuperacao"
+  },
+  {
+    "id": "tatoeba-6780362",
+    "texto": "Professor, não estou entendendo nada.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "aula_duvidas",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6780362",
+    "autor": "Ricardo14",
+    "criado_em": "2018-03-18 22:49:31",
+    "atualizado_em": "2018-03-18 22:49:31"
+  },
+  {
+    "id": "tatoeba-6326737",
+    "texto": "A minha professora é bem rígida.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "aula_duvidas",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6326737",
+    "autor": "Ricardo14",
+    "criado_em": "2017-09-25 15:45:52",
+    "atualizado_em": "2017-09-25 18:06:46"
+  },
+  {
+    "id": "autoral-aula_duvidas-3",
+    "texto": "Eu travo quando tenho que perguntar alguma coisa na aula.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "aula_duvidas"
+  },
+  {
+    "id": "tatoeba-6775624",
+    "texto": "Preciso estudar a matéria antes de dormir.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "estudo_noite",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6775624",
+    "autor": "ska2",
+    "criado_em": "2018-03-16 15:32:09",
+    "atualizado_em": "2018-03-16 15:32:09"
+  },
+  {
+    "id": "tatoeba-4676578",
+    "texto": "Eu gostaria de ter mais tempo para estudar mais.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "estudo_noite",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/4676578",
+    "autor": "Ricardo14",
+    "criado_em": "2015-11-04 18:37:58",
+    "atualizado_em": "2015-11-04 18:37:58"
+  },
+  {
+    "id": "autoral-estudo_noite-3",
+    "texto": "Depois do expediente chego em casa cansado e acabo não revisando a matéria.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "estudo_noite"
+  },
+  {
+    "id": "tatoeba-5925499",
+    "texto": "Eu acho que consegui fazer uma boa apresentação.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "apresentacao_retorno",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/5925499",
+    "autor": "Ricardo14",
+    "criado_em": "2017-03-07 11:18:06",
+    "atualizado_em": null
+  },
+  {
+    "id": "autoral-apresentacao_retorno-2",
+    "texto": "O pessoal fez várias perguntas depois dos meus slides e eu fiquei sem resposta.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "apresentacao_retorno"
+  },
+  {
+    "id": "tatoeba-8974851",
+    "texto": "Ainda não fiz meu trabalho de casa.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "tarefa_andamento",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8974851",
+    "autor": "Ricardo14",
+    "criado_em": "2020-08-13 19:47:47",
+    "atualizado_em": "2020-08-13 19:47:47"
+  },
+  {
+    "id": "tatoeba-7562096",
+    "texto": "Eu preciso terminar o trabalho de casa.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "tarefa_andamento",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7562096",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-08 03:44:10",
+    "atualizado_em": "2018-12-08 03:44:10"
+  },
+  {
+    "id": "autoral-tarefa_andamento-3",
+    "texto": "Tenho um relatório para terminar e não avancei quase nada.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "tarefa_andamento"
+  },
+  {
+    "id": "tatoeba-8621332",
+    "texto": "Você já fez estágio antes?",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "estagio_consulta",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8621332",
+    "autor": "Ricardo14",
+    "criado_em": "2020-03-19 13:05:04",
+    "atualizado_em": "2020-03-19 13:05:04"
+  },
+  {
+    "id": "autoral-estagio_consulta-2",
+    "texto": "Comecei o estágio esta semana e ainda me perco nos sistemas da empresa.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "estagio_consulta"
+  },
+  {
+    "id": "tatoeba-4459683",
+    "texto": "Eu terei uma entrevista de emprego na segunda-feira.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "processo_seletivo",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/4459683",
+    "autor": "Ricardo14",
+    "criado_em": "2015-08-19 03:00:23",
+    "atualizado_em": "2015-08-19 03:00:23"
+  },
+  {
+    "id": "tatoeba-4983047",
+    "texto": "Eu fui chamado para uma entrevista.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "processo_seletivo",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/4983047",
+    "autor": "Ricardo14",
+    "criado_em": "2016-03-17 02:10:28",
+    "atualizado_em": "2016-03-17 02:10:28"
+  },
+  {
+    "id": "autoral-processo_seletivo-3",
+    "texto": "Quero me preparar para as perguntas da seleção de estágio.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "processo_seletivo"
+  },
+  {
+    "id": "tatoeba-7563138",
+    "texto": "Eu preciso mandar o meu currículo para eles.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "envio_curriculo",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7563138",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-08 16:56:30",
+    "atualizado_em": "2018-12-08 16:56:30"
+  },
+  {
+    "id": "autoral-envio_curriculo-2",
+    "texto": "Meu currículo anda sem retorno e não sei se estou destacando a experiência certa.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "envio_curriculo"
+  },
+  {
+    "id": "tatoeba-6782768",
+    "texto": "Estou fazendo um curso de educação a distância.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "aula_distancia",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6782768",
+    "autor": "ska2",
+    "criado_em": "2018-03-19 13:46:11",
+    "atualizado_em": "2018-03-19 13:46:11"
+  },
+  {
+    "id": "autoral-aula_distancia-2",
+    "texto": "Minha aula é remota e fica difícil acompanhar a explicação no celular.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "aula_distancia"
+  },
+  {
+    "id": "tatoeba-8618530",
+    "texto": "Eu tive que trabalhar até tarde da noite.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "plantao",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8618530",
+    "autor": "Ricardo14",
+    "criado_em": "2020-03-18 01:00:10",
+    "atualizado_em": "2020-03-18 01:00:10"
+  },
+  {
+    "id": "tatoeba-8064373",
+    "texto": "Terei que trabalhar o dia todo.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "plantao",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8064373",
+    "autor": "MacGyver",
+    "criado_em": "2019-07-20 09:05:19",
+    "atualizado_em": "2019-07-20 09:05:19"
+  },
+  {
+    "id": "autoral-plantao-3",
+    "texto": "Saí do plantão muito depois do combinado e amanhã entro cedo de novo.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "plantao"
+  },
+  {
+    "id": "tatoeba-9337151",
+    "texto": "Hoje eu tive muito trabalho.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "demanda_trabalho",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9337151",
+    "autor": "Ricardo14",
+    "criado_em": "2020-11-20 04:48:27",
+    "atualizado_em": "2020-11-20 04:48:27"
+  },
+  {
+    "id": "tatoeba-9101380",
+    "texto": "Eu tenho muito trabalho a fazer.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "demanda_trabalho",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9101380",
+    "autor": "Ricardo14",
+    "criado_em": "2020-10-04 00:21:47",
+    "atualizado_em": "2020-10-04 00:21:47"
+  },
+  {
+    "id": "autoral-demanda_trabalho-3",
+    "texto": "Minha caixa de entrada encheu de demandas urgentes antes do almoço.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "demanda_trabalho"
+  },
+  {
+    "id": "autoral-conflito_equipe-1",
+    "texto": "Um colega do meu setor não entregou a parte dele e agora o chefe quer cobrar de mim.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "conflito_equipe"
+  },
+  {
+    "id": "autoral-conflito_equipe-2",
+    "texto": "Minha equipe ficou com menos gente e ninguém sabe de quem são as tarefas.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "conflito_equipe"
+  },
+  {
+    "id": "tatoeba-8281665",
+    "texto": "Tenho trabalho amanhã.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "rotina_emprego",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8281665",
+    "autor": "JGEN",
+    "criado_em": "2019-10-24 21:40:49",
+    "atualizado_em": "2019-10-24 21:40:49"
+  },
+  {
+    "id": "autoral-rotina_emprego-2",
+    "texto": "Tô chegando atrasado no trabalho todo dia por causa do ônibus.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "rotina_emprego"
+  },
+  {
+    "id": "autoral-cobranca_supervisao-1",
+    "texto": "A supervisora devolveu o relatório para eu revisar e não explicou quais partes.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cobranca_supervisao"
+  },
+  {
+    "id": "autoral-cobranca_supervisao-2",
+    "texto": "O feedback do gerente foi todo genérico e fiquei sem saber o que melhorar.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cobranca_supervisao"
+  },
+  {
+    "id": "autoral-grupo_faculdade-1",
+    "texto": "A galera do meu grupo sumiu e só falta uma semana para entregar o trabalho da faculdade.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "grupo_faculdade"
+  },
+  {
+    "id": "autoral-grupo_faculdade-2",
+    "texto": "No trabalho em grupo, duas pessoas estão fazendo tudo e ninguém fala sobre isso.",
+    "intencao": "estudos_trabalho",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "grupo_faculdade"
+  },
+  {
+    "id": "tatoeba-7859015",
+    "texto": "Faz diferença se eu fizer a prova de caneta azul ou preta?",
+    "intencao": "estudos_trabalho",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "prova_material",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7859015",
+    "autor": "Ricardo14",
+    "criado_em": "2019-04-18 23:59:30",
+    "atualizado_em": "2019-04-18 23:59:30"
+  },
+  {
+    "id": "tatoeba-7563031",
+    "texto": "O que eu preciso estudar para a prova?",
+    "intencao": "estudos_trabalho",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "prova_material",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7563031",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-08 16:21:21",
+    "atualizado_em": "2018-12-08 16:21:21"
+  },
+  {
+    "id": "autoral-prova_material-3",
+    "texto": "O professor não explicou quais capítulos vão cair na prova.",
+    "intencao": "estudos_trabalho",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "prova_material"
+  },
+  {
+    "id": "autoral-entrega_antecipada-1",
+    "texto": "Adiantaram a entrega do seminário e mal comecei a pesquisa.",
+    "intencao": "estudos_trabalho",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "entrega_antecipada"
+  },
+  {
+    "id": "autoral-entrega_antecipada-2",
+    "texto": "O prazo do projeto acabou de passar para amanhã e já tenho outros compromissos.",
+    "intencao": "estudos_trabalho",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "entrega_antecipada"
+  },
+  {
+    "id": "autoral-frequencia_academica-1",
+    "texto": "Faltei muito nesta disciplina e quero calcular quantas presenças ainda preciso.",
+    "intencao": "estudos_trabalho",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "frequencia_academica"
+  },
+  {
+    "id": "autoral-frequencia_academica-2",
+    "texto": "Fiquei doente e perdi as primeiras aulas do semestre.",
+    "intencao": "estudos_trabalho",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "frequencia_academica"
+  },
+  {
+    "id": "tatoeba-8256861",
+    "texto": "Como você garante que não comete erro no trabalho?",
+    "intencao": "estudos_trabalho",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "erros_operacionais",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8256861",
+    "autor": "JGEN",
+    "criado_em": "2019-10-15 20:07:02",
+    "atualizado_em": "2019-10-15 20:07:02"
+  },
+  {
+    "id": "autoral-erros_operacionais-2",
+    "texto": "Errei uma coisa no sistema do trabalho e preciso conversar com minha chefe antes que vire um problema.",
+    "intencao": "estudos_trabalho",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "erros_operacionais"
+  },
+  {
+    "id": "tatoeba-8884261",
+    "texto": "As provas deixam qualquer estudante nervoso.",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "prova_nervosismo",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8884261",
+    "autor": "Ricardo14",
+    "criado_em": "2020-07-01 09:57:03",
+    "atualizado_em": "2020-07-02 13:15:46"
+  },
+  {
+    "id": "tatoeba-7590858",
+    "texto": "Será que eu vou passar na prova?",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "prova_nervosismo",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7590858",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-18 15:04:25",
+    "atualizado_em": "2018-12-18 15:04:25"
+  },
+  {
+    "id": "autoral-prova_nervosismo-3",
+    "texto": "Na hora da avaliação dá branco mesmo quando eu preparo a matéria.",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "prova_nervosismo"
+  },
+  {
+    "id": "autoral-remuneracao_adaptacao-1",
+    "texto": "Mudaram meu horário no estágio sem me avisar e agora acaba no meio da minha aula.",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "remuneracao_adaptacao"
+  },
+  {
+    "id": "autoral-apresentacao_ansiedade-1",
+    "texto": "Tenho que defender o projeto na frente da turma e fico falando rápido demais.",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "apresentacao_ansiedade"
+  },
+  {
+    "id": "tatoeba-7562098",
+    "texto": "Eu preciso terminar de corrigir as provas e lançar as notas no sistema.",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "trabalho_ensino",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7562098",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-08 03:45:12",
+    "atualizado_em": "2018-12-08 03:45:12"
+  },
+  {
+    "id": "tatoeba-3761495",
+    "texto": "Como eu sou professor, falo muito e quem sofre é a minha voz.",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "trabalho_ensino",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/3761495",
+    "autor": "Ricardo14",
+    "criado_em": "2015-01-11 15:09:51",
+    "atualizado_em": "2015-01-11 15:09:51"
+  },
+  {
+    "id": "tatoeba-7488873",
+    "texto": "O trabalho é para ser entregue na próxima aula.",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "trabalho_prazo_indefinido",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7488873",
+    "autor": "Ricardo14",
+    "criado_em": "2018-11-20 16:58:17",
+    "atualizado_em": "2018-11-20 16:58:17"
+  },
+  {
+    "id": "autoral-trabalho_prazo_indefinido-2",
+    "texto": "Meu orientador pediu a versão final ainda nesta semana. Será que dá para terminar a revisão até lá?",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "trabalho_prazo_indefinido"
+  },
+  {
+    "id": "tatoeba-10013856",
+    "texto": "Estou apenas ocupado com algumas coisas do trabalho.",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "carga_acumulada",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/10013856",
+    "autor": "Ricardo14",
+    "criado_em": "2021-05-07 18:07:42",
+    "atualizado_em": "2021-05-07 18:07:42"
+  },
+  {
+    "id": "autoral-carga_acumulada-2",
+    "texto": "Minha chefe pediu que eu assuma mais duas entregas enquanto o colega está de férias.",
+    "intencao": "estudos_trabalho",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "carga_acumulada"
+  },
+  {
+    "id": "tatoeba-7854264",
+    "texto": "Meus pais não me deixam sair de casa.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "familia_limites_casa",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7854264",
+    "autor": "Ricardo14",
+    "criado_em": "2019-04-15 22:26:40",
+    "atualizado_em": "2019-04-15 22:26:40"
+  },
+  {
+    "id": "tatoeba-8432069",
+    "texto": "Minha mãe vive reclamando do tempo que passo no computador. Ela se esquece de que estudo.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "familia_limites_casa",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8432069",
+    "autor": "Ricardo14",
+    "criado_em": "2020-01-06 13:57:12",
+    "atualizado_em": "2020-01-06 13:57:12"
+  },
+  {
+    "id": "autoral-familia_limites_casa-3",
+    "texto": "Lá em casa leem minhas mensagens sem pedir e eu queria falar disso com calma.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "familia_limites_casa"
+  },
+  {
+    "id": "tatoeba-9007778",
+    "texto": "Vou visitar meus pais em breve.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "familia_presenca",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9007778",
+    "autor": "Ricardo14",
+    "criado_em": "2020-09-01 09:46:50",
+    "atualizado_em": "2020-09-01 09:46:50"
+  },
+  {
+    "id": "autoral-familia_presenca-2",
+    "texto": "Minha avó reclama que não apareço mais e sinto falta dela também.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "familia_presenca"
+  },
+  {
+    "id": "tatoeba-7821895",
+    "texto": "Terminei o namoro com a minha namorada.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "fim_namoro",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7821895",
+    "autor": "Ricardo14",
+    "criado_em": "2019-03-23 16:28:14",
+    "atualizado_em": "2019-03-23 16:28:14"
+  },
+  {
+    "id": "tatoeba-8246104",
+    "texto": "A minha namorada foi embora.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "fim_namoro",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8246104",
+    "autor": "JGEN",
+    "criado_em": "2019-10-11 00:36:29",
+    "atualizado_em": "2019-10-13 15:37:05"
+  },
+  {
+    "id": "autoral-fim_namoro-3",
+    "texto": "A gente terminou faz uma semana e ainda conversa como antes.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "fim_namoro"
+  },
+  {
+    "id": "tatoeba-8246101",
+    "texto": "A minha namorada me trocou por outro.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "ciume",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8246101",
+    "autor": "JGEN",
+    "criado_em": "2019-10-11 00:34:36",
+    "atualizado_em": "2019-10-13 15:37:23"
+  },
+  {
+    "id": "autoral-ciume-2",
+    "texto": "Meu namorado ficou com ciúme porque saí só com minhas amigas.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "ciume"
+  },
+  {
+    "id": "tatoeba-9231058",
+    "texto": "Se realmente fossem meus amigos, não iam dizer isso.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "amizade_decepcao",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9231058",
+    "autor": "bill",
+    "criado_em": "2020-11-02 17:07:05",
+    "atualizado_em": "2020-11-15 19:54:01"
+  },
+  {
+    "id": "autoral-amizade_decepcao-2",
+    "texto": "Uma amiga falou uma coisa minha para os outros que eu tinha pedido para guardar.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "amizade_decepcao"
+  },
+  {
+    "id": "tatoeba-2610922",
+    "texto": "Eu gostaria de passear com meus amigos.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "amizade_companhia",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/2610922",
+    "autor": "Ricardo14",
+    "criado_em": "2013-07-22 03:21:52",
+    "atualizado_em": "2013-07-22 03:21:52"
+  },
+  {
+    "id": "tatoeba-5889688",
+    "texto": "É bom conversar com os meus amigos.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "amizade_companhia",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/5889688",
+    "autor": "Ricardo14",
+    "criado_em": "2017-02-21 12:59:52",
+    "atualizado_em": null
+  },
+  {
+    "id": "autoral-amizade_companhia-3",
+    "texto": "Queria voltar a ter algum programa com meus amigos fora da faculdade.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "amizade_companhia"
+  },
+  {
+    "id": "tatoeba-7826337",
+    "texto": "Perdão, eu nunca deveria ter dito aquilo.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "desculpas_diretas",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7826337",
+    "autor": "Ricardo14",
+    "criado_em": "2019-03-26 20:34:33",
+    "atualizado_em": "2019-03-26 20:34:33"
+  },
+  {
+    "id": "tatoeba-7563126",
+    "texto": "Eu preciso me desculpar com ela.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "desculpas_diretas",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7563126",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-08 16:52:30",
+    "atualizado_em": "2018-12-08 16:52:30"
+  },
+  {
+    "id": "autoral-desculpas_diretas-3",
+    "texto": "Falei num tom ruim com a minha irmã e fiquei arrependido.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "desculpas_diretas"
+  },
+  {
+    "id": "tatoeba-7563200",
+    "texto": "Eu preciso falar com ela tudo o que eu sinto.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "contar_sentimentos",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7563200",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-08 17:13:53",
+    "atualizado_em": "2018-12-09 18:39:31"
+  },
+  {
+    "id": "autoral-contar_sentimentos-2",
+    "texto": "Quero contar para uma pessoa como me senti naquele dia, mas tenho medo da reação.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "contar_sentimentos"
+  },
+  {
+    "id": "tatoeba-8564238",
+    "texto": "Não vou mais falar com ela.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "conversa_interrompida",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8564238",
+    "autor": "Ricardo14",
+    "criado_em": "2020-02-19 21:08:23",
+    "atualizado_em": "2020-02-19 21:08:23"
+  },
+  {
+    "id": "autoral-conversa_interrompida-2",
+    "texto": "Quando a gente tenta conversar, minha mãe me interrompe e eu acabo desistindo.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "conversa_interrompida"
+  },
+  {
+    "id": "tatoeba-7746714",
+    "texto": "Ela não me respeita.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "respeito",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7746714",
+    "autor": "MacGyver",
+    "criado_em": "2019-01-23 06:07:52",
+    "atualizado_em": "2019-01-23 06:07:52"
+  },
+  {
+    "id": "tatoeba-7746721",
+    "texto": "Você deve me tratar com respeito.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "respeito",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7746721",
+    "autor": "MacGyver",
+    "criado_em": "2019-01-23 06:09:42",
+    "atualizado_em": "2019-01-23 06:10:12"
+  },
+  {
+    "id": "autoral-respeito-3",
+    "texto": "Minha irmã faz piada de uma coisa que ela sabe que me incomoda.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "respeito"
+  },
+  {
+    "id": "tatoeba-7746806",
+    "texto": "A minha esposa é muito importante para mim.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "carinho",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7746806",
+    "autor": "MacGyver",
+    "criado_em": "2019-01-23 06:33:31",
+    "atualizado_em": "2019-01-23 06:33:31"
+  },
+  {
+    "id": "tatoeba-8909621",
+    "texto": "Gosto de andar de mãos dadas com minha namorada.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "carinho",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8909621",
+    "autor": "Ricardo14",
+    "criado_em": "2020-07-11 21:37:52",
+    "atualizado_em": "2020-07-11 21:37:52"
+  },
+  {
+    "id": "autoral-carinho-3",
+    "texto": "Gosto de ficar com ela, só não sei se a gente quer as mesmas coisas.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "carinho"
+  },
+  {
+    "id": "autoral-grupo_exclusao-1",
+    "texto": "O pessoal combinou de sair no grupo sem me marcar e só descobri depois.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "grupo_exclusao"
+  },
+  {
+    "id": "autoral-grupo_exclusao-2",
+    "texto": "Sinto que meus amigos me procuram só quando precisam de alguma coisa.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "grupo_exclusao"
+  },
+  {
+    "id": "tatoeba-7563013",
+    "texto": "Eu preciso falar com ela em particular.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "contato_privado",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7563013",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-08 16:15:20",
+    "atualizado_em": "2018-12-08 16:15:20"
+  },
+  {
+    "id": "tatoeba-6778897",
+    "texto": "Você já vai dormir? Preciso conversar com você um minuto.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "contato_privado",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6778897",
+    "autor": "ska2",
+    "criado_em": "2018-03-18 02:20:43",
+    "atualizado_em": "2018-03-18 02:20:43"
+  },
+  {
+    "id": "autoral-contato_privado-3",
+    "texto": "Queria pedir para minha amiga conversar em particular e acertar aquele mal-entendido.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "contato_privado"
+  },
+  {
+    "id": "tatoeba-7789983",
+    "texto": "Eu confio em você.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "confianca",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7789983",
+    "autor": "Ricardo14",
+    "criado_em": "2019-02-26 17:33:44",
+    "atualizado_em": "2019-02-26 17:33:44"
+  },
+  {
+    "id": "autoral-confianca-2",
+    "texto": "Meu amigo leu uma mensagem fora de contexto e agora não acredita no que eu disse.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "confianca"
+  },
+  {
+    "id": "autoral-responsabilidade_casa-1",
+    "texto": "Acho que eu e meu companheiro precisamos dividir melhor as coisas de casa.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "responsabilidade_casa"
+  },
+  {
+    "id": "autoral-responsabilidade_casa-2",
+    "texto": "Quando peço ajuda com as tarefas, minha companheira escuta como se fosse uma cobrança.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "responsabilidade_casa"
+  },
+  {
+    "id": "tatoeba-8250820",
+    "texto": "Gostaria de sair comigo para nos conhecer melhor?",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "comecar_namoro",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8250820",
+    "autor": "JGEN",
+    "criado_em": "2019-10-13 01:18:46",
+    "atualizado_em": "2019-10-13 01:18:46"
+  },
+  {
+    "id": "tatoeba-8091163",
+    "texto": "Será que ela aceitaria namorar comigo?",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "comecar_namoro",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8091163",
+    "autor": "Ricardo14",
+    "criado_em": "2019-08-05 00:42:19",
+    "atualizado_em": "2019-08-05 00:42:19"
+  },
+  {
+    "id": "autoral-comecar_namoro-3",
+    "texto": "Quero chamar uma pessoa para sair, mas não sei como falar disso sem pressioná-la.",
+    "intencao": "relacionamentos",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "comecar_namoro"
+  },
+  {
+    "id": "tatoeba-7932194",
+    "texto": "Eu e minha mãe brigamos feio.",
+    "intencao": "relacionamentos",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "agressividade_familia",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7932194",
+    "autor": "Ricardo14",
+    "criado_em": "2019-05-24 23:49:44",
+    "atualizado_em": "2019-05-24 23:49:44"
+  },
+  {
+    "id": "autoral-agressividade_familia-2",
+    "texto": "Meu pai levantou a voz para mim na frente da família. Nem sei como retomar a conversa.",
+    "intencao": "relacionamentos",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "agressividade_familia"
+  },
+  {
+    "id": "tatoeba-9931944",
+    "texto": "Eu fiz algo que te deixou magoada comigo?",
+    "intencao": "relacionamentos",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "magoa_interpretacao",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9931944",
+    "autor": "Ricardo14",
+    "criado_em": "2021-04-01 22:23:06",
+    "atualizado_em": "2021-04-01 22:23:06"
+  },
+  {
+    "id": "autoral-magoa_interpretacao-2",
+    "texto": "Meu amigo achou que fiz de propósito e ficou bem magoado.",
+    "intencao": "relacionamentos",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "magoa_interpretacao"
+  },
+  {
+    "id": "tatoeba-5096847",
+    "texto": "Há 7 bilhões de pessoas no mundo e ainda me sinto sozinho.",
+    "intencao": "relacionamentos",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "companhia_solidao",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/5096847",
+    "autor": "Ricardo14",
+    "criado_em": "2016-04-30 06:13:18",
+    "atualizado_em": "2016-04-30 06:13:18"
+  },
+  {
+    "id": "autoral-companhia_solidao-2",
+    "texto": "Ultimamente parece que não tenho ninguém para sair nem trocar ideia.",
+    "intencao": "relacionamentos",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "companhia_solidao"
+  },
+  {
+    "id": "autoral-namoro_distancia-1",
+    "texto": "Eu estou em outra cidade e não sei como manter o namoro à distância.",
+    "intencao": "relacionamentos",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "namoro_distancia"
+  },
+  {
+    "id": "autoral-namoro_distancia-2",
+    "texto": "Minha namorada quase nunca tem tempo para ligar desde que se mudou.",
+    "intencao": "relacionamentos",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "namoro_distancia"
+  },
+  {
+    "id": "tatoeba-9681155",
+    "texto": "Ela simplesmente parou de falar comigo do nada.",
+    "intencao": "relacionamentos",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "conversa_silencio",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9681155",
+    "autor": "Ricardo14",
+    "criado_em": "2021-01-21 20:56:48",
+    "atualizado_em": "2021-01-21 20:56:48"
+  },
+  {
+    "id": "tatoeba-9007834",
+    "texto": "Não sei por que ela não quer mais falar comigo.",
+    "intencao": "relacionamentos",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "conversa_silencio",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9007834",
+    "autor": "Ricardo14",
+    "criado_em": "2020-09-01 09:55:25",
+    "atualizado_em": "2020-09-01 15:43:12"
+  },
+  {
+    "id": "autoral-conversa_silencio-3",
+    "texto": "Minha melhor amiga sumiu sem explicar depois do último encontro.",
+    "intencao": "relacionamentos",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "conversa_silencio"
+  },
+  {
+    "id": "tatoeba-8932929",
+    "texto": "Ela deseja ser apenas minha amiga e isso magoa.",
+    "intencao": "relacionamentos",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "amizade_nao_reciproca",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8932929",
+    "autor": "Ricardo14",
+    "criado_em": "2020-07-23 00:17:17",
+    "atualizado_em": "2020-07-23 00:17:17"
+  },
+  {
+    "id": "autoral-amizade_nao_reciproca-2",
+    "texto": "Estou ficando próximo de uma pessoa que só quer amizade. Como lido com isso?",
+    "intencao": "relacionamentos",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "amizade_nao_reciproca"
+  },
+  {
+    "id": "tatoeba-9015650",
+    "texto": "Meu irmão e eu não nos damos bem.",
+    "intencao": "relacionamentos",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "relacao_irmaos",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9015650",
+    "autor": "Ricardo14",
+    "criado_em": "2020-09-05 01:09:00",
+    "atualizado_em": "2020-09-05 01:09:00"
+  },
+  {
+    "id": "autoral-relacao_irmaos-2",
+    "texto": "Não consigo combinar com meu irmão nem como dividir o quarto.",
+    "intencao": "relacionamentos",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "relacao_irmaos"
+  },
+  {
+    "id": "tatoeba-9725103",
+    "texto": "Será que ela vai me perdoar?",
+    "intencao": "relacionamentos",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "reconciliacao",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9725103",
+    "autor": "Ricardo14",
+    "criado_em": "2021-02-05 01:17:28",
+    "atualizado_em": "2021-02-05 01:17:28"
+  },
+  {
+    "id": "autoral-reconciliacao-2",
+    "texto": "Como posso pedir desculpas para o meu namorado sem fingir que o problema acabou?",
+    "intencao": "relacionamentos",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "reconciliacao"
+  },
+  {
+    "id": "autoral-sem_apoio-1",
+    "texto": "Meu grupo de amigos tirou sarro quando eu contei algo que era importante.",
+    "intencao": "relacionamentos",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "sem_apoio"
+  },
+  {
+    "id": "tatoeba-8618516",
+    "texto": "Eu devo me mudar no mês que vem.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "mudanca_tempo",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8618516",
+    "autor": "Ricardo14",
+    "criado_em": "2020-03-18 00:59:05",
+    "atualizado_em": "2020-03-18 00:59:05"
+  },
+  {
+    "id": "tatoeba-7241233",
+    "texto": "Vou me mudar no ano que vem.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "mudanca_tempo",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7241233",
+    "autor": "Ricardo14",
+    "criado_em": "2018-10-01 02:58:01",
+    "atualizado_em": "2018-10-01 02:58:01"
+  },
+  {
+    "id": "autoral-mudanca_tempo-3",
+    "texto": "Em dois meses termina meu aluguel, e não sei em que bairro procurar.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "mudanca_tempo"
+  },
+  {
+    "id": "tatoeba-4487279",
+    "texto": "Será que eu devo aceitar esse emprego?",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "recuso_ou_aceito",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/4487279",
+    "autor": "Ricardo14",
+    "criado_em": "2015-09-02 21:38:32",
+    "atualizado_em": "2015-09-02 21:38:32"
+  },
+  {
+    "id": "tatoeba-7590810",
+    "texto": "Será que devo largar esse trabalho?",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "recuso_ou_aceito",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7590810",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-18 14:21:23",
+    "atualizado_em": "2018-12-18 14:21:23"
+  },
+  {
+    "id": "autoral-recuso_ou_aceito-3",
+    "texto": "Recebi uma oferta para ganhar mais, mas vou perder flexibilidade se topar.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "recuso_ou_aceito"
+  },
+  {
+    "id": "tatoeba-7563021",
+    "texto": "Eu preciso tomar uma decisão difícil.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "tomada_dificil",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7563021",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-08 16:18:53",
+    "atualizado_em": "2018-12-08 16:18:53"
+  },
+  {
+    "id": "autoral-tomada_dificil-2",
+    "texto": "Como posso decidir com mais calma quando as duas opções parecem boas?",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "tomada_dificil"
+  },
+  {
+    "id": "tatoeba-8552029",
+    "texto": "Penso em largar tudo e recomeçar em outro lugar.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "recomeco",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8552029",
+    "autor": "Ricardo14",
+    "criado_em": "2020-02-14 19:22:57",
+    "atualizado_em": "2020-02-14 19:22:57"
+  },
+  {
+    "id": "tatoeba-9338870",
+    "texto": "Eu tenho que mudar de vida.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "recomeco",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9338870",
+    "autor": "Ricardo14",
+    "criado_em": "2020-11-20 12:19:44",
+    "atualizado_em": "2020-11-20 12:19:44"
+  },
+  {
+    "id": "autoral-recomeco-3",
+    "texto": "Quero recomeçar numa área em que já tive interesse, mesmo que eu seja iniciante.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "recomeco"
+  },
+  {
+    "id": "tatoeba-8864322",
+    "texto": "Eu ainda não decidi em que faculdade vou estudar.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "faculdade_escolha",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8864322",
+    "autor": "Ricardo14",
+    "criado_em": "2020-06-22 05:08:13",
+    "atualizado_em": "2020-06-22 05:08:13"
+  },
+  {
+    "id": "autoral-faculdade_escolha-2",
+    "texto": "Tenho de confirmar uma das faculdades até sexta e tô dividido entre duas cidades.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "faculdade_escolha"
+  },
+  {
+    "id": "tatoeba-3188590",
+    "texto": "Você só tem duas opções para selecionar.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "escolher_opcoes",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/3188590",
+    "autor": "Ricardo14",
+    "criado_em": "2014-04-18 22:27:51",
+    "atualizado_em": "2015-08-17 23:38:15"
+  },
+  {
+    "id": "autoral-escolher_opcoes-2",
+    "texto": "Uma opção é mais segura, a outra me anima. O que considero primeiro?",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "escolher_opcoes"
+  },
+  {
+    "id": "tatoeba-8570408",
+    "texto": "Eu ainda pretendo terminar a faculdade.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "voltar_a_estudar",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8570408",
+    "autor": "Ricardo14",
+    "criado_em": "2020-02-22 20:22:19",
+    "atualizado_em": "2025-03-21 22:41:48"
+  },
+  {
+    "id": "autoral-voltar_a_estudar-2",
+    "texto": "Tô cogitando voltar a estudar depois de um tempo parado.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "voltar_a_estudar"
+  },
+  {
+    "id": "autoral-voltar_a_estudar-3",
+    "texto": "Estou vendo cursos aos sábados porque penso em retomar os estudos.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "voltar_a_estudar"
+  },
+  {
+    "id": "tatoeba-8642122",
+    "texto": "Pretendo criar uma escola de idiomas um dia.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "projeto_proprio",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8642122",
+    "autor": "Ricardo14",
+    "criado_em": "2020-03-28 23:33:00",
+    "atualizado_em": "2020-03-28 23:33:00"
+  },
+  {
+    "id": "autoral-projeto_proprio-2",
+    "texto": "Quero começar um projeto pessoal e não sei se começo sozinha ou com alguém da turma.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "projeto_proprio"
+  },
+  {
+    "id": "tatoeba-8932396",
+    "texto": "Eu gosto de pensar que o meu futuro será bom porque eu o estou construindo agora da melhor forma que posso.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "planos_futuro",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8932396",
+    "autor": "Ricardo14",
+    "criado_em": "2020-07-22 20:36:11",
+    "atualizado_em": "2020-07-22 20:36:11"
+  },
+  {
+    "id": "autoral-planos_futuro-2",
+    "texto": "Quero definir no que vou focar este ano, tendo mais de uma meta difícil.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "planos_futuro"
+  },
+  {
+    "id": "tatoeba-2758755",
+    "texto": "Quando eu conseguir dinheiro, vou me mudar.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "mudar_orcamento",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/2758755",
+    "autor": "Ricardo14",
+    "criado_em": "2013-09-25 01:46:35",
+    "atualizado_em": "2013-09-25 01:46:35"
+  },
+  {
+    "id": "autoral-mudar_orcamento-2",
+    "texto": "Quero sair de casa, mas preciso entender como ficaria meu orçamento.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "mudar_orcamento"
+  },
+  {
+    "id": "autoral-rever_prioridades-1",
+    "texto": "Tô tentando escolher o que vale manter na minha rotina agora que tenho menos tempo.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "rever_prioridades"
+  },
+  {
+    "id": "autoral-rever_prioridades-2",
+    "texto": "Não sei se consigo abraçar todas essas mudanças ao mesmo tempo.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "rever_prioridades"
+  },
+  {
+    "id": "autoral-intercambio_decisao-1",
+    "texto": "Posso tentar um intercâmbio no ano que vem ou terminar o curso mais cedo. Como escolho?",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "intercambio_decisao"
+  },
+  {
+    "id": "autoral-intercambio_decisao-2",
+    "texto": "Surgiu uma chance de estudar fora e não sei se faz sentido ir agora.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "intercambio_decisao"
+  },
+  {
+    "id": "autoral-cidade_alternativas-1",
+    "texto": "Estou entre mudar para uma cidade menor ou ficar perto da minha família.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cidade_alternativas"
+  },
+  {
+    "id": "autoral-cidade_alternativas-2",
+    "texto": "Quero decidir onde morar pensando em transporte e custo de vida.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cidade_alternativas"
+  },
+  {
+    "id": "autoral-decisao_conjunta-1",
+    "texto": "Como posso comparar duas opções com quem vai dividir a mudança comigo?",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "decisao_conjunta"
+  },
+  {
+    "id": "autoral-rotina_diferente-1",
+    "texto": "Quero tentar uma rotina nova porque não sobra tempo pra nada ultimamente.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "rotina_diferente"
+  },
+  {
+    "id": "autoral-rotina_diferente-2",
+    "texto": "Pensei em trocar todos os meus horários de uma vez. É melhor começar aos poucos?",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "rotina_diferente"
+  },
+  {
+    "id": "autoral-demissao_pronta-1",
+    "texto": "Estou juntando dinheiro para pedir demissão e tentar trabalhar por conta.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "demissao_pronta"
+  },
+  {
+    "id": "autoral-demissao_pronta-2",
+    "texto": "Quero parar de adiar minha saída da empresa, mas preciso montar um plano primeiro.",
+    "intencao": "decisoes_mudancas",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "demissao_pronta"
+  },
+  {
+    "id": "tatoeba-7590836",
+    "texto": "Será que devo comprar essa casa?",
+    "intencao": "decisoes_mudancas",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "moradia_compra",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7590836",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-18 14:43:54",
+    "atualizado_em": "2018-12-18 14:43:54"
+  },
+  {
+    "id": "autoral-moradia_compra-2",
+    "texto": "Não sei se compro um apartamento agora ou guardo dinheiro por mais um tempo.",
+    "intencao": "decisoes_mudancas",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "moradia_compra"
+  },
+  {
+    "id": "tatoeba-9453729",
+    "texto": "Será que eu consigo viajar ainda esse ano?",
+    "intencao": "decisoes_mudancas",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "chance_viagem",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9453729",
+    "autor": "Ricardo14",
+    "criado_em": "2020-12-09 07:38:49",
+    "atualizado_em": "2020-12-09 07:38:49"
+  },
+  {
+    "id": "autoral-chance_viagem-2",
+    "texto": "Tô pensando em reservar as férias este ano e decidir o lugar só depois.",
+    "intencao": "decisoes_mudancas",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "chance_viagem"
+  },
+  {
+    "id": "tatoeba-6775588",
+    "texto": "O que eu faria se tivesse a chance de descobrir o meu futuro?",
+    "intencao": "decisoes_mudancas",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "longo_prazo",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6775588",
+    "autor": "ska2",
+    "criado_em": "2018-03-16 15:13:33",
+    "atualizado_em": "2018-03-16 15:13:33"
+  },
+  {
+    "id": "autoral-longo_prazo-2",
+    "texto": "Fico em dúvida entre me comprometer com um plano de longo prazo ou testar algo mais curto.",
+    "intencao": "decisoes_mudancas",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "longo_prazo"
+  },
+  {
+    "id": "autoral-troca_de_curso-1",
+    "texto": "Pensei em mudar de curso, mas já fiz dois anos deste.",
+    "intencao": "decisoes_mudancas",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "troca_de_curso"
+  },
+  {
+    "id": "autoral-troca_de_curso-2",
+    "texto": "Percebi que a graduação que eu escolhi não me interessa mais. Por onde começo a buscar outro caminho?",
+    "intencao": "decisoes_mudancas",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "troca_de_curso"
+  },
+  {
+    "id": "autoral-planos_com_outrem-1",
+    "texto": "Preciso dar um retorno sobre uma proposta que mudaria os planos de todo mundo aqui em casa.",
+    "intencao": "decisoes_mudancas",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "planos_com_outrem"
+  },
+  {
+    "id": "tatoeba-10461390",
+    "texto": "Eu preciso me mudar urgente.",
+    "intencao": "decisoes_mudancas",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "mudanca_imediata",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/10461390",
+    "autor": "Ricardo14",
+    "criado_em": "2021-10-26 03:14:42",
+    "atualizado_em": "2021-10-26 03:14:42"
+  },
+  {
+    "id": "autoral-mudanca_imediata-2",
+    "texto": "Quero saber por onde começar porque vou ter de sair de casa antes do que esperava.",
+    "intencao": "decisoes_mudancas",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "mudanca_imediata"
+  },
+  {
+    "id": "autoral-futuro_contingencia-1",
+    "texto": "Posso adiar a decisão, mas aí talvez eu perca a oportunidade. Como penso nisso sem decidir no impulso?",
+    "intencao": "decisoes_mudancas",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "futuro_contingencia"
+  },
+  {
+    "id": "autoral-futuro_contingencia-2",
+    "texto": "Tenho uma oportunidade com prazo curto, mas o plano B também tem riscos. Como comparar?",
+    "intencao": "decisoes_mudancas",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "futuro_contingencia"
+  },
+  {
+    "id": "autoral-projeto_tamanho-1",
+    "texto": "Queria tirar uma ideia do papel em paralelo à faculdade. Como decidir se ela cabe no meu tempo?",
+    "intencao": "decisoes_mudancas",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "projeto_tamanho"
+  },
+  {
+    "id": "autoral-troca_de_area-1",
+    "texto": "Estou pensando em sair do comércio e tentar trabalhar com tecnologia; fico insegura por começar do zero.",
+    "intencao": "decisoes_mudancas",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "troca_de_area"
+  },
+  {
+    "id": "autoral-ficar_na_cidade-1",
+    "texto": "Me ofereceram uma chance de ficar após o intercâmbio; estou entre continuar lá ou voltar.",
+    "intencao": "decisoes_mudancas",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "ficar_na_cidade"
+  },
+  {
+    "id": "autoral-ficar_na_cidade-2",
+    "texto": "Estou na dúvida se continuo por aqui ou volto para a minha cidade natal.",
+    "intencao": "decisoes_mudancas",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "ficar_na_cidade"
+  },
+  {
+    "id": "autoral-ola_direto-1",
+    "texto": "Olá!",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "ola_direto"
+  },
+  {
+    "id": "autoral-ola_direto-2",
+    "texto": "Olá, como vai?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "ola_direto"
+  },
+  {
+    "id": "autoral-oi_direto-1",
+    "texto": "Oi",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "oi_direto"
+  },
+  {
+    "id": "autoral-oi_direto-2",
+    "texto": "Oi, tudo bem?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "oi_direto"
+  },
+  {
+    "id": "tatoeba-10537315",
+    "texto": "Oi, pessoal!",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "oi_direto",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/10537315",
+    "autor": "Ricardo14",
+    "criado_em": "2021-11-30 11:57:23",
+    "atualizado_em": "2021-11-30 11:57:23"
+  },
+  {
+    "id": "autoral-horario_manha-1",
+    "texto": "Bom dia, tudo certo?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "horario_manha"
+  },
+  {
+    "id": "tatoeba-8986806",
+    "texto": "Bom dia, pessoal!",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "horario_manha",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8986806",
+    "autor": "Ricardo14",
+    "criado_em": "2020-08-21 06:45:12",
+    "atualizado_em": "2020-08-21 06:45:18"
+  },
+  {
+    "id": "autoral-horario_tarde-1",
+    "texto": "Boa tarde!",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "horario_tarde"
+  },
+  {
+    "id": "autoral-horario_tarde-2",
+    "texto": "Boa tarde, como vocês estão?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "horario_tarde"
+  },
+  {
+    "id": "autoral-horario_noite-1",
+    "texto": "Boa noite, tudo bem?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "horario_noite"
+  },
+  {
+    "id": "tatoeba-6743036",
+    "texto": "Olá, boa noite. Em que posso ajudá-los?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "horario_noite",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6743036",
+    "autor": "Ricardo14",
+    "criado_em": "2018-03-09 01:41:41",
+    "atualizado_em": "2018-03-09 01:41:41"
+  },
+  {
+    "id": "tatoeba-7779546",
+    "texto": "Fala aí, pessoal!",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "fala_casual",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7779546",
+    "autor": "Ricardo14",
+    "criado_em": "2019-02-17 15:35:34",
+    "atualizado_em": "2019-02-17 15:35:34"
+  },
+  {
+    "id": "autoral-fala_casual-2",
+    "texto": "Fala! Como estão as coisas?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "fala_casual"
+  },
+  {
+    "id": "tatoeba-8835969",
+    "texto": "Oi! Como você tem passado?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "como_passado",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8835969",
+    "autor": "Ricardo14",
+    "criado_em": "2020-06-11 20:01:17",
+    "atualizado_em": "2020-06-11 20:01:17"
+  },
+  {
+    "id": "autoral-como_passado-2",
+    "texto": "Como você tem passado?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "como_passado"
+  },
+  {
+    "id": "tatoeba-7058538",
+    "texto": "E aí, bicho?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "e_ai",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7058538",
+    "autor": "Ricardo14",
+    "criado_em": "2018-08-13 04:51:40",
+    "atualizado_em": "2018-08-22 10:30:15"
+  },
+  {
+    "id": "autoral-e_ai-2",
+    "texto": "E aí, beleza?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "e_ai"
+  },
+  {
+    "id": "autoral-e_ai-3",
+    "texto": "E aí, firmeza?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "e_ai"
+  },
+  {
+    "id": "tatoeba-6985092",
+    "texto": "Oi! Tem alguém aí?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "presenca",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6985092",
+    "autor": "Ricardo14",
+    "criado_em": "2018-07-10 01:10:36",
+    "atualizado_em": "2018-07-10 01:10:36"
+  },
+  {
+    "id": "autoral-presenca-2",
+    "texto": "Tem alguém online aí?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "presenca"
+  },
+  {
+    "id": "tatoeba-6948819",
+    "texto": "Oi! Muito prazer em te conhecer! Como vai você?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "prazer",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6948819",
+    "autor": "Ricardo14",
+    "criado_em": "2018-06-17 11:06:12",
+    "atualizado_em": "2018-06-17 11:06:12"
+  },
+  {
+    "id": "autoral-prazer-2",
+    "texto": "Muito prazer em falar com você.",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "prazer"
+  },
+  {
+    "id": "autoral-primeira_vez-1",
+    "texto": "Olá! É minha primeira vez por aqui.",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "primeira_vez"
+  },
+  {
+    "id": "autoral-primeira_vez-2",
+    "texto": "Oi, acabei de chegar no chat.",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "primeira_vez"
+  },
+  {
+    "id": "autoral-opa_abertura-1",
+    "texto": "Opa!",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "opa_abertura"
+  },
+  {
+    "id": "autoral-opa_abertura-2",
+    "texto": "Opa, beleza?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "opa_abertura"
+  },
+  {
+    "id": "autoral-tudo_certo-1",
+    "texto": "Tudo certo por aí?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "tudo_certo"
+  },
+  {
+    "id": "autoral-tudo_certo-2",
+    "texto": "Tudo tranquilo com você?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "tudo_certo"
+  },
+  {
+    "id": "autoral-voltando_chat-1",
+    "texto": "Oi, voltei por aqui.",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "voltando_chat"
+  },
+  {
+    "id": "autoral-voltando_chat-2",
+    "texto": "Olá de novo!",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "voltando_chat"
+  },
+  {
+    "id": "autoral-direto_nome-1",
+    "texto": "Oi, DivertIA!",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "direto_nome"
+  },
+  {
+    "id": "autoral-direto_nome-2",
+    "texto": "Tudo bem, DivertIA?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "direto_nome"
+  },
+  {
+    "id": "autoral-hora_inicio-1",
+    "texto": "Boa tarde, podemos conversar?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "hora_inicio"
+  },
+  {
+    "id": "autoral-hora_inicio-2",
+    "texto": "Bom dia, consegue me ouvir?",
+    "intencao": "saudacao",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "hora_inicio"
+  },
+  {
+    "id": "autoral-alargamento_ola-1",
+    "texto": "Olááá, tudo em ordem?",
+    "intencao": "saudacao",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "alargamento_ola"
+  },
+  {
+    "id": "autoral-alargamento_ola-2",
+    "texto": "Oiii, como cê tá?",
+    "intencao": "saudacao",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "alargamento_ola"
+  },
+  {
+    "id": "autoral-gentileza-1",
+    "texto": "Oi, espero que você esteja bem.",
+    "intencao": "saudacao",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "gentileza"
+  },
+  {
+    "id": "tatoeba-8541991",
+    "texto": "Oi! Tudo bem? Espero não estar te incomodando.",
+    "intencao": "saudacao",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "gentileza",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8541991",
+    "autor": "Ricardo14",
+    "criado_em": "2020-02-10 22:28:06",
+    "atualizado_em": "2020-02-10 22:28:06"
+  },
+  {
+    "id": "autoral-cumprimento_grupo-1",
+    "texto": "Saudações, gente.",
+    "intencao": "saudacao",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cumprimento_grupo"
+  },
+  {
+    "id": "autoral-cumprimento_grupo-2",
+    "texto": "Oi, pessoal do chat, beleza?",
+    "intencao": "saudacao",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cumprimento_grupo"
+  },
+  {
+    "id": "autoral-recomecar_chat-1",
+    "texto": "Oi, queria começar uma conversa.",
+    "intencao": "saudacao",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "recomecar_chat"
+  },
+  {
+    "id": "autoral-recomecar_chat-2",
+    "texto": "Cheguei agora, posso falar com você?",
+    "intencao": "saudacao",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "recomecar_chat"
+  },
+  {
+    "id": "autoral-informal_minima-1",
+    "texto": "Salve!",
+    "intencao": "saudacao",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "informal_minima"
+  },
+  {
+    "id": "autoral-informal_minima-2",
+    "texto": "Oie, tudo certinho?",
+    "intencao": "saudacao",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "informal_minima"
+  },
+  {
+    "id": "tatoeba-8504979",
+    "texto": "Oi, meu amigo! Tudo bem?",
+    "intencao": "saudacao",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "cumprimento_reciproco",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8504979",
+    "autor": "Ricardo14",
+    "criado_em": "2020-02-01 21:51:51",
+    "atualizado_em": "2020-02-01 21:51:51"
+  },
+  {
+    "id": "autoral-cumprimento_reciproco-2",
+    "texto": "E aí, como andam as coisas?",
+    "intencao": "saudacao",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cumprimento_reciproco"
+  },
+  {
+    "id": "tatoeba-10054680",
+    "texto": "Olá, velho amigo!",
+    "intencao": "saudacao",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "formal_tratamento",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/10054680",
+    "autor": "Ricardo14",
+    "criado_em": "2021-05-21 23:10:41",
+    "atualizado_em": "2021-05-21 23:10:41"
+  },
+  {
+    "id": "autoral-formal_tratamento-2",
+    "texto": "Boa tarde para vocês!",
+    "intencao": "saudacao",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "formal_tratamento"
+  },
+  {
+    "id": "tatoeba-7779663",
+    "texto": "Oi! Posso falar com você um minutinho?",
+    "intencao": "saudacao",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "abrir_espaco",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7779663",
+    "autor": "Ricardo14",
+    "criado_em": "2019-02-17 17:04:37",
+    "atualizado_em": "2019-02-17 17:04:37"
+  },
+  {
+    "id": "autoral-abrir_espaco-2",
+    "texto": "Olá, você tá por aí hoje?",
+    "intencao": "saudacao",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "abrir_espaco"
+  },
+  {
+    "id": "autoral-tchau-1",
+    "texto": "Tchau!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "tchau"
+  },
+  {
+    "id": "autoral-tchau-2",
+    "texto": "Tchau, gente.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "tchau"
+  },
+  {
+    "id": "autoral-tchau-3",
+    "texto": "Tchau, até a próxima conversa.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "tchau"
+  },
+  {
+    "id": "autoral-ate_logo-1",
+    "texto": "Até logo.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "ate_logo"
+  },
+  {
+    "id": "autoral-ate_logo-2",
+    "texto": "Até mais, viu?",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "ate_logo"
+  },
+  {
+    "id": "tatoeba-6985108",
+    "texto": "Até mais ver, meu amigo!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "ate_logo",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6985108",
+    "autor": "Ricardo14",
+    "criado_em": "2018-07-10 01:25:03",
+    "atualizado_em": "2018-07-10 01:25:03"
+  },
+  {
+    "id": "tatoeba-3356134",
+    "texto": "Preciso ir agora.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "agora_preciso_ir",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/3356134",
+    "autor": "Ricardo14",
+    "criado_em": "2014-07-03 13:43:56",
+    "atualizado_em": "2014-07-03 13:43:56"
+  },
+  {
+    "id": "autoral-agora_preciso_ir-2",
+    "texto": "Preciso ir agora, fica pra próxima.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "agora_preciso_ir"
+  },
+  {
+    "id": "autoral-agora_vou_indo-1",
+    "texto": "Vou indo nessa.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "agora_vou_indo"
+  },
+  {
+    "id": "autoral-agora_vou_indo-2",
+    "texto": "Já tô de saída.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "agora_vou_indo"
+  },
+  {
+    "id": "autoral-agora_vou_indo-3",
+    "texto": "Vou sair daqui a pouco.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "agora_vou_indo"
+  },
+  {
+    "id": "autoral-ate_amanha-1",
+    "texto": "Até amanhã!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "ate_amanha"
+  },
+  {
+    "id": "tatoeba-3209506",
+    "texto": "Tenho de ir agora, amor. Beijos!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "ate_amanha",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/3209506",
+    "autor": "Ricardo14",
+    "criado_em": "2014-04-27 18:29:46",
+    "atualizado_em": "2014-04-27 18:29:46"
+  },
+  {
+    "id": "autoral-ate_amanha-3",
+    "texto": "Amanhã a gente se fala, até lá.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "ate_amanha"
+  },
+  {
+    "id": "autoral-fechar_chat-1",
+    "texto": "Vou fechar o chat agora.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "fechar_chat"
+  },
+  {
+    "id": "autoral-fechar_chat-2",
+    "texto": "Podemos encerrar a conversa por aqui.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "fechar_chat"
+  },
+  {
+    "id": "autoral-valeu_tchau-1",
+    "texto": "Valeu, falou.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "valeu_tchau"
+  },
+  {
+    "id": "autoral-valeu_tchau-2",
+    "texto": "Obrigado pela ajuda. Até mais!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "valeu_tchau"
+  },
+  {
+    "id": "autoral-despedida_noite-1",
+    "texto": "Boa noite, vou desligar por hoje.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "despedida_noite"
+  },
+  {
+    "id": "autoral-despedida_noite-2",
+    "texto": "Boa noite, falo com vocês amanhã.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "despedida_noite"
+  },
+  {
+    "id": "autoral-despedida_dia-1",
+    "texto": "Tenha um ótimo dia, até mais.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "despedida_dia"
+  },
+  {
+    "id": "autoral-despedida_dia-2",
+    "texto": "Boa tarde e até outro dia.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "despedida_dia"
+  },
+  {
+    "id": "autoral-despedida_curta-1",
+    "texto": "Falou!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "despedida_curta"
+  },
+  {
+    "id": "autoral-despedida_curta-2",
+    "texto": "Até!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "despedida_curta"
+  },
+  {
+    "id": "autoral-despedida_curta-3",
+    "texto": "Até breve!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "despedida_curta"
+  },
+  {
+    "id": "autoral-correria-1",
+    "texto": "Tenho que correr, tchau.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "correria"
+  },
+  {
+    "id": "autoral-correria-2",
+    "texto": "Preciso sair que tô atrasada.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "correria"
+  },
+  {
+    "id": "autoral-ultimo_turno-1",
+    "texto": "Por hoje é só, obrigada.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "ultimo_turno"
+  },
+  {
+    "id": "autoral-ultimo_turno-2",
+    "texto": "Acho que vou ficar por aqui. Valeu pela conversa.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "ultimo_turno"
+  },
+  {
+    "id": "tatoeba-6289913",
+    "texto": "Preciso ir. Beijão!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "despedida_afeto",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6289913",
+    "autor": "Ricardo14",
+    "criado_em": "2017-09-05 02:06:44",
+    "atualizado_em": "2017-09-05 02:06:44"
+  },
+  {
+    "id": "autoral-despedida_afeto-2",
+    "texto": "Um abraço, até mais!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "despedida_afeto"
+  },
+  {
+    "id": "tatoeba-7477271",
+    "texto": "Nos vemos às 8h00 no Skype.",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "combinado_futuro",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7477271",
+    "autor": "Ricardo14",
+    "criado_em": "2018-11-17 10:14:39",
+    "atualizado_em": "2018-11-17 10:14:39"
+  },
+  {
+    "id": "autoral-combinado_futuro-2",
+    "texto": "A gente retoma depois. Até lá!",
+    "intencao": "despedida",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "combinado_futuro"
+  },
+  {
+    "id": "autoral-obrigado_saindo-1",
+    "texto": "Muito obrigado, já vou saindo.",
+    "intencao": "despedida",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "obrigado_saindo"
+  },
+  {
+    "id": "autoral-obrigado_saindo-2",
+    "texto": "Valeu pelo papo. Vou nessa.",
+    "intencao": "despedida",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "obrigado_saindo"
+  },
+  {
+    "id": "tatoeba-6743097",
+    "texto": "Vou dormir porque tenho que acordar cedo. Beijão!",
+    "intencao": "despedida",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "limite_tempo",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6743097",
+    "autor": "Ricardo14",
+    "criado_em": "2018-03-09 02:09:17",
+    "atualizado_em": "2018-03-09 02:09:24"
+  },
+  {
+    "id": "autoral-limite_tempo-2",
+    "texto": "Meu tempo acabou, volto quando der.",
+    "intencao": "despedida",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "limite_tempo"
+  },
+  {
+    "id": "autoral-fim_sessao-1",
+    "texto": "Pode finalizar o chat agora.",
+    "intencao": "despedida",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "fim_sessao"
+  },
+  {
+    "id": "autoral-fim_sessao-2",
+    "texto": "Vou encerrar a sessão por aqui. Abraço.",
+    "intencao": "despedida",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "fim_sessao"
+  },
+  {
+    "id": "autoral-volta_em_breve-1",
+    "texto": "Logo eu volto para conversar. Até daqui a pouco.",
+    "intencao": "despedida",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "volta_em_breve"
+  },
+  {
+    "id": "autoral-volta_em_breve-2",
+    "texto": "A gente se vê em breve, viu?",
+    "intencao": "despedida",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "volta_em_breve"
+  },
+  {
+    "id": "autoral-outro_compromisso-1",
+    "texto": "Vou sair agora porque tenho aula. Falamos depois.",
+    "intencao": "despedida",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "outro_compromisso"
+  },
+  {
+    "id": "tatoeba-7789883",
+    "texto": "Desculpa, tenho que ir. Está na hora da aula. Nos falamos mais tarde.",
+    "intencao": "despedida",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "outro_compromisso",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7789883",
+    "autor": "Ricardo14",
+    "criado_em": "2019-02-26 16:04:35",
+    "atualizado_em": "2019-02-26 16:04:35"
+  },
+  {
+    "id": "autoral-despedida_fds-1",
+    "texto": "Bom fim de semana pra você, até segunda!",
+    "intencao": "despedida",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "despedida_fds"
+  },
+  {
+    "id": "autoral-despedida_fds-2",
+    "texto": "Te vejo depois do feriado. Tchau!",
+    "intencao": "despedida",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "despedida_fds"
+  },
+  {
+    "id": "autoral-desligar-1",
+    "texto": "Já ajudou, posso desligar agora.",
+    "intencao": "despedida",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "desligar"
+  },
+  {
+    "id": "autoral-desligar-2",
+    "texto": "Já vou me despedir porque aqui ficou tarde.",
+    "intencao": "despedida",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "desligar"
+  },
+  {
+    "id": "autoral-saudade_despedida-1",
+    "texto": "Foi bom conversar. Até a próxima!",
+    "intencao": "despedida",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "saudade_despedida"
+  },
+  {
+    "id": "autoral-saudade_despedida-2",
+    "texto": "Encerrando por hoje, boa noite e valeu.",
+    "intencao": "despedida",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "saudade_despedida"
+  },
+  {
+    "id": "tatoeba-10054684",
+    "texto": "Isso vale?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "vago_referencia",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/10054684",
+    "autor": "Ricardo14",
+    "criado_em": "2021-05-21 23:11:19",
+    "atualizado_em": "2021-05-21 23:11:19"
+  },
+  {
+    "id": "tatoeba-10074813",
+    "texto": "Qual é a relevância disso?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "vago_referencia",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/10074813",
+    "autor": "Ricardo14",
+    "criado_em": "2021-05-30 15:16:58",
+    "atualizado_em": "2021-05-30 15:16:58"
+  },
+  {
+    "id": "autoral-vago_referencia-3",
+    "texto": "Isso aí. O que você acha?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "vago_referencia"
+  },
+  {
+    "id": "tatoeba-7746735",
+    "texto": "Não entendi nada do que ele falou.",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "vago_explicar",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7746735",
+    "autor": "MacGyver",
+    "criado_em": "2019-01-23 06:14:41",
+    "atualizado_em": "2019-01-23 06:14:41"
+  },
+  {
+    "id": "autoral-vago_explicar-2",
+    "texto": "Não sei nem explicar direito o que foi.",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "vago_explicar"
+  },
+  {
+    "id": "tatoeba-8586318",
+    "texto": "Onde fica o ponto de ônibus mais próximo daqui?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "logistica_metro",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8586318",
+    "autor": "Ricardo14",
+    "criado_em": "2020-03-01 02:11:31",
+    "atualizado_em": "2025-03-21 22:55:54"
+  },
+  {
+    "id": "tatoeba-8570744",
+    "texto": "Onde posso comprar a passagem do metrô?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "logistica_metro",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8570744",
+    "autor": "Ricardo14",
+    "criado_em": "2020-02-22 21:50:35",
+    "atualizado_em": "2020-02-22 21:50:35"
+  },
+  {
+    "id": "autoral-logistica_metro-3",
+    "texto": "Qual metrô passa perto daqui?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "logistica_metro"
+  },
+  {
+    "id": "tatoeba-9775802",
+    "texto": "Qual é a língua oficial de Kosovo?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "dados_geografia",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9775802",
+    "autor": "Ricardo14",
+    "criado_em": "2021-02-18 18:31:27",
+    "atualizado_em": "2021-02-18 18:31:27"
+  },
+  {
+    "id": "tatoeba-7653633",
+    "texto": "Onde fica o Cazaquistão?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "dados_geografia",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7653633",
+    "autor": "Ricardo14",
+    "criado_em": "2018-12-25 00:35:37",
+    "atualizado_em": "2018-12-25 00:35:37"
+  },
+  {
+    "id": "autoral-dados_geografia-3",
+    "texto": "Quantos estados tem a Índia?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "dados_geografia"
+  },
+  {
+    "id": "tatoeba-3703908",
+    "texto": "Como faço para instalar o WhatsApp no meu telefone?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "instalacao_telefone",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/3703908",
+    "autor": "Ricardo14",
+    "criado_em": "2014-12-21 16:40:34",
+    "atualizado_em": "2016-05-14 18:29:58"
+  },
+  {
+    "id": "autoral-instalacao_telefone-2",
+    "texto": "Como instalo um aplicativo no celular?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "instalacao_telefone"
+  },
+  {
+    "id": "tatoeba-5902487",
+    "texto": "Qual é a senha do Wi-Fi?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "senha_rede",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/5902487",
+    "autor": "bill",
+    "criado_em": "2017-02-26 19:12:54",
+    "atualizado_em": null
+  },
+  {
+    "id": "autoral-senha_rede-2",
+    "texto": "Tem como descobrir a senha da rede de convidados?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "senha_rede"
+  },
+  {
+    "id": "tatoeba-6122947",
+    "texto": "Que horas você costuma jantar?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "tempo_rotina",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6122947",
+    "autor": "Ricardo14",
+    "criado_em": "2017-06-03 02:19:27",
+    "atualizado_em": null
+  },
+  {
+    "id": "tatoeba-7079191",
+    "texto": "Que horas está marcando o seu relógio?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "tempo_rotina",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7079191",
+    "autor": "Ricardo14",
+    "criado_em": "2018-08-22 10:35:01",
+    "atualizado_em": "2018-08-22 10:35:01"
+  },
+  {
+    "id": "autoral-tempo_rotina-3",
+    "texto": "Pode me dizer a hora?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "tempo_rotina"
+  },
+  {
+    "id": "tatoeba-8995713",
+    "texto": "Que horas vocês fecham?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "consulta_loja",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8995713",
+    "autor": "Ricardo14",
+    "criado_em": "2020-08-26 04:33:57",
+    "atualizado_em": "2020-08-26 04:33:57"
+  },
+  {
+    "id": "autoral-consulta_loja-2",
+    "texto": "Vocês fecham aos domingos?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "consulta_loja"
+  },
+  {
+    "id": "tatoeba-9834144",
+    "texto": "Qual é o planeta mais antigo da existência?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "astronomia",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/9834144",
+    "autor": "Ricardo14",
+    "criado_em": "2021-03-09 18:53:38",
+    "atualizado_em": "2021-03-09 18:53:38"
+  },
+  {
+    "id": "autoral-astronomia-2",
+    "texto": "Quantas luas tem Saturno?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "astronomia"
+  },
+  {
+    "id": "tatoeba-6330687",
+    "texto": "A que horas o jogo começa?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "esporte_futebol",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6330687",
+    "autor": "Ricardo14",
+    "criado_em": "2017-09-28 00:30:50",
+    "atualizado_em": "2017-09-28 00:30:50"
+  },
+  {
+    "id": "tatoeba-8569342",
+    "texto": "Qual é o time mais famoso do seu país?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "esporte_futebol",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8569342",
+    "autor": "Ricardo14",
+    "criado_em": "2020-02-22 02:37:19",
+    "atualizado_em": "2020-02-22 02:37:19"
+  },
+  {
+    "id": "autoral-esporte_futebol-3",
+    "texto": "Qual time está na liderança do campeonato?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "esporte_futebol"
+  },
+  {
+    "id": "tatoeba-7104343",
+    "texto": "Eu gosto muito de batata frita, só não sei como fazer.",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "culinaria",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7104343",
+    "autor": "Ricardo14",
+    "criado_em": "2018-08-30 02:27:07",
+    "atualizado_em": "2018-08-30 02:27:07"
+  },
+  {
+    "id": "autoral-culinaria-2",
+    "texto": "Como faço massa de panqueca?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "culinaria"
+  },
+  {
+    "id": "tatoeba-3341456",
+    "texto": "Qual é o plural de ônibus?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "gramatica",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/3341456",
+    "autor": "Ricardo14",
+    "criado_em": "2014-06-25 22:38:11",
+    "atualizado_em": "2014-06-25 22:38:11"
+  },
+  {
+    "id": "autoral-gramatica-2",
+    "texto": "Qual o plural de cidadão?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "gramatica"
+  },
+  {
+    "id": "tatoeba-7306438",
+    "texto": "Qual é a sua atriz favorita?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "cinema",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7306438",
+    "autor": "Ricardo14",
+    "criado_em": "2018-10-17 23:20:58",
+    "atualizado_em": "2018-10-17 23:20:58"
+  },
+  {
+    "id": "tatoeba-7821756",
+    "texto": "Qual filme vamos assistir hoje?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "cinema",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/7821756",
+    "autor": "Ricardo14",
+    "criado_em": "2019-03-23 15:07:43",
+    "atualizado_em": "2019-03-23 15:07:43"
+  },
+  {
+    "id": "autoral-cinema-3",
+    "texto": "Qual o nome do último filme que ganhou o prêmio?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cinema"
+  },
+  {
+    "id": "autoral-conta-1",
+    "texto": "Quanto é quarenta e cinco dividido por nove?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "conta"
+  },
+  {
+    "id": "autoral-conta-2",
+    "texto": "Qual é a fórmula da área do círculo?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "conta"
+  },
+  {
+    "id": "tatoeba-10087458",
+    "texto": "Onde posso guardar isso?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "tatoeba",
+    "grupo": "informacao_confusa",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/10087458",
+    "autor": "Ricardo14",
+    "criado_em": "2021-06-05 21:21:39",
+    "atualizado_em": "2021-06-05 21:21:39"
+  },
+  {
+    "id": "autoral-informacao_confusa-2",
+    "texto": "Se depender disso, como fica?",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "informacao_confusa"
+  },
+  {
+    "id": "autoral-informacao_confusa-3",
+    "texto": "Deixa assim mesmo.",
+    "intencao": "nao_entendi",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "informacao_confusa"
+  },
+  {
+    "id": "tatoeba-3290360",
+    "texto": "Qual é o sentido disso?",
+    "intencao": "nao_entendi",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "vaga_impressao",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/3290360",
+    "autor": "Ricardo14",
+    "criado_em": "2014-06-01 18:06:49",
+    "atualizado_em": "2014-06-01 18:06:49"
+  },
+  {
+    "id": "autoral-vaga_impressao-2",
+    "texto": "Não sei o que eu tô tentando dizer com isso.",
+    "intencao": "nao_entendi",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "vaga_impressao"
+  },
+  {
+    "id": "tatoeba-2055284",
+    "texto": "Qual é a diferença entre o Chinês Simplificado e o Chinês Tradicional?",
+    "intencao": "nao_entendi",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "idiomas_traducoes",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/2055284",
+    "autor": "Ricardo14",
+    "criado_em": "2012-12-03 19:50:43",
+    "atualizado_em": "2012-12-03 19:50:43"
+  },
+  {
+    "id": "autoral-idiomas_traducoes-2",
+    "texto": "Traduz para mim a palavra reunião em francês.",
+    "intencao": "nao_entendi",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "idiomas_traducoes"
+  },
+  {
+    "id": "tatoeba-3856418",
+    "texto": "Qual é a próxima estação?",
+    "intencao": "nao_entendi",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "destino_transito",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/3856418",
+    "autor": "Ricardo14",
+    "criado_em": "2015-02-10 04:42:51",
+    "atualizado_em": "2015-02-10 04:42:51"
+  },
+  {
+    "id": "autoral-destino_transito-2",
+    "texto": "Qual ônibus vai até o terminal novo?",
+    "intencao": "nao_entendi",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "destino_transito"
+  },
+  {
+    "id": "tatoeba-8045413",
+    "texto": "Qual é o teu jogador de futebol favorito?",
+    "intencao": "nao_entendi",
+    "particao": "validacao",
+    "fonte": "tatoeba",
+    "grupo": "dados_atletas",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8045413",
+    "autor": "Ricardo14",
+    "criado_em": "2019-07-13 04:18:56",
+    "atualizado_em": "2019-07-13 04:18:56"
+  },
+  {
+    "id": "autoral-dados_atletas-2",
+    "texto": "Quem ganhou a maratona do ano passado?",
+    "intencao": "nao_entendi",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "dados_atletas"
+  },
+  {
+    "id": "autoral-chave_de_casa-1",
+    "texto": "Como faço uma cópia da minha chave?",
+    "intencao": "nao_entendi",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "chave_de_casa"
+  },
+  {
+    "id": "tatoeba-8569207",
+    "texto": "Qual é a sua opinião quanto a isso?",
+    "intencao": "nao_entendi",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "vaga_contexto_ausente",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8569207",
+    "autor": "Ricardo14",
+    "criado_em": "2020-02-22 01:34:37",
+    "atualizado_em": "2020-02-22 01:34:37"
+  },
+  {
+    "id": "autoral-vaga_contexto_ausente-2",
+    "texto": "Isso aí complicou, né?",
+    "intencao": "nao_entendi",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "vaga_contexto_ausente"
+  },
+  {
+    "id": "autoral-vaga_contexto_ausente-3",
+    "texto": "Será que dá?",
+    "intencao": "nao_entendi",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "vaga_contexto_ausente"
+  },
+  {
+    "id": "tatoeba-10100784",
+    "texto": "Por que o Rio de Janeiro não é a capital do Brasil?",
+    "intencao": "nao_entendi",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "geografia_capital",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/10100784",
+    "autor": "Ricardo14",
+    "criado_em": "2021-06-12 08:36:09",
+    "atualizado_em": "2024-01-26 11:31:31"
+  },
+  {
+    "id": "tatoeba-4811241",
+    "texto": "Qual é o país em que neva mais?",
+    "intencao": "nao_entendi",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "geografia_capital",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/4811241",
+    "autor": "Ricardo14",
+    "criado_em": "2016-01-04 22:52:27",
+    "atualizado_em": "2016-01-05 16:50:18"
+  },
+  {
+    "id": "autoral-servico_tecnico-1",
+    "texto": "Como reinicio o roteador sem mexer na senha?",
+    "intencao": "nao_entendi",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "servico_tecnico"
+  },
+  {
+    "id": "autoral-receita_ferramenta-1",
+    "texto": "Qual temperatura eu ponho para assar pão de queijo?",
+    "intencao": "nao_entendi",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "receita_ferramenta"
+  },
+  {
+    "id": "tatoeba-6765447",
+    "texto": "Qual é a diferença entre incidente e acidente?",
+    "intencao": "nao_entendi",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "conteudo_idioma",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/6765447",
+    "autor": "Ricardo14",
+    "criado_em": "2018-03-11 23:29:55",
+    "atualizado_em": "2018-03-11 23:29:55"
+  },
+  {
+    "id": "autoral-conteudo_idioma-2",
+    "texto": "Pode me dizer como se escreve guarda-chuva em inglês?",
+    "intencao": "nao_entendi",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "conteudo_idioma"
+  },
+  {
+    "id": "tatoeba-8472727",
+    "texto": "Que horas são na Moldávia agora?",
+    "intencao": "nao_entendi",
+    "particao": "teste",
+    "fonte": "tatoeba",
+    "grupo": "hora_internacional",
+    "referencia": "https://tatoeba.org/pt-br/sentences/show/8472727",
+    "autor": "Ricardo14",
+    "criado_em": "2020-01-21 02:56:23",
+    "atualizado_em": "2020-01-21 02:56:23"
+  }
+]

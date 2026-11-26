@@ -1,0 +1,67 @@
+{
+  "por_intencao": {
+    "saudacao": "Oi. Pode dizer o que te incomodou.",
+    "despedida": "Até mais. Vá no seu tempo e proteja seus limites.",
+    "nao_entendi": "Não peguei a situação. Diga o que aconteceu em uma frase para eu conseguir acompanhar.",
+    "estudos_trabalho": "É irritante quando a pressão cresce. Veja qual cobrança você precisa contestar ou renegociar e diga o que pode entregar.",
+    "relacionamentos": "Dá raiva ficar com isso preso. Ponha em palavras o que houve, como isso te afetou e qual limite você quer combinar.",
+    "decisoes_mudancas": "É frustrante se sentir empurrado para decidir. Separe a pressão dos outros do que importa para você e peça tempo se precisar."
+  },
+  "por_cenario": {
+    "prova": "É frustrante sentir que a cobrança da prova chegou de uma vez. Escolha o tópico que te travou e peça a orientação exata de que precisa para avançar.",
+    "apresentacao": "Dá raiva ficar com a sensação de que vão julgar tudo. Prepare a primeira frase e combine como vai responder se alguém interromper.",
+    "sobrecarga": "É irritante receber mais do que cabe no dia. Ponha os prazos no papel e diga claramente qual entrega precisa ser renegociada.",
+    "entrevista": "O processo seletivo pode parecer desigual. Prepare suas perguntas sobre as condições e exemplos que mostrem seu trabalho com clareza.",
+    "conflito": "Dá raiva se sentir mal interpretado. Espere a tensão baixar e diga qual atitude te afetou e o que espera para a próxima conversa.",
+    "limites": "Insistência depois de um limite é irritante. Você pode dizer que sua decisão está tomada e encerrar a conversa se a pressão continuar.",
+    "conexao": "É chato ficar sempre de fora. Você pode perguntar diretamente se há espaço para participar ou procurar um grupo mais aberto.",
+    "conversa": "Quando algo incomoda há tempo, faz sentido querer falar. Descreva o que aconteceu e peça uma mudança específica, com uma pausa se a conversa esquentar.",
+    "curso": "É frustrante continuar num curso que perdeu sentido. Confira as regras de troca e identifique as condições em que faria sentido ficar ou sair.",
+    "cidade": "Uma mudança pode irritar quando parece imposta. Explique qual condição é importante para você e combine o que é possível negociar antes de fechar o plano.",
+    "oportunidade": "Pressa para aceitar uma proposta irrita. Peça condições por escrito e um prazo que permita decidir com clareza.",
+    "incerteza": "É frustrante ficar entre opções imperfeitas. Decida qual condição você precisa preservar e descarte as opções que a desrespeitam."
+  },
+  "sinais_por_cenario": {
+    "prova": [
+      "estou irritado com a cobrança da prova"
+    ],
+    "apresentacao": [
+      "cansa ser julgado na apresentação do seminário"
+    ],
+    "sobrecarga": [
+      "me irrita receber tantas tarefas de uma vez"
+    ],
+    "entrevista": [
+      "o recrutador não foi claro sobre a vaga"
+    ],
+    "conflito": [
+      "fiquei com raiva depois da briga"
+    ],
+    "limites": [
+      "estou irritado com quem ignora meu limite"
+    ],
+    "conexao": [
+      "é chato quando sempre me deixam fora do grupo"
+    ],
+    "conversa": [
+      "preciso falar sobre algo que me irritou"
+    ],
+    "curso": [
+      "estou frustrado com meu curso atual"
+    ],
+    "cidade": [
+      "querem decidir por mim para onde devo me mudar"
+    ],
+    "oportunidade": [
+      "estão me pressionando para aceitar a oferta"
+    ],
+    "incerteza": [
+      "estou irritado por ter de escolher com pressa"
+    ]
+  },
+  "por_continuacao": {
+    "estudos_trabalho": "Se a cobrança continuar pouco clara, pergunte qual entrega realmente tem prioridade. Diga o que é possível cumprir no tempo disponível.",
+    "relacionamentos": "Se o limite continuar sendo ignorado, reafirme-o em uma frase e encerre a conversa se ela ficar agressiva.",
+    "decisoes_mudancas": "Se tentarem apressar a resposta, reafirme o prazo de que precisa. Confirme por escrito a condição que você quer preservar."
+  }
+}

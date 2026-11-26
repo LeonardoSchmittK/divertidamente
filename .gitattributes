@@ -1,0 +1,6 @@
+# Preserva os hashes das bases e evidências entre Windows, macOS e Linux.
+dados/*.json text eol=lf
+emocoes/*/*.json text eol=lf
+avaliacao/*.json text eol=lf
+avaliacao/resultados/*/*.json text eol=lf
+avaliacao/resultados/*/*.csv text eol=lf

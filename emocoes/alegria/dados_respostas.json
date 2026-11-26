@@ -1,0 +1,67 @@
+{
+  "por_intencao": {
+    "saudacao": "Oi! Que bom que você chegou. O que está acontecendo?",
+    "despedida": "Até mais! Leve com você qualquer pequeno avanço de hoje.",
+    "nao_entendi": "Ainda estou tentando entender. Você consegue dar um exemplo do que aconteceu em estudos, trabalho, relações ou decisões?",
+    "estudos_trabalho": "Tem espaço para um pequeno progresso hoje. Que parte você conseguiria terminar primeiro e tirar da frente?",
+    "relacionamentos": "É possível que uma conversa leve a algo bom. Qual gesto pequeno poderia abrir espaço para vocês se entenderem?",
+    "decisoes_mudancas": "Cada opção pode abrir uma possibilidade. O que desperta sua curiosidade e como você poderia experimentar isso em pequena escala?"
+  },
+  "por_cenario": {
+    "prova": "Uma prova é uma boa chance de ver o que já aprendeu. Resolva uma questão conhecida para ganhar ritmo e use uma mais difícil para guiar a revisão.",
+    "apresentacao": "Você pode transformar esse frio na barriga em energia para começar. Ensaie com alguém de confiança e escolha uma parte da apresentação de que você gosta.",
+    "sobrecarga": "Uma lista enorme costuma ficar menos pesada quando aparece o primeiro progresso. Escolha uma entrega pequena e marque o avanço, mesmo que ainda falte bastante.",
+    "entrevista": "Que chance de mostrar algo que você já aprendeu. Escolha dois exemplos de que se orgulha e pratique explicar como você chegou ao resultado.",
+    "conflito": "Seria bom se vocês conseguissem se ouvir de novo. Quando estiverem tranquilos, tente contar o que aconteceu do seu ponto de vista e pergunte como a pessoa viu.",
+    "limites": "Tem algo bom em saber o que você aceita. Uma frase gentil e firme pode abrir espaço para convivência com mais respeito.",
+    "conexao": "Pode aparecer uma conexão boa em um gesto pequeno. Convide alguém para conversar depois da aula ou procure um grupo com um interesse em comum.",
+    "conversa": "Uma conversa honesta pode aproximar vocês. Escolha um momento com disponibilidade e abra com uma frase que diga o que você gostaria de construir juntos.",
+    "curso": "É animador olhar para um curso que combina com você. Veja a grade e converse com alguém que estuda lá para imaginar o cotidiano antes da troca.",
+    "cidade": "Dá para encontrar muita coisa interessante na mudança. Explore um bairro, uma rotina possível e quem poderia te acompanhar nos primeiros dias.",
+    "oportunidade": "É bom ter caminhos possíveis. Liste o que mais te anima em cada um e confirme o que cada proposta oferece antes de escolher.",
+    "incerteza": "Mesmo com dúvida, você pode dar um passo pequeno e aprender com ele. Procure uma forma de experimentar uma opção que te desperte interesse."
+  },
+  "sinais_por_cenario": {
+    "prova": [
+      "quero melhorar meu rendimento na prova"
+    ],
+    "apresentacao": [
+      "quero aproveitar minha chance de apresentar"
+    ],
+    "sobrecarga": [
+      "quero organizar as atividades e progredir"
+    ],
+    "entrevista": [
+      "estou animado com a entrevista de estágio"
+    ],
+    "conflito": [
+      "quero fazer as pazes depois de uma discussão"
+    ],
+    "limites": [
+      "quero me sentir bem impondo limites"
+    ],
+    "conexao": [
+      "quero conhecer gente nova e fazer amigos"
+    ],
+    "conversa": [
+      "quero ter uma conversa que nos aproxime"
+    ],
+    "curso": [
+      "estou animado com uma graduação nova"
+    ],
+    "cidade": [
+      "quero explorar como seria morar em outra cidade"
+    ],
+    "oportunidade": [
+      "estou empolgado com duas oportunidades"
+    ],
+    "incerteza": [
+      "quero descobrir qual escolha combina comigo"
+    ]
+  },
+  "por_continuacao": {
+    "estudos_trabalho": "Depois desse primeiro passo, veja o que já andou. Escolha outra tarefa pequena aproveitando o que funcionou.",
+    "relacionamentos": "Depois de abrir a conversa, escute o que a pessoa entendeu. Se houver abertura, proponha um gesto simples para tentar juntos.",
+    "decisoes_mudancas": "Experimente uma possibilidade e repare no que fez sentido. Use o que descobriu para comparar com as outras opções."
+  }
+}

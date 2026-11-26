@@ -1,0 +1,154 @@
+[
+  {
+    "id": "prova",
+    "intencao": "estudos_trabalho",
+    "sinais": [
+      "prova amanhã",
+      "estudar para prova",
+      "teste da faculdade",
+      "avaliação",
+      "exame",
+      "prova final",
+      "notas recuperação"
+    ]
+  },
+  {
+    "id": "apresentacao",
+    "intencao": "estudos_trabalho",
+    "sinais": [
+      "apresentação na sala",
+      "apresentar seminário",
+      "falar em público",
+      "banca",
+      "trabalho oral",
+      "plateia"
+    ]
+  },
+  {
+    "id": "sobrecarga",
+    "intencao": "estudos_trabalho",
+    "sinais": [
+      "prazo apertado",
+      "muita tarefa",
+      "pilha de trabalhos",
+      "acumular atividades",
+      "sobrecarga",
+      "entregas atrasadas",
+      "semana corrida"
+    ]
+  },
+  {
+    "id": "entrevista",
+    "intencao": "estudos_trabalho",
+    "sinais": [
+      "entrevista em empresa",
+      "processo seletivo",
+      "vaga estágio",
+      "dinâmica de seleção",
+      "seleção emprego",
+      "recrutador"
+    ]
+  },
+  {
+    "id": "conflito",
+    "intencao": "relacionamentos",
+    "sinais": [
+      "discussão com amiga",
+      "briguei com amigo",
+      "desentendimento",
+      "discutir com namorado",
+      "discuti com meu pai",
+      "mal entendido"
+    ]
+  },
+  {
+    "id": "limites",
+    "intencao": "relacionamentos",
+    "sinais": [
+      "dizer não",
+      "colocar limite",
+      "insistência",
+      "pressão de amigos",
+      "invasão de privacidade",
+      "cobrança da família",
+      "fazer algo contra vontade"
+    ]
+  },
+  {
+    "id": "conexao",
+    "intencao": "relacionamentos",
+    "sinais": [
+      "fazer amigos",
+      "me sinto sozinho",
+      "sinto falta da amizade",
+      "não conheço ninguém",
+      "entrar em grupo",
+      "me aproximar de colegas",
+      "me sinto de fora"
+    ]
+  },
+  {
+    "id": "conversa",
+    "intencao": "relacionamentos",
+    "sinais": [
+      "conversa difícil",
+      "pedir desculpas",
+      "contar o que senti",
+      "falar de sentimentos",
+      "conversar com minha mãe",
+      "falar sobre meu relacionamento",
+      "assunto delicado"
+    ]
+  },
+  {
+    "id": "curso",
+    "intencao": "decisoes_mudancas",
+    "sinais": [
+      "mudar de curso",
+      "trocar de faculdade",
+      "trancar matrícula",
+      "escolher graduação",
+      "transferência de curso",
+      "abandonar curso",
+      "continuar faculdade"
+    ]
+  },
+  {
+    "id": "cidade",
+    "intencao": "decisoes_mudancas",
+    "sinais": [
+      "mudar de cidade",
+      "sair de casa",
+      "morar sozinho",
+      "viajar para outra cidade",
+      "trocar de bairro",
+      "mudança de endereço",
+      "estudar longe"
+    ]
+  },
+  {
+    "id": "oportunidade",
+    "intencao": "decisoes_mudancas",
+    "sinais": [
+      "qual opção escolher",
+      "decidir entre duas propostas",
+      "aceitar oferta",
+      "comparar duas possibilidades",
+      "vale a pena mudar",
+      "fiquei dividido",
+      "escolher caminho"
+    ]
+  },
+  {
+    "id": "incerteza",
+    "intencao": "decisoes_mudancas",
+    "sinais": [
+      "medo de me arrepender",
+      "decisão sem certeza",
+      "medo de errar na escolha",
+      "decidir no escuro",
+      "não sei o que escolher",
+      "e se eu escolher errado"
+    ]
+  }
+]

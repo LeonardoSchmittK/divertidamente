@@ -1,0 +1,67 @@
+{
+  "por_intencao": {
+    "saudacao": "Oi. Pode começar por onde for mais fácil.",
+    "despedida": "Até mais. Espero que você possa ter um pouco de descanso.",
+    "nao_entendi": "Ainda não consegui acompanhar. Se puder, diga com suas palavras o que aconteceu.",
+    "estudos_trabalho": "Isso pode pesar. Antes de se cobrar por tudo, veja se alguém pode ajudar com a parte mais difícil de fazer hoje.",
+    "relacionamentos": "É dolorido quando uma relação fica difícil. Você pode se dar um tempo e contar para alguém de confiança como está se sentindo.",
+    "decisoes_mudancas": "Escolher pode trazer a sensação de perda. Reserve um momento para reconhecer o que importa em cada caminho."
+  },
+  "por_cenario": {
+    "prova": "A prova pode estar pesando mais do que o conteúdo em si. Faça uma revisão pequena e deixe um intervalo para descansar. Se travar, peça ajuda com uma questão.",
+    "apresentacao": "Pode ser solitário pensar em falar na frente de todo mundo. Ensaie a abertura com alguém que te escute com calma e permita que o ensaio seja imperfeito.",
+    "sobrecarga": "Quando tudo acumula, até começar cansa. Separe uma obrigação para hoje e procure alguém com quem possa dividir parte do trabalho ou explicar o atraso.",
+    "entrevista": "Uma entrevista pode tocar no medo de se decepcionar. Prepare dois exemplos e, depois da conversa, deixe um momento para respirar antes de julgar como foi.",
+    "conflito": "Uma briga pode doer mesmo quando passa. Dê espaço ao que sentiu e, quando estiver pronto, fale de um acontecimento específico que gostaria de esclarecer.",
+    "limites": "Às vezes dizer não traz tristeza pela reação dos outros. Você pode ser gentil ao defender seu limite e buscar apoio depois.",
+    "conexao": "É dolorido sentir falta de companhia. Se fizer sentido hoje, mande uma mensagem simples para alguém ou vá a um lugar em que seja possível estar perto de outras pessoas.",
+    "conversa": "Pode ser difícil contar o que dói. Escolha alguém que possa escutar sem pressa e comece pela parte que se sente em condições de dizer.",
+    "curso": "Trocar de curso pode significar deixar uma rotina ou pessoas queridas. Veja o que você quer preservar e se pode visitar o novo curso antes de decidir.",
+    "cidade": "Sair de um lugar conhecido pode trazer saudade antes mesmo da mudança. Pense em como manter contato com pessoas importantes e quem pode apoiar sua chegada.",
+    "oportunidade": "Mesmo uma boa oportunidade pode trazer a tristeza de fechar outro caminho. Anote o que você perderia e o que gostaria de manter em qualquer opção.",
+    "incerteza": "Ficar em dúvida cansa. Dê um espaço para a sensação passar e escolha uma informação que deixe a decisão um pouco mais clara."
+  },
+  "sinais_por_cenario": {
+    "prova": [
+      "fico desanimado só de pensar na prova"
+    ],
+    "apresentacao": [
+      "fiquei triste por não conseguir apresentar"
+    ],
+    "sobrecarga": [
+      "estou sem ânimo com tantas tarefas atrasadas"
+    ],
+    "entrevista": [
+      "fiquei desanimado com o resultado da entrevista"
+    ],
+    "conflito": [
+      "a discussão com minha amiga me deixou triste"
+    ],
+    "limites": [
+      "fico triste quando a família ignora meus limites"
+    ],
+    "conexao": [
+      "sinto saudade e vontade de ter amigos por perto"
+    ],
+    "conversa": [
+      "não sei como contar que essa conversa me machucou"
+    ],
+    "curso": [
+      "fico triste com a ideia de deixar o curso"
+    ],
+    "cidade": [
+      "vou sentir saudade se sair da minha cidade"
+    ],
+    "oportunidade": [
+      "fico triste de ter que deixar uma oportunidade"
+    ],
+    "incerteza": [
+      "a dúvida me deixa triste com o que posso perder"
+    ]
+  },
+  "por_continuacao": {
+    "estudos_trabalho": "Depois de tentar um passo, faça uma pausa curta. Se continuar pesado, explique para alguém qual parte precisa de ajuda.",
+    "relacionamentos": "Depois de conversar, reserve espaço para sentir o que aconteceu. Você pode procurar alguém de confiança para ouvir como foi.",
+    "decisoes_mudancas": "Depois de explorar uma opção, anote o que seria difícil deixar e o que pode levar com você. Volte à decisão quando tiver mais clareza."
+  }
+}

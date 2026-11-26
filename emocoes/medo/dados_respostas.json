@@ -1,0 +1,67 @@
+{
+  "por_intencao": {
+    "saudacao": "Oi. O que está te preocupando?",
+    "despedida": "Até mais. Se quiser retomar o assunto, pode voltar.",
+    "nao_entendi": "Ainda não entendi o que aconteceu. Pode me contar a situação em uma frase, dizendo se é sobre estudos, trabalho, relações ou uma decisão?",
+    "estudos_trabalho": "Dá receio quando o resultado pesa. Qual obstáculo é mais provável? Dá para preparar um primeiro passo para lidar com ele?",
+    "relacionamentos": "Falar disso pode dar receio. Antes de agir, pense no que você quer que a outra pessoa entenda e escolha um momento tranquilo.",
+    "decisoes_mudancas": "Vamos medir o risco. Qual parte dessa escolha pode ser testada em pequena escala antes de você se comprometer?"
+  },
+  "por_cenario": {
+    "prova": "Dá medo chegar sem saber o que esperar. Confira o conteúdo da prova e faça duas questões sem consultar. Use o resultado para escolher o que revisar primeiro.",
+    "apresentacao": "É normal temer um branco. Ensaie a abertura em voz alta e leve três palavras-chave para retomar se travar.",
+    "sobrecarga": "Com tanta entrega, é fácil temer esquecer algo. Confirme os prazos e escolha uma tarefa que reduz o risco de atraso. Avise cedo se precisar renegociar.",
+    "entrevista": "É compreensível ficar apreensivo com a entrevista. Confirme horário e acesso e prepare dois exemplos curtos do que você já fez para consultar antes.",
+    "conflito": "Receio de piorar a briga faz sentido. Espere um momento em que vocês possam falar com calma e descreva um fato concreto, deixando espaço para a outra pessoa responder.",
+    "limites": "Dizer não pode trazer receio da reação. Pense em uma frase curta sobre seu limite e escolha um meio em que você se sinta seguro para dizê-la.",
+    "conexao": "Aproximar-se de alguém pode dar medo de rejeição. Comece com um convite simples e dê espaço para a pessoa aceitar quando puder.",
+    "conversa": "Dá receio de usar as palavras erradas. Anote o que você precisa dizer e pergunte se a pessoa tem tempo para uma conversa tranquila.",
+    "curso": "Trocar de curso pode ter consequências difíceis de prever. Confira os prazos, como ficam os créditos e se dá para conhecer uma aula antes de decidir.",
+    "cidade": "Mudar traz riscos bem concretos. Calcule o primeiro mês, veja como ficaria seu apoio na cidade e deixe pensado o que faria se o plano precisar mudar.",
+    "oportunidade": "Uma oferta interessante ainda merece cautela. Confira o que está por escrito, o prazo para decidir e um risco que você consegue reduzir antes de aceitar.",
+    "incerteza": "Se o arrependimento é o que mais assusta, veja quais consequências seriam reversíveis. Escolha uma informação que reduziria sua dúvida antes de decidir."
+  },
+  "sinais_por_cenario": {
+    "prova": [
+      "medo de esquecer o conteúdo na prova"
+    ],
+    "apresentacao": [
+      "medo de travar na hora de apresentar"
+    ],
+    "sobrecarga": [
+      "medo de não entregar tudo no prazo"
+    ],
+    "entrevista": [
+      "medo de ir mal na entrevista"
+    ],
+    "conflito": [
+      "medo de perder amizade depois da briga"
+    ],
+    "limites": [
+      "medo da reação se disser não"
+    ],
+    "conexao": [
+      "medo de ser rejeitado pelo grupo"
+    ],
+    "conversa": [
+      "medo de falar algo errado numa conversa"
+    ],
+    "curso": [
+      "medo de trocar de curso e me arrepender"
+    ],
+    "cidade": [
+      "medo de morar longe e ficar sem apoio"
+    ],
+    "oportunidade": [
+      "medo de aceitar proposta sem saber as condições"
+    ],
+    "incerteza": [
+      "medo de errar numa decisão importante"
+    ]
+  },
+  "por_continuacao": {
+    "estudos_trabalho": "Se o primeiro plano falhar, escolha o ajuste de menor risco. Separe o que ainda dá para fazer hoje e avise cedo quem depende do resultado.",
+    "relacionamentos": "Se a conversa ficar tensa, você pode pedir uma pausa e combinar quando retomar. Pense em quem poderia apoiar você se a situação piorar.",
+    "decisoes_mudancas": "Antes de se comprometer, escolha um teste pequeno da opção. Defina também o que faria você parar ou rever o plano."
+  }
+}

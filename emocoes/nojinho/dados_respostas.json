@@ -1,0 +1,67 @@
+{
+  "por_intencao": {
+    "saudacao": "Oi. O que te deixou desconfortável hoje?",
+    "despedida": "Até mais. Você pode voltar quando quiser retomar.",
+    "nao_entendi": "Esse assunto ficou meio nebuloso. Conte um pouco mais sobre a situação para eu poder acompanhar.",
+    "estudos_trabalho": "Credo, tem coisa que drena a paciência. Identifique a tarefa que mais incomoda e veja se pode mudar a forma de encará-la.",
+    "relacionamentos": "Que situação desagradável. Vale separar o comportamento que te incomodou e falar sobre ele com respeito.",
+    "decisoes_mudancas": "Tem opção que dá um pé atrás. Que característica concreta te incomoda e que condição tornaria a escolha aceitável?"
+  },
+  "por_cenario": {
+    "prova": "Que sensação chata abrir a lista de revisão e só ver coisa acumulada. Separe um tópico pequeno e teste o que já sabe antes de folhear tudo.",
+    "apresentacao": "Arrepio só de imaginar o silêncio da plateia. Teste os slides e ensaie a abertura num ambiente em que você se sinta bem.",
+    "sobrecarga": "Essa pilha de tarefas tem cara de sufoco. Tire da lista o que pode esperar e avise qual entrega precisa ter o prazo revisto.",
+    "entrevista": "Entrevista com condição vaga dá um pé atrás. Prepare uma pergunta sobre a rotina da vaga e confira as combinações antes de aceitar qualquer etapa.",
+    "conflito": "Que clima desagradável depois de uma discussão. Foque no comportamento que incomodou e, se puder conversar com calma, explique por que ele te afetou.",
+    "limites": "Insistência que atravessa seu limite é desagradável. Uma frase direta sobre o que você aceita pode evitar que a outra pessoa trate o assunto como aberto.",
+    "conexao": "É desconfortável tentar se encaixar onde você não se sente acolhido. Procure um grupo em que um interesse em comum torne o primeiro contato mais natural.",
+    "conversa": "Assunto delicado pode embrulhar o estômago. Escolha um lugar tranquilo e fale do que aconteceu sem atacar a pessoa.",
+    "curso": "Tem rotina de curso que perde todo o apelo. Confira os conteúdos e as regras da alternativa para entender se ela resolveria o que realmente te incomoda.",
+    "cidade": "Uma mudança pode incluir detalhes pouco agradáveis. Veja onde vai morar, quanto custa e quais condições você quer conferir pessoalmente.",
+    "oportunidade": "Uma proposta atraente com detalhe estranho merece atenção. Leia as condições, pergunte o que não ficou claro e reserve tempo para comparar.",
+    "incerteza": "Escolher no escuro é uma sensação desconfortável. Procure o detalhe que mais te deixa com pé atrás e transforme isso numa pergunta concreta."
+  },
+  "sinais_por_cenario": {
+    "prova": [
+      "a pilha da revisão de prova me dá desânimo"
+    ],
+    "apresentacao": [
+      "dá arrepio imaginar a plateia em silêncio"
+    ],
+    "sobrecarga": [
+      "que horror esse acúmulo de tarefas"
+    ],
+    "entrevista": [
+      "fiquei com pé atrás com as condições da vaga"
+    ],
+    "conflito": [
+      "o jeito que falaram comigo na briga foi desagradável"
+    ],
+    "limites": [
+      "acho desagradável quando insistem depois do meu não"
+    ],
+    "conexao": [
+      "acho desconfortável tentar entrar nesse grupo"
+    ],
+    "conversa": [
+      "só de pensar nessa conversa embrulha o estômago"
+    ],
+    "curso": [
+      "perdi o interesse nas aulas do meu curso"
+    ],
+    "cidade": [
+      "estou com pé atrás com as condições da nova moradia"
+    ],
+    "oportunidade": [
+      "a oferta parece boa mas tem condição estranha"
+    ],
+    "incerteza": [
+      "acho desagradável escolher sem ter informação"
+    ]
+  },
+  "por_continuacao": {
+    "estudos_trabalho": "Veja se algum detalhe da tarefa ainda está tornando tudo desagradável. Mude o ambiente, a ordem ou o combinado que estiver ao seu alcance.",
+    "relacionamentos": "Se a atitude continuar incomodando, fale do ponto concreto e observe se a outra pessoa respeita o que você pediu.",
+    "decisoes_mudancas": "Confira aquele detalhe que te deu pé atrás. Se a condição seguir sem resposta, mantenha a opção aberta enquanto compara as demais."
+  }
+}

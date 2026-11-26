@@ -1,0 +1,67 @@
+{
+  "por_intencao": {
+    "saudacao": "Oi. Qual é a parte que está ocupando mais espaço na sua cabeça?",
+    "despedida": "Até mais. Dá para retomar quando for uma boa hora.",
+    "nao_entendi": "Tem pouca informação para eu acompanhar. Qual situação aconteceu e o que você gostaria de entender?",
+    "estudos_trabalho": "Pensar em tudo ao mesmo tempo dá a sensação de urgência. Escolha uma tarefa com próximo passo claro e dê alguns minutos só para ela.",
+    "relacionamentos": "É fácil imaginar várias reações possíveis. Escreva o que você sabe que aconteceu e uma pergunta que pode fazer para esclarecer o resto.",
+    "decisoes_mudancas": "A dúvida pode fazer tudo parecer urgente. Anote qual informação está faltando e quando consegue buscá-la."
+  },
+  "por_cenario": {
+    "prova": "Quando a prova fica rodando na cabeça, escolha um bloco curto de revisão e faça uma questão. O resultado indica o que merece o próximo bloco.",
+    "apresentacao": "A cabeça pode ensaiar vários imprevistos. Prepare a abertura, teste um slide e anote uma frase para retomar se perder o fio.",
+    "sobrecarga": "Uma lista enorme pode fazer tudo parecer urgente. Anote os prazos reais e escolha uma ação que cabe nos próximos dez minutos.",
+    "entrevista": "É fácil repassar a entrevista por antecipação. Confira o horário e ensaie uma resposta para uma pergunta comum antes de preparar o restante.",
+    "conflito": "Talvez você esteja tentando prever como a outra pessoa vai reagir. Separe o que sabe do que imagina e faça uma pergunta sobre o ponto que ficou confuso.",
+    "limites": "Pode ser angustiante imaginar como vão receber seu limite. Escreva a frase que quer dizer e escolha quando e como vai comunicá-la.",
+    "conexao": "Antecipar o que pode dar errado atrapalha dar o primeiro oi. Experimente uma interação curta com alguém em um contexto em que já tenham um assunto em comum.",
+    "conversa": "Se a conversa está crescendo na cabeça, anote uma frase para abrir e uma única pergunta para entender o lado da outra pessoa.",
+    "curso": "Pensar no curso novo pode virar uma lista sem fim. Comece pela secretaria ou pela grade e confirme um prazo concreto para tomar a decisão.",
+    "cidade": "Uma mudança coloca muita coisa em aberto. Escolha uma pergunta para responder hoje, como o custo inicial ou quem pode ajudar na chegada.",
+    "oportunidade": "Ter duas propostas pode fazer a mente rodar em círculos. Compare três critérios que importam para você e confirme o prazo real para decidir.",
+    "incerteza": "Prever todas as consequências é desgastante. Liste uma incerteza que pode investigar hoje e marque um momento para rever a decisão."
+  },
+  "sinais_por_cenario": {
+    "prova": [
+      "não paro de pensar nas questões da prova"
+    ],
+    "apresentacao": [
+      "fico imaginando tudo que pode dar errado no seminário"
+    ],
+    "sobrecarga": [
+      "parece que todas as entregas são urgentes"
+    ],
+    "entrevista": [
+      "não tiro a entrevista da cabeça"
+    ],
+    "conflito": [
+      "fico repassando a discussão com minha amiga"
+    ],
+    "limites": [
+      "não paro de imaginar como vão reagir ao meu limite"
+    ],
+    "conexao": [
+      "fico pensando no que vão achar se eu me apresentar"
+    ],
+    "conversa": [
+      "ensaio na cabeça o que vou falar na conversa difícil"
+    ],
+    "curso": [
+      "passei o dia calculando os prazos para trocar de curso"
+    ],
+    "cidade": [
+      "não paro de pensar nos detalhes da mudança de cidade"
+    ],
+    "oportunidade": [
+      "fico mudando de ideia sobre qual oferta aceitar"
+    ],
+    "incerteza": [
+      "a cabeça gira com todas as consequências da escolha"
+    ]
+  },
+  "por_continuacao": {
+    "estudos_trabalho": "Depois do primeiro bloco, marque o que de fato aconteceu. Escolha a próxima ação só com base nessa informação.",
+    "relacionamentos": "Depois de falar, confira o que a outra pessoa realmente disse. Separe a resposta concreta das reações que você só imaginou.",
+    "decisoes_mudancas": "Depois de buscar a informação que faltava, compare as opções com o mesmo critério. Decida em que momento vai voltar ao assunto."
+  }
+}
