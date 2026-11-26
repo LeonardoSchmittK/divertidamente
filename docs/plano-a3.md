@@ -1,3 +1,5 @@
+PROVISÓRIO gerado por IA, melhorar depois
+#################################################
 # DivertIA e a entrega da A3
 
 O DivertIA é um chatbot de entretenimento em português para o público jovem. A pessoa conta algo que aconteceu e assiste à versão dramatizada do episódio por Alegria, Raiva, Tristeza, Nojinho, Medo e Ansiedade. Uma vitória num jogo pode render uma comemoração desproporcional da Alegria e um pedido de verificação do placar pelo Medo. A graça depende de as duas falas partirem do mesmo fato e soarem como personagens diferentes.
@@ -5,6 +7,7 @@ O DivertIA é um chatbot de entretenimento em português para o público jovem. 
 ## Público, demandas e dez perguntas simuladas
 
 A hipótese do projeto é que jovens gostam de transformar situações banais em pequenas cenas de comédia. O usuário escolhe o assunto ao contar o episódio. O sistema precisa reconhecer o gancho, dar espaço às seis vozes e, quando houver uma troca apropriada, tornar claro quem responde a quem. O escopo exclui adivinhar o estado emocional da pessoa, fazer diagnóstico e tomar decisões por ela.
+#################################################
 
 O quadro reúne dez perguntas simuladas para o marco 1. São exemplos para especificar o produto. O teste usa entradas reservadas e resultados registrados separadamente.
 
@@ -27,7 +30,7 @@ O quadro reúne dez perguntas simuladas para o marco 1. São exemplos para espec
 | Testes, resultados e reflexão crítica | 6 | Apresentar 20+ perguntas com expectativa, saída e julgamento, as métricas e três falhas observadas com propostas de correção. |
 | Relatório técnico | 4 | Entregar PDF ou DOCX com pelo menos seis páginas efetivas, referências, declaração de IA e contribuições verificáveis. |
 | Apresentação e defesa | 3 | Demonstração em grupo, participação dos integrantes e resposta ao desafio inédito. |
-| **Total** | **40** | O professor atribui a nota. |
+| **Total** | **40** | Nota final |
 
 ## Da mensagem à cena
 
