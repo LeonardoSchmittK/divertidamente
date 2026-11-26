@@ -1,6 +1,6 @@
 # Avaliação da referência Medo
 
-Medo transforma situações cotidianas em sustos teatrais. O Codex treinou e avaliou esse modelo a pedido de davidcrech. Nesta versão, Medo tem pesos próprios. Alegria, Raiva, Tristeza, Nojinho e Ansiedade usam sua própria base de falas e a classificação de referência durante a demonstração. As notas de revisão humana serão registradas pelos integrantes.
+Medo transforma situações cotidianas em sustos teatrais. Nesta versão, Medo tem pesos próprios. Alegria, Raiva, Tristeza, Nojinho e Ansiedade usam sua própria base de falas e a classificação de referência durante a demonstração. As notas de revisão humana serão registradas pelos integrantes.
 
 ## Resultados da versão de entretenimento
 
