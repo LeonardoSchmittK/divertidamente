@@ -1,5 +1,5 @@
 """
-Interface principal do chatbot Divertida Mente.
+Interface de terminal do chatbot DivertIA.
 
 Carrega as emoções treinadas e executa um loop interativo onde o usuário
 digita pensamentos e cada emoção reage no seu estilo.
@@ -41,7 +41,7 @@ def exibir_banner():
     """Exibe o banner do chatbot."""
     print("""
 ╔══════════════════════════════════════════════════════╗
-║           🧠  DIVERTIDA MENTE — CHATBOT  🧠          ║
+║                 DIVERTIA — CHATBOT                  ║
 ║                                                      ║
 ║   Digite um pensamento e veja como cada emoção       ║
 ║   reage!  Digite 'sair' para encerrar.               ║
@@ -134,7 +134,7 @@ def chat_loop(modelos, geradores, debug=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='🧠 Divertida Mente — Chatbot')
+    parser = argparse.ArgumentParser(description='DivertIA — Chatbot')
     parser.add_argument(
         '--emocao', '-e', type=str, default=None,
         help='Testar apenas uma emoção específica (ex: raiva)',

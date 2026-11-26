@@ -29,7 +29,7 @@ def validar_datasets(raiz=RAIZ):
     frases_treino = set()
     frases_conversa_dataset = set()
 
-    origem = ler_json(raiz / 'emocoes' / 'ORIGEM_DOS_DADOS.json', erros)
+    origem = ler_json(raiz / 'emocoes' / 'origem_dos_dados.json', erros)
     if isinstance(origem, dict) and (
         origem.get('status') != 'aprovado'
         or origem.get('treinamento_liberado') is not True
@@ -58,7 +58,7 @@ def validar_datasets(raiz=RAIZ):
         tags = [item.get('tag') for item in intencoes if isinstance(item, dict)]
         if tags != list(TAGS_ESPERADAS):
             erros.append(
-                f'{emocao}: tags devem ser, na ordem comum, '
+                f'{emocao}: ordem de tags inválida; esperado: '
                 f'{", ".join(TAGS_ESPERADAS)}.'
             )
 
@@ -149,7 +149,7 @@ def validar_datasets(raiz=RAIZ):
 
     if isinstance(origem, dict):
         if origem.get('emocoes') != list(EMOCOES):
-            erros.append('ORIGEM_DOS_DADOS.json não lista as seis emoções.')
+            erros.append('origem_dos_dados.json não lista as seis emoções.')
         if origem.get('status') != 'aprovado':
             erros.append(
                 'Treino e avaliação bloqueados: não há fonte real e rastreável '

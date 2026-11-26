@@ -32,7 +32,7 @@ class DadosProjetoTests(unittest.TestCase):
 
     def test_arquivos_legados_estao_preservados_e_identificados(self):
         manifesto = json.loads(
-            (RAIZ / 'emocoes' / 'ORIGEM_DOS_DADOS.json')
+            (RAIZ / 'emocoes' / 'origem_dos_dados.json')
             .read_text(encoding='utf-8')
         )
         self.assertEqual(manifesto['status'], 'bloqueado')

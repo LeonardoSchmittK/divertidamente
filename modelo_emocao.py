@@ -1,12 +1,12 @@
 """
 Classe principal do modelo de emoção.
 
-Cada emoção (raiva, medo, alegria, tristeza, nojinho) é uma instância
-de ModeloEmocao que encapsula:
+Cada emoção (raiva, alegria, tristeza, nojinho, medo e ansiedade) é uma
+instância de ModeloEmocao que encapsula:
 - Construção de rede neural com Keras/TensorFlow
 - Treinamento com dados específicos da emoção
 - Predição de intenção e geração de resposta
-- Integração com a base de conhecimento compartilhada
+- Respostas cadastradas por intenção
 """
 
 import os
