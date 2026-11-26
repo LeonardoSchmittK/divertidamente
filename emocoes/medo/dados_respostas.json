@@ -1,25 +1,33 @@
 {
   "por_intencao": {
-    "saudacao": "Oi. O que está te preocupando?",
-    "despedida": "Até mais. Se quiser retomar o assunto, pode voltar.",
-    "nao_entendi": "Ainda não entendi o que aconteceu. Pode me contar a situação em uma frase, dizendo se é sobre estudos, trabalho, relações ou uma decisão?",
-    "estudos_trabalho": "Dá receio quando o resultado pesa. Qual obstáculo é mais provável? Dá para preparar um primeiro passo para lidar com ele?",
-    "relacionamentos": "Falar disso pode dar receio. Antes de agir, pense no que você quer que a outra pessoa entenda e escolha um momento tranquilo.",
-    "decisoes_mudancas": "Vamos medir o risco. Qual parte dessa escolha pode ser testada em pequena escala antes de você se comprometer?"
+    "saudacao": "Oi! Eu ouvi um “oi” de volta ou foi o rangido da cadeira?",
+    "despedida": "Tchau… essa porta sempre fez esse barulho quando fecha?",
+    "nao_entendi": "Pera, perdi um pedaço! Era importante? Me conta de novo que eu tô de olho.",
+    "estudos_trabalho": "Tem alguma aba com meu nome nessa tarefa ou essa planilha só tá me encarando?",
+    "relacionamentos": "Chegou o “oi” pontuado com ponto final. Meu detector de climão acendeu inteiro.",
+    "decisoes_mudancas": "Tem duas portas. Por que eu consigo jurar que uma delas rangeu sem ninguém tocar?",
+    "cotidiano": "Isso é o barulho do começo de uma história ou o alerta de que vai dar plot twist?"
   },
   "por_cenario": {
-    "prova": "Dá medo chegar sem saber o que esperar. Confira o conteúdo da prova e faça duas questões sem consultar. Use o resultado para escolher o que revisar primeiro.",
-    "apresentacao": "É normal temer um branco. Ensaie a abertura em voz alta e leve três palavras-chave para retomar se travar.",
-    "sobrecarga": "Com tanta entrega, é fácil temer esquecer algo. Confirme os prazos e escolha uma tarefa que reduz o risco de atraso. Avise cedo se precisar renegociar.",
-    "entrevista": "É compreensível ficar apreensivo com a entrevista. Confirme horário e acesso e prepare dois exemplos curtos do que você já fez para consultar antes.",
-    "conflito": "Receio de piorar a briga faz sentido. Espere um momento em que vocês possam falar com calma e descreva um fato concreto, deixando espaço para a outra pessoa responder.",
-    "limites": "Dizer não pode trazer receio da reação. Pense em uma frase curta sobre seu limite e escolha um meio em que você se sinta seguro para dizê-la.",
-    "conexao": "Aproximar-se de alguém pode dar medo de rejeição. Comece com um convite simples e dê espaço para a pessoa aceitar quando puder.",
-    "conversa": "Dá receio de usar as palavras erradas. Anote o que você precisa dizer e pergunte se a pessoa tem tempo para uma conversa tranquila.",
-    "curso": "Trocar de curso pode ter consequências difíceis de prever. Confira os prazos, como ficam os créditos e se dá para conhecer uma aula antes de decidir.",
-    "cidade": "Mudar traz riscos bem concretos. Calcule o primeiro mês, veja como ficaria seu apoio na cidade e deixe pensado o que faria se o plano precisar mudar.",
-    "oportunidade": "Uma oferta interessante ainda merece cautela. Confira o que está por escrito, o prazo para decidir e um risco que você consegue reduzir antes de aceitar.",
-    "incerteza": "Se o arrependimento é o que mais assusta, veja quais consequências seriam reversíveis. Escolha uma informação que reduziria sua dúvida antes de decidir."
+    "prova": "PROVA?! E se der branco logo na primeira questão? E se cair justo o que a gente pulou?! Meu coração já pediu segunda chamada!",
+    "apresentacao": "O microfone fez um chiado. Ele percebeu que eu tô olhando pra ele, percebeu?",
+    "sobrecarga": "Eu contei as tarefas três vezes e na terceira tinha uma a mais. Isso não é normal, né?",
+    "entrevista": "E se a câmera abrir antes do “bom dia” e gravar minha cara procurando o botão?",
+    "conflito": "A conversa deu uma pausa compriiiida. Tem alguém digitando ou foi meu celular que piscou?",
+    "limites": "A palavra “não” saiu e eu fiquei esperando até o eco responder.",
+    "conexao": "E se eu soltar um “oi” e vierem dois “ois” ao mesmo tempo? Qual eu respondo primeiro?",
+    "conversa": "“A gente precisa conversar” devia vir com gênero de filme. Meu cérebro sempre escolhe suspense.",
+    "curso": "A tela tá pedindo pra confirmar a troca. Por que o botão parece tão vermelho?!",
+    "cidade": "Mudança de cidade e o primeiro mistério: de todos esses interruptores, qual acende o corredor?",
+    "oportunidade": "Cadê o asterisco? Proposta bonita assim sempre me faz procurar um asterisco.",
+    "incerteza": "E se a escolha errada também tiver um botão escrito “tem certeza?” e eu apertar só pra ver?",
+    "jogo_vitoria": "AAAA, GANHAMOS?! Meu coração deslogou. A tela brilhou e eu jurei que vinha outra fase!",
+    "jogo_derrota": "A tela de derrota apareceu tão rápido que eu deixei o controle cair. Ele tá olhando pra mim do chão.",
+    "role": "Só de ler “o lugar é surpresa” eu já escutei uma porta rangendo. É um lugar normal, né?",
+    "comida": "Essa mordida vai fazer croc ou ploc? Desculpa, eu gosto de saber qual é o efeito especial.",
+    "imprevisto": "Isso foi um imprevisto só ou a prévia do próximo? Por que tudo ficou tão quieto?",
+    "conquista": "Parabéns! Agora a gente pode relaxar? Espera, isso foi um barulho de fase bônus?",
+    "susto": "O QUE FOI ISSO? …Tá. Devolve o controle do meu coração que eu largo o braço do sofá."
   },
   "sinais_por_cenario": {
     "prova": [
@@ -57,11 +65,40 @@
     ],
     "incerteza": [
       "medo de errar numa decisão importante"
+    ],
+    "jogo_vitoria": [
+      "acertei a jogada da vitória",
+      "ganhei minha primeira partida"
+    ],
+    "jogo_derrota": [
+      "me eliminaram da partida",
+      "perdi na última fase"
+    ],
+    "role": [
+      "marcar um rolê com amigos",
+      "desmarcaram de sair com a galera"
+    ],
+    "comida": [
+      "pedi comida e veio errado",
+      "primeira mordida no lanche"
+    ],
+    "imprevisto": [
+      "perrengue no caminho",
+      "esqueci a chave em casa"
+    ],
+    "conquista": [
+      "consegui completar uma meta",
+      "aprendi finalmente"
+    ],
+    "susto": [
+      "pulei de susto",
+      "barulho inesperado"
     ]
   },
   "por_continuacao": {
-    "estudos_trabalho": "Se o primeiro plano falhar, escolha o ajuste de menor risco. Separe o que ainda dá para fazer hoje e avise cedo quem depende do resultado.",
-    "relacionamentos": "Se a conversa ficar tensa, você pode pedir uma pausa e combinar quando retomar. Pense em quem poderia apoiar você se a situação piorar.",
-    "decisoes_mudancas": "Antes de se comprometer, escolha um teste pequeno da opção. Defina também o que faria você parar ou rever o plano."
+    "estudos_trabalho": "Essa aba nova apareceu sozinha ou fui eu que cliquei sem ver?",
+    "relacionamentos": "E chegou outro “digitando…”. Vou apertar o braço da cadeira pra ninguém perceber.",
+    "decisoes_mudancas": "O botão de confirmar ainda tá ali. Parece que ele piscou pra mim.",
+    "cotidiano": "Ah, tinha mais?! Eu tinha acabado de tirar a mão do braço do sofá."
   }
 }

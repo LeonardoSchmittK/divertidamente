@@ -58,6 +58,7 @@ class ModeloEmocao:
         self.pasta = self.raiz / 'emocoes' / self.nome
         self.caminho_modelo = self.pasta / 'modelo.json'
         self.passo = vetorizar()
+        self.classificador_referencia = None
 
     def _carregar_bases(self):
         caminho = self.raiz / 'dados/intencoes.json'
@@ -122,6 +123,7 @@ class ModeloEmocao:
             'hash_respostas_cenarios': self.hash_base,
         }
         self.recuperador = RecuperadorRespostas(cenarios, self.respostas)
+        self.classificador_referencia = None
         return self.metadados
 
     @staticmethod
@@ -173,19 +175,35 @@ class ModeloEmocao:
             'classes', 'coeficientes', 'intercepto',
         )}
         self.recuperador = RecuperadorRespostas(cenarios, self.respostas)
+        self.classificador_referencia = None
+        return self
+
+    def carregar_base(self, referencia):
+        """Usa a intenção do modelo de referência com as falas da própria emoção."""
+        cenarios = self._carregar_bases()
+        if self.hash_treino != referencia.hash_treino:
+            raise ValueError('A base de intenções mudou desde o treino da referência.')
+        self.classificador_referencia = referencia
+        self.recuperador = RecuperadorRespostas(cenarios, self.respostas)
         return self
 
     def responder_intencao(self, tag):
         return self.respostas['por_intencao'][tag]
 
-    def prever(self, texto):
+    def classificar(self, texto):
+        if self.classificador_referencia is not None:
+            return self.classificador_referencia.classificar(texto)
         if self._sem_evidencia(texto):
-            return self.responder_intencao('nao_entendi'), 'nao_entendi', 0.0
+            return 'nao_entendi', 0.0
         logits = (self.passo.transform([texto]) @ self.coeficientes.T)[0] + self.intercepto
         pesos = np.exp(logits - logits.max())
         probabilidades = pesos / pesos.sum()
         tag, = self._decidir([probabilidades], self.classes, self.limiar, [False])
-        return self.responder_intencao(tag), tag, float(probabilidades.max())
+        return tag, float(probabilidades.max())
+
+    def prever(self, texto):
+        tag, confianca = self.classificar(texto)
+        return self.responder_intencao(tag), tag, confianca
 
 
 class RecuperadorRespostas:

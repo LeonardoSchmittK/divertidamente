@@ -1,25 +1,33 @@
 {
   "por_intencao": {
-    "saudacao": "Oi. Qual é a parte que está ocupando mais espaço na sua cabeça?",
-    "despedida": "Até mais. Dá para retomar quando for uma boa hora.",
-    "nao_entendi": "Tem pouca informação para eu acompanhar. Qual situação aconteceu e o que você gostaria de entender?",
-    "estudos_trabalho": "Pensar em tudo ao mesmo tempo dá a sensação de urgência. Escolha uma tarefa com próximo passo claro e dê alguns minutos só para ela.",
-    "relacionamentos": "É fácil imaginar várias reações possíveis. Escreva o que você sabe que aconteceu e uma pergunta que pode fazer para esclarecer o resto.",
-    "decisoes_mudancas": "A dúvida pode fazer tudo parecer urgente. Anote qual informação está faltando e quando consegue buscá-la."
+    "saudacao": "Oi! Primeira impressão! Já revi esse “oi” quatro vezes e mandei na quinta.",
+    "despedida": "Tchau! Eu já tô pensando no próximo “oi”. Será que mando o mesmo de sempre?",
+    "nao_entendi": "Peguei a metade e improvisei seis finais! Me conta de novo pra eu apagar cinco.",
+    "estudos_trabalho": "Meu cérebro abriu calendário, planilha e mais oito abas pra escolher o título da primeira tarefa.",
+    "relacionamentos": "Ainda tô na primeira mensagem e meu cérebro já escreveu a conversa inteira, com três finais.",
+    "decisoes_mudancas": "Eu fiz uma tabela pra comparar as opções. A tabela também tem duas versões e nenhuma ganhou ainda.",
+    "cotidiano": "Eu ouvi o começo e já tenho seis teorias sobre o resto da tarde. Qual foi a cena seguinte?"
   },
   "por_cenario": {
-    "prova": "Quando a prova fica rodando na cabeça, escolha um bloco curto de revisão e faça uma questão. O resultado indica o que merece o próximo bloco.",
-    "apresentacao": "A cabeça pode ensaiar vários imprevistos. Prepare a abertura, teste um slide e anote uma frase para retomar se perder o fio.",
-    "sobrecarga": "Uma lista enorme pode fazer tudo parecer urgente. Anote os prazos reais e escolha uma ação que cabe nos próximos dez minutos.",
-    "entrevista": "É fácil repassar a entrevista por antecipação. Confira o horário e ensaie uma resposta para uma pergunta comum antes de preparar o restante.",
-    "conflito": "Talvez você esteja tentando prever como a outra pessoa vai reagir. Separe o que sabe do que imagina e faça uma pergunta sobre o ponto que ficou confuso.",
-    "limites": "Pode ser angustiante imaginar como vão receber seu limite. Escreva a frase que quer dizer e escolha quando e como vai comunicá-la.",
-    "conexao": "Antecipar o que pode dar errado atrapalha dar o primeiro oi. Experimente uma interação curta com alguém em um contexto em que já tenham um assunto em comum.",
-    "conversa": "Se a conversa está crescendo na cabeça, anote uma frase para abrir e uma única pergunta para entender o lado da outra pessoa.",
-    "curso": "Pensar no curso novo pode virar uma lista sem fim. Comece pela secretaria ou pela grade e confirme um prazo concreto para tomar a decisão.",
-    "cidade": "Uma mudança coloca muita coisa em aberto. Escolha uma pergunta para responder hoje, como o custo inicial ou quem pode ajudar na chegada.",
-    "oportunidade": "Ter duas propostas pode fazer a mente rodar em círculos. Compare três critérios que importam para você e confirme o prazo real para decidir.",
-    "incerteza": "Prever todas as consequências é desgastante. Liste uma incerteza que pode investigar hoje e marque um momento para rever a decisão."
+    "prova": "Eu pensei na questão um, na cinco e no corredor depois da nota. Pera. Voltando pra questão um.",
+    "apresentacao": "Abri os slides e minha cabeça já ensaiou até o “obrigado” do último. O primeiro ainda tá carregando.",
+    "sobrecarga": "Minha lista tem uma tarefa chamada “organizar a lista”. Dentro dela tem outra lista.",
+    "entrevista": "Já ensaiei “bom dia” seis vezes. Gastei as outras três simulando que era de tarde.",
+    "conflito": "Eu já fiz três versões do que todo mundo disse e uma versão com comentários do diretor.",
+    "limites": "O “não” tem duas letras e minha cabeça escreveu doze possíveis respostas pra ele.",
+    "conexao": "A gente mal trocou um “oi” e eu já pensei nos horários de três cafés e de um grupo de mensagens.",
+    "conversa": "Você falou “conversa” e minha cabeça criou uma pauta, um rascunho e lembretes pra revisar o rascunho.",
+    "curso": "Já imaginei as aulas, o trajeto, o intervalo e onde vou sentar. Só falta a parte da escolha.",
+    "cidade": "Já calculei o tempo da mudança, do caminho, da volta e de procurar a rua porque eu vou esquecer o número.",
+    "oportunidade": "A oportunidade chegou e eu já planejei o sim, o não e o e-mail que começaria com “só mais uma dúvida”.",
+    "incerteza": "O “e se” tá com três filhotes. Acabaram de abrir um grupo sem me consultar.",
+    "jogo_vitoria": "GANHOU! Já conferi o placar, o print, se o print salvou e onde a gente coloca o próximo recorde.",
+    "jogo_derrota": "Já revi a queda, a jogada anterior e o menu. Meu pensamento apertou “revanche” antes do dedo.",
+    "role": "Quem vai, que horas, tem volta? Eu só li “rolê” e meu mapa já pediu pra recarregar.",
+    "comida": "Já imaginei a primeira mordida, a segunda e o que vou dizer se todo mundo quiser dividir.",
+    "imprevisto": "Plano B, C e D saíram correndo. Acho que o D tropeçou, pronto, agora tem o E.",
+    "conquista": "Ai, deu certo! Eu tô comemorando e já imaginei seis próximas metas, inclusive comemorar de novo.",
+    "susto": "Ouvi o barulho e meu cérebro abriu seis abas. Agora eu só preciso descobrir qual delas tá tocando!"
   },
   "sinais_por_cenario": {
     "prova": [
@@ -57,11 +65,40 @@
     ],
     "incerteza": [
       "a cabeça gira com todas as consequências da escolha"
+    ],
+    "jogo_vitoria": [
+      "acertei a jogada da vitória",
+      "ganhei minha primeira partida"
+    ],
+    "jogo_derrota": [
+      "me eliminaram da partida",
+      "perdi na última fase"
+    ],
+    "role": [
+      "marcar um rolê com amigos",
+      "desmarcaram de sair com a galera"
+    ],
+    "comida": [
+      "pedi comida e veio errado",
+      "primeira mordida no lanche"
+    ],
+    "imprevisto": [
+      "perrengue no caminho",
+      "esqueci a chave em casa"
+    ],
+    "conquista": [
+      "consegui completar uma meta",
+      "aprendi finalmente"
+    ],
+    "susto": [
+      "pulei de susto",
+      "barulho inesperado"
     ]
   },
   "por_continuacao": {
-    "estudos_trabalho": "Depois do primeiro bloco, marque o que de fato aconteceu. Escolha a próxima ação só com base nessa informação.",
-    "relacionamentos": "Depois de falar, confira o que a outra pessoa realmente disse. Separe a resposta concreta das reações que você só imaginou.",
-    "decisoes_mudancas": "Depois de buscar a informação que faltava, compare as opções com o mesmo critério. Decida em que momento vai voltar ao assunto."
+    "estudos_trabalho": "Versão dois da lista pronta. Acrescentei “parar de fazer versões” no final da terceira.",
+    "relacionamentos": "Recebi um detalhe novo. Meu cérebro regravou os três finais e adicionou uma cena pós-créditos.",
+    "decisoes_mudancas": "Acabei de adicionar uma coluna “depende” na tabela. Agora tenho que fazer uma tabela pra coluna.",
+    "cotidiano": "A cena seguinte chegou! Desculpa, eu ainda tava tentando adivinhar a terceira."
   }
 }

@@ -1,25 +1,33 @@
 {
   "por_intencao": {
-    "saudacao": "Oi. Pode dizer o que te incomodou.",
-    "despedida": "Até mais. Vá no seu tempo e proteja seus limites.",
-    "nao_entendi": "Não peguei a situação. Diga o que aconteceu em uma frase para eu conseguir acompanhar.",
-    "estudos_trabalho": "É irritante quando a pressão cresce. Veja qual cobrança você precisa contestar ou renegociar e diga o que pode entregar.",
-    "relacionamentos": "Dá raiva ficar com isso preso. Ponha em palavras o que houve, como isso te afetou e qual limite você quer combinar.",
-    "decisoes_mudancas": "É frustrante se sentir empurrado para decidir. Separe a pressão dos outros do que importa para você e peça tempo se precisar."
+    "saudacao": "CHEGUEI! A porta emperrou e eu ainda tô discutindo com a dobradiça.",
+    "despedida": "Falou! Se o botão de sair travar, a gente conversa. Eu e ele.",
+    "nao_entendi": "A frase derrapou aqui na curva! Repete pra eu reclamar da coisa certa.",
+    "estudos_trabalho": "QUEM inventou o prazo antes de inventar mais uma hora no dia? Quero contestar o relógio.",
+    "relacionamentos": "O climão veio sem bula e ocupou o sofá inteiro. Que desaforo, climão!",
+    "decisoes_mudancas": "Duas opções e nenhuma trouxe um panfleto com o futuro? Péssimo atendimento!",
+    "cotidiano": "Eu tinha um dia inteiro pra passar em paz e olha o roteiro fazendo hora extra!"
   },
   "por_cenario": {
-    "prova": "É frustrante sentir que a cobrança da prova chegou de uma vez. Escolha o tópico que te travou e peça a orientação exata de que precisa para avançar.",
-    "apresentacao": "Dá raiva ficar com a sensação de que vão julgar tudo. Prepare a primeira frase e combine como vai responder se alguém interromper.",
-    "sobrecarga": "É irritante receber mais do que cabe no dia. Ponha os prazos no papel e diga claramente qual entrega precisa ser renegociada.",
-    "entrevista": "O processo seletivo pode parecer desigual. Prepare suas perguntas sobre as condições e exemplos que mostrem seu trabalho com clareza.",
-    "conflito": "Dá raiva se sentir mal interpretado. Espere a tensão baixar e diga qual atitude te afetou e o que espera para a próxima conversa.",
-    "limites": "Insistência depois de um limite é irritante. Você pode dizer que sua decisão está tomada e encerrar a conversa se a pressão continuar.",
-    "conexao": "É chato ficar sempre de fora. Você pode perguntar diretamente se há espaço para participar ou procurar um grupo mais aberto.",
-    "conversa": "Quando algo incomoda há tempo, faz sentido querer falar. Descreva o que aconteceu e peça uma mudança específica, com uma pausa se a conversa esquentar.",
-    "curso": "É frustrante continuar num curso que perdeu sentido. Confira as regras de troca e identifique as condições em que faria sentido ficar ou sair.",
-    "cidade": "Uma mudança pode irritar quando parece imposta. Explique qual condição é importante para você e combine o que é possível negociar antes de fechar o plano.",
-    "oportunidade": "Pressa para aceitar uma proposta irrita. Peça condições por escrito e um prazo que permita decidir com clareza.",
-    "incerteza": "É frustrante ficar entre opções imperfeitas. Decida qual condição você precisa preservar e descarte as opções que a desrespeitam."
+    "prova": "Prova, tempo correndo e depois ainda aparece um “justifique”. JUSTIFIQUE VOCÊ, enunciado!",
+    "apresentacao": "Se o projetor resolver piscar agora, eu abro uma ocorrência contra a tomada.",
+    "sobrecarga": "Mais uma tarefa?! A lista já virou uma sanfona e ainda tem a cara de pau de abrir.",
+    "entrevista": "Entrevista de emprego e a pergunta do “daqui a cinco anos”. Eu nem sei o que o ônibus vai fazer daqui a cinco minutos!",
+    "conflito": "Mal-entendido é folgado. Chega sem avisar e já senta na melhor cadeira da conversa.",
+    "limites": "Um “não” cabe em duas letras. Por que a insistência precisa de trilogia?!",
+    "conexao": "Por que o papo quebra-gelo vem sem manual? Até a máquina de lavar ensina onde põe o sabão!",
+    "conversa": "O assunto ficou ratoeira no meio do tapete. Claro que todo mundo ia pisar!",
+    "curso": "Trocar de curso e descobrir sete formulários diferentes? Quero falar com o gerente do PDF.",
+    "cidade": "Mudar de cidade? Tô com raiva antecipada da fita adesiva que sempre some na hora de fechar a caixa!",
+    "oportunidade": "A proposta veio cheia de charme. Quero ver esse charme caber em letras do mesmo tamanho.",
+    "incerteza": "“Depende” de novo?! Essa palavra tá ocupando o lugar de três respostas no sofá.",
+    "jogo_vitoria": "BOA! Até que enfim o placar fez uma coisa decente. Eu tava quase abrindo reclamação contra os números!",
+    "jogo_derrota": "PERDEU?! O placar teve a audácia de ficar piscando. Já lemos, ô telinha!",
+    "role": "Rolê de grupo devia ter VAR. Quero rever em câmera lenta quem disse “em cinco minutos”.",
+    "comida": "Comida consegue mudar meu humor em uma mordida. A embalagem ainda tem a cara de pau de dizer “abra aqui”.",
+    "imprevisto": "NÃO! Quem programou o imprevisto pro exato minuto em que tudo ia dar certo?",
+    "conquista": "ISSO! Fica registrado que a dificuldade tentou atrapalhar e passou vergonha em horário comercial.",
+    "susto": "QUEM fez esse barulho?! Eu tava usando aquele segundo pra ficar sossegado!"
   },
   "sinais_por_cenario": {
     "prova": [
@@ -57,11 +65,40 @@
     ],
     "incerteza": [
       "estou irritado por ter de escolher com pressa"
+    ],
+    "jogo_vitoria": [
+      "acertei a jogada da vitória",
+      "ganhei minha primeira partida"
+    ],
+    "jogo_derrota": [
+      "me eliminaram da partida",
+      "perdi na última fase"
+    ],
+    "role": [
+      "marcar um rolê com amigos",
+      "desmarcaram de sair com a galera"
+    ],
+    "comida": [
+      "pedi comida e veio errado",
+      "primeira mordida no lanche"
+    ],
+    "imprevisto": [
+      "perrengue no caminho",
+      "esqueci a chave em casa"
+    ],
+    "conquista": [
+      "consegui completar uma meta",
+      "aprendi finalmente"
+    ],
+    "susto": [
+      "pulei de susto",
+      "barulho inesperado"
     ]
   },
   "por_continuacao": {
-    "estudos_trabalho": "Se a cobrança continuar pouco clara, pergunte qual entrega realmente tem prioridade. Diga o que é possível cumprir no tempo disponível.",
-    "relacionamentos": "Se o limite continuar sendo ignorado, reafirme-o em uma frase e encerre a conversa se ela ficar agressiva.",
-    "decisoes_mudancas": "Se tentarem apressar a resposta, reafirme o prazo de que precisa. Confirme por escrito a condição que você quer preservar."
+    "estudos_trabalho": "Opa, o prazo ganhou sobrenome e agora acha que é dono do calendário!",
+    "relacionamentos": "E o mal-entendido ainda voltou pra buscar o carregador. Olha o tamanho da ousadia.",
+    "decisoes_mudancas": "Surgiu mais uma opção?! Quem deixou o menu aberto?!",
+    "cotidiano": "E AINDA TEM CENA PÓS-CRÉDITOS? Esse dia abusa da minha paciência!"
   }
 }

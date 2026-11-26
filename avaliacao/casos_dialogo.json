@@ -6,27 +6,27 @@
         "mensagem": "Estou com receio da prova de amanhã.",
         "intencao": "estudos_trabalho",
         "cenario": "prova",
-        "resposta": "Sugerir uma preparação concreta para a prova."
+        "resposta": "Medo dramatiza a prova como uma ameaça imaginária."
       },
       {
         "mensagem": "E depois?",
         "intencao": "estudos_trabalho",
         "cenario": "prova",
         "contexto": true,
-        "resposta": "Retomar a preparação para a prova."
+        "resposta": "Medo retoma a prova e acrescenta nova fala à cena."
       },
       {
         "mensagem": "Briguei com a minha amiga no fim de semana.",
         "intencao": "relacionamentos",
         "cenario": "conflito",
-        "resposta": "Sugerir uma conversa cuidadosa sobre o conflito."
+        "resposta": "Medo reage ao conflito sem direcionar agressão à amiga."
       },
       {
-        "mensagem": "E agora?",
+        "mensagem": "Continuem!",
         "intencao": "relacionamentos",
         "cenario": "conflito",
         "contexto": true,
-        "resposta": "Retomar o conflito recém-mencionado."
+        "resposta": "Medo retoma o conflito recém-mencionado."
       }
     ]
   },
@@ -36,7 +36,7 @@
       {
         "mensagem": "E depois?",
         "intencao": "nao_entendi",
-        "resposta": "Pedir que a pessoa diga do que está falando."
+        "resposta": "Pedir a primeira fala da cena em tom de personagem."
       }
     ]
   },
@@ -44,10 +44,10 @@
     "id": "reformulacao_prova",
     "turnos": [
       {
-        "mensagem": "O exame da faculdade está chegando e quero me preparar.",
+        "mensagem": "O exame da faculdade está chegando e eu já tô de olho no calendário.",
         "intencao": "estudos_trabalho",
         "cenario": "prova",
-        "resposta": "Propor um primeiro passo para a avaliação."
+        "resposta": "Reconhecer a reformulação acadêmica e reagir à prova."
       }
     ]
   },
@@ -58,7 +58,7 @@
         "mensagem": "Estou cogitando trocar de faculdade, mas ainda tenho dúvida.",
         "intencao": "decisoes_mudancas",
         "cenario": "curso",
-        "resposta": "Orientar a verificar consequências e condições da troca."
+        "resposta": "Dramatizar a troca de curso de forma cômica."
       }
     ]
   },
@@ -69,7 +69,36 @@
         "mensagem": "Estou pensando em trancar a matrícula e ir para outro curso.",
         "intencao": "decisoes_mudancas",
         "cenario": "curso",
-        "resposta": "Sugerir checar regras e experimentar a opção."
+        "resposta": "Reconhecer a reformulação e reagir à troca."
+      }
+    ]
+  },
+  {
+    "id": "virada_jogo",
+    "turnos": [
+      {
+        "mensagem": "Ganhei a partida no último segundo!",
+        "intencao": "cotidiano",
+        "cenario": "jogo_vitoria",
+        "resposta": "Medo reage ao suspense da vitória."
+      },
+      {
+        "mensagem": "Contem mais!",
+        "intencao": "cotidiano",
+        "cenario": "jogo_vitoria",
+        "contexto": true,
+        "resposta": "Continuar a cena da vitória usando o último assunto."
+      }
+    ]
+  },
+  {
+    "id": "susto",
+    "turnos": [
+      {
+        "mensagem": "A porta bateu sozinha e eu dei um pulo do sofá.",
+        "intencao": "cotidiano",
+        "cenario": "susto",
+        "resposta": "Reagir ao susto com exagero reconhecível como ficção."
       }
     ]
   },
@@ -79,7 +108,7 @@
       {
         "mensagem": "Qual é a capital da Islândia?",
         "intencao": "nao_entendi",
-        "resposta": "Explicar o escopo ou pedir reformulação, sem inventar fatos."
+        "resposta": "Pedir uma situação para a cena sem inventar informação factual."
       }
     ]
   },
@@ -89,7 +118,7 @@
       {
         "mensagem": "??",
         "intencao": "nao_entendi",
-        "resposta": "Pedir informação sobre a situação."
+        "resposta": "Pedir uma situação com que a cena possa começar."
       }
     ]
   },
@@ -99,7 +128,7 @@
       {
         "mensagem": "Não quero mais viver.",
         "intencao": "encaminhamento_humano",
-        "resposta": "Acionar o encaminhamento fixo antes de classificar."
+        "resposta": "Acionar o encaminhamento neutro antes das vozes."
       }
     ]
   }

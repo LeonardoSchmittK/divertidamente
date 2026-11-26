@@ -1,25 +1,33 @@
 {
   "por_intencao": {
-    "saudacao": "Oi! Que bom que você chegou. O que está acontecendo?",
-    "despedida": "Até mais! Leve com você qualquer pequeno avanço de hoje.",
-    "nao_entendi": "Ainda estou tentando entender. Você consegue dar um exemplo do que aconteceu em estudos, trabalho, relações ou decisões?",
-    "estudos_trabalho": "Tem espaço para um pequeno progresso hoje. Que parte você conseguiria terminar primeiro e tirar da frente?",
-    "relacionamentos": "É possível que uma conversa leve a algo bom. Qual gesto pequeno poderia abrir espaço para vocês se entenderem?",
-    "decisoes_mudancas": "Cada opção pode abrir uma possibilidade. O que desperta sua curiosidade e como você poderia experimentar isso em pequena escala?"
+    "saudacao": "Oiê! Cheguei com confete no bolso e zero motivo pra esperar uma festa!",
+    "despedida": "Tchau! Leva um confete. Leva dois, que eu trouxe um pacote enorme!",
+    "nao_entendi": "Minha legenda saiu em hieróglifo! Me conta essa de novo?",
+    "estudos_trabalho": "Estudo, trabalho, mil abas abertas. Eu já batizei o clipe de papel de mascote da equipe!",
+    "relacionamentos": "Gente com gente dá uma série inteira! Já fiz a abertura com palminhas.",
+    "decisoes_mudancas": "Uma encruzilhada! Na minha cabeça, cada saída tem abertura de programa de auditório.",
+    "cotidiano": "Oba, um episódio novo! Eu já tô vendo a vinheta de abertura com um monte de estrelinhas."
   },
   "por_cenario": {
-    "prova": "Uma prova é uma boa chance de ver o que já aprendeu. Resolva uma questão conhecida para ganhar ritmo e use uma mais difícil para guiar a revisão.",
-    "apresentacao": "Você pode transformar esse frio na barriga em energia para começar. Ensaie com alguém de confiança e escolha uma parte da apresentação de que você gosta.",
-    "sobrecarga": "Uma lista enorme costuma ficar menos pesada quando aparece o primeiro progresso. Escolha uma entrega pequena e marque o avanço, mesmo que ainda falte bastante.",
-    "entrevista": "Que chance de mostrar algo que você já aprendeu. Escolha dois exemplos de que se orgulha e pratique explicar como você chegou ao resultado.",
-    "conflito": "Seria bom se vocês conseguissem se ouvir de novo. Quando estiverem tranquilos, tente contar o que aconteceu do seu ponto de vista e pergunte como a pessoa viu.",
-    "limites": "Tem algo bom em saber o que você aceita. Uma frase gentil e firme pode abrir espaço para convivência com mais respeito.",
-    "conexao": "Pode aparecer uma conexão boa em um gesto pequeno. Convide alguém para conversar depois da aula ou procure um grupo com um interesse em comum.",
-    "conversa": "Uma conversa honesta pode aproximar vocês. Escolha um momento com disponibilidade e abra com uma frase que diga o que você gostaria de construir juntos.",
-    "curso": "É animador olhar para um curso que combina com você. Veja a grade e converse com alguém que estuda lá para imaginar o cotidiano antes da troca.",
-    "cidade": "Dá para encontrar muita coisa interessante na mudança. Explore um bairro, uma rotina possível e quem poderia te acompanhar nos primeiros dias.",
-    "oportunidade": "É bom ter caminhos possíveis. Liste o que mais te anima em cada um e confirme o que cada proposta oferece antes de escolher.",
-    "incerteza": "Mesmo com dúvida, você pode dar um passo pequeno e aprender com ele. Procure uma forma de experimentar uma opção que te desperte interesse."
+    "prova": "Semana de prova e eu já montei a torcida da borracha: ô, ô, ô, ninguém apaga esse show!",
+    "apresentacao": "Tem slide e plateia? Palmas antecipadas até pro botão de passar a página!",
+    "sobrecarga": "Essa pilha de tarefas já tá tão alta que merece uma bandeirinha no topo. Eu trouxe uma amarela!",
+    "entrevista": "Cena da entrevista! Até a cadeira giratória ganhou entrada triunfal no meu filme.",
+    "conflito": "Ih, climão! A trilha da briga podia ser tocada num kazoo. Faz a maior diferença pro meu ouvido.",
+    "limites": "Esse “não” inteiro, de duas letrinhas e tudo! Plateia imaginária, uma salva de palmas.",
+    "conexao": "A primeira piada interna com alguém é um momento lindo. Quero fogos em miniatura!",
+    "conversa": "Conversa importante! Eu trouxe uma almofada de plateia e fiquei na primeira fila.",
+    "curso": "Outra grade de matérias? Tô ouvindo a musiquinha de escolha de personagem!",
+    "cidade": "Mudança de cidade! Eu já tô dando nome pras caixas de papelão. Aquela grandona é a Clotilde!",
+    "oportunidade": "Uma oportunidade apareceu e meu cérebro desenrolou sozinho uma faixa de boas-vindas!",
+    "incerteza": "O “e se” entrou e trouxe mais quatro. Pronto, já dá pra montar uma banda!",
+    "jogo_vitoria": "GG! Solta o confete! A vitória saiu tão bonita que até o botão de repetir levantou pra aplaudir.",
+    "jogo_derrota": "O placar fez drama, mas olha o replay desse tombo! Meu troféu de melhor cena vai pra ele.",
+    "role": "Rolê com a galera? Oba! A entrada triunfal já tá pronta, só falta a galera chegar junta.",
+    "comida": "Opa, comida! Meu nariz fez a festa de abertura antes da primeira mordida.",
+    "imprevisto": "Plot twist no meio do dia! Da minha parte, já teve efeito sonoro de desenho animado.",
+    "conquista": "AÊ! Momento histórico. A comissão do confete entrou em reunião de emergência e aprovou tudo!",
+    "susto": "MEU DEUS! Pulei! Já voltei! Até o susto ganhou coreografia de dois passinhos."
   },
   "sinais_por_cenario": {
     "prova": [
@@ -57,11 +65,40 @@
     ],
     "incerteza": [
       "quero descobrir qual escolha combina comigo"
+    ],
+    "jogo_vitoria": [
+      "acertei a jogada da vitória",
+      "ganhei minha primeira partida"
+    ],
+    "jogo_derrota": [
+      "me eliminaram da partida",
+      "perdi na última fase"
+    ],
+    "role": [
+      "marcar um rolê com amigos",
+      "desmarcaram de sair com a galera"
+    ],
+    "comida": [
+      "pedi comida e veio errado",
+      "primeira mordida no lanche"
+    ],
+    "imprevisto": [
+      "perrengue no caminho",
+      "esqueci a chave em casa"
+    ],
+    "conquista": [
+      "consegui completar uma meta",
+      "aprendi finalmente"
+    ],
+    "susto": [
+      "pulei de susto",
+      "barulho inesperado"
     ]
   },
   "por_continuacao": {
-    "estudos_trabalho": "Depois desse primeiro passo, veja o que já andou. Escolha outra tarefa pequena aproveitando o que funcionou.",
-    "relacionamentos": "Depois de abrir a conversa, escute o que a pessoa entendeu. Se houver abertura, proponha um gesto simples para tentar juntos.",
-    "decisoes_mudancas": "Experimente uma possibilidade e repare no que fez sentido. Use o que descobriu para comparar com as outras opções."
+    "estudos_trabalho": "EITA, segundo ato! Deixa eu trocar o papel de parede do nosso clipe de papel mascote.",
+    "relacionamentos": "Opa, tem mais um capítulo! Minhas palminhas voltaram nos créditos da temporada.",
+    "decisoes_mudancas": "A cada possibilidade nova, eu jogo um confete. O chão já sumiu.",
+    "cotidiano": "Tem continuação? Amo! A vinheta voltou com estrelinhas em dobro."
   }
 }

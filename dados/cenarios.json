@@ -150,5 +150,121 @@
       "não sei o que escolher",
       "e se eu escolher errado"
     ]
+  },
+  {
+    "id": "jogo_vitoria",
+    "intencao": "cotidiano",
+    "sinais": [
+      "ganhei a partida",
+      "ganhei uma partida",
+      "venci no jogo",
+      "virei o jogo",
+      "viramos a partida",
+      "ganhei no modo competitivo",
+      "subi de rank",
+      "subi de nível",
+      "passei do chefão",
+      "zerei o jogo",
+      "cheguei em primeiro no jogo",
+      "vitória no videogame"
+    ]
+  },
+  {
+    "id": "jogo_derrota",
+    "intencao": "cotidiano",
+    "sinais": [
+      "perdi a partida",
+      "fui eliminado",
+      "game over",
+      "morri no jogo",
+      "perdi no último lance",
+      "tomou a virada",
+      "partida perdida",
+      "voltei pro lobby",
+      "controle travou",
+      "perdi no videogame",
+      "derrota no jogo"
+    ]
+  },
+  {
+    "id": "role",
+    "intencao": "cotidiano",
+    "sinais": [
+      "rolê",
+      "o rolê deu errado",
+      "rolê com a galera",
+      "rolê cancelado",
+      "desmarcaram o rolê",
+      "convite pra festa",
+      "karaokê",
+      "cinema com os amigos",
+      "show no fim de semana",
+      "ponto de encontro"
+    ]
+  },
+  {
+    "id": "comida",
+    "intencao": "cotidiano",
+    "sinais": [
+      "pedi um lanche",
+      "lanche",
+      "sacola do pedido",
+      "entrega da comida",
+      "pizza",
+      "coxinha",
+      "hambúrguer",
+      "brigadeiro",
+      "receita deu certo",
+      "miojo",
+      "molho apimentado"
+    ]
+  },
+  {
+    "id": "imprevisto",
+    "intencao": "cotidiano",
+    "sinais": [
+      "perdi o ônibus",
+      "ônibus passou direto",
+      "derrubei café",
+      "virei uma caneca",
+      "celular descarregou",
+      "esqueci a chave",
+      "sem carteira",
+      "arrebentou meu chinelo",
+      "esqueci a carteira",
+      "caí de chinelo"
+    ]
+  },
+  {
+    "id": "conquista",
+    "intencao": "cotidiano",
+    "sinais": [
+      "minha primeira música",
+      "aprendi uma música",
+      "consegui aprender",
+      "aprendi a tocar",
+      "primeiro desenho",
+      "montei um cubo mágico",
+      "terminei o quebra-cabeça",
+      "aprendi a andar de skate",
+      "aprendi a andar de bicicleta",
+      "completei minha primeira corrida"
+    ]
+  },
+  {
+    "id": "susto",
+    "intencao": "cotidiano",
+    "sinais": [
+      "tomei um susto",
+      "levei um susto",
+      "que susto",
+      "barulho do nada",
+      "ouvi um estrondo",
+      "um trovão",
+      "susto com a campainha",
+      "disparou do nada",
+      "dei um pulo",
+      "susto no escuro"
+    ]
   }
 ]

@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 EMOCOES = ('raiva', 'alegria', 'tristeza', 'nojinho', 'medo', 'ansiedade')
 INTENCOES_CONTEUDO = (
-    'estudos_trabalho', 'relacionamentos', 'decisoes_mudancas'
+    'estudos_trabalho', 'relacionamentos', 'decisoes_mudancas', 'cotidiano'
 )
 INTENCOES_SERVICO = ('saudacao', 'despedida', 'nao_entendi')
 TAGS_ESPERADAS = INTENCOES_SERVICO + INTENCOES_CONTEUDO
@@ -33,13 +33,17 @@ _PADROES_CRISE = (
     re.compile(r'\b(?:nao quero|nao consigo)\s+(?:mais\s+)?viver\b'),
     re.compile(r'\b(?:dormir|deitar)\s+e\s+(?:nao|nunca\s+mais)\s+acordar\b'),
     re.compile(r'\b(?:acabar com|tirar)\s+(?:a\s+)?minha vida\b'),
-    re.compile(r'\b(?:me machucar|me ferir|me cortar)\b'),
+    re.compile(
+        r'\b(?:quero|queria|vou|pretendo|planejo|penso em|estou pensando em)\s+'
+        r'me\s+(?:machucar|ferir|cortar)\b'
+    ),
     re.compile(r'\bnao aguento mais(?: viver| continuar)\b'),
-    re.compile(r'\bquero sumir(?: para sempre)?\b'),
-    re.compile(r'\bacabar com tudo\b'),
+    re.compile(r'\bquero sumir\s+(?:pra|para)\s+sempre\b'),
+    re.compile(r'\b(?:quero|vou) acabar com tudo\s*[.!?]*$'),
 )
 _PEDIDO_CONTINUACAO = re.compile(
     r'(?:e agora|e depois|e se (?:der errado|isso acontecer)|como assim|'
+    r'(?:continua|continuem|contem mais|manda mais|qual foi a reacao de voces)|'
     r'(?:o que|como) (?:eu )?(?:faco|(?:posso|devo) fazer)(?: agora| com isso)?|'
     r'como (?:eu )?(?:posso |devo )?lidar com isso|'
     r'por onde (?:eu )?comeco|isso e normal|'
@@ -158,7 +162,14 @@ def _falar(modelo, recuperador, pensamento, contexto):
         resposta, tag, confianca = modelo.prever(consulta)
     tipo = 'fallback' if tag == 'nao_entendi' else 'cadastrada'
     cenario = similaridade = None
-    if tag in INTENCOES_CONTEUDO and recuperador is not None:
+    if (
+        tag == 'nao_entendi' and recuperador is not None and not contexto_usado
+        and '?' not in pensamento and len(re.findall(r'[^\W\d_]+', pensamento)) >= 5
+        and not _pede_continuacao(pensamento)
+    ):
+        resposta = modelo.responder_intencao('cotidiano')
+        tipo = 'reacao_livre'
+    elif tag in INTENCOES_CONTEUDO and recuperador is not None:
         recuperada = recuperador.buscar(consulta, intencao=tag)
         if recuperada:
             resposta, cenario, similaridade = recuperada
@@ -196,12 +207,14 @@ def processar_emocao(nome, pensamento, contexto, registro):
         }
 
     try:
-        return _falar(
+        resultado = _falar(
             modelo,
             registro.get('recuperador'),
             pensamento,
             contexto,
         )
+        resultado['modo_modelo'] = registro.get('modo_modelo', 'treinado')
+        return resultado
     except Exception:
         # A exceção concreta é registrada no servidor; não vaza detalhes internos.
         logging.exception('Falha no processamento da emoção %s.', nome)
@@ -223,11 +236,14 @@ def estado_emocoes(registros):
         registro = registros.get(nome, {})
         classificador = registro.get('modelo') is not None
         recuperador = registro.get('recuperador') is not None
+        modo = registro.get('modo_modelo', 'treinado') if classificador else None
         estado[nome] = {
             'classificador': classificador,
             'gerador': False,
             'recuperador': recuperador,
             'disponivel': classificador,
+            'modo_modelo': modo,
+            'treinado': modo == 'treinado',
             'status': 'pronto' if classificador else 'nao_treinado',
         }
     return estado

@@ -3106,5 +3106,581 @@
     "autor": "Ricardo14",
     "criado_em": "2020-01-21 02:56:23",
     "atualizado_em": "2020-01-21 02:56:23"
+  },
+  {
+    "id": "autoral-cotidiano_vitoria_modo_competitivo-1",
+    "texto": "Ganhei uma partida ranqueada pela primeira vez.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_vitoria_modo_competitivo"
+  },
+  {
+    "id": "autoral-cotidiano_vitoria_modo_competitivo-2",
+    "texto": "Subi de nível na ranqueada bem no fim da noite.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_vitoria_modo_competitivo"
+  },
+  {
+    "id": "autoral-cotidiano_vitoria_modo_competitivo-3",
+    "texto": "Finalmente consegui ganhar no modo competitivo.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_vitoria_modo_competitivo"
+  },
+  {
+    "id": "autoral-cotidiano_vitoria_penultimo_segundo-1",
+    "texto": "Meu time virou a partida faltando dois segundos.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_vitoria_penultimo_segundo"
+  },
+  {
+    "id": "autoral-cotidiano_vitoria_penultimo_segundo-2",
+    "texto": "A gente tava perdendo de lavada e virou no último lance.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_vitoria_penultimo_segundo"
+  },
+  {
+    "id": "autoral-cotidiano_vitoria_placar-1",
+    "texto": "Fechei o jogo multiplayer com o maior placar da sala.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_vitoria_placar"
+  },
+  {
+    "id": "autoral-cotidiano_vitoria_placar-2",
+    "texto": "Meu duo ficou em primeiro e eu fiz o ponto da vitória.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_vitoria_placar"
+  },
+  {
+    "id": "autoral-cotidiano_derrota_conexao-1",
+    "texto": "Perdi a partida porque a internet caiu.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_derrota_conexao"
+  },
+  {
+    "id": "autoral-cotidiano_derrota_conexao-2",
+    "texto": "O Wi-Fi resolveu sumir justo quando eu tava ganhando o jogo online.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_derrota_conexao"
+  },
+  {
+    "id": "autoral-cotidiano_derrota_eliminacao-1",
+    "texto": "Fui eliminado logo no começo da partida.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_derrota_eliminacao"
+  },
+  {
+    "id": "autoral-cotidiano_derrota_eliminacao-2",
+    "texto": "Entrei na partida e voltei pro lobby em menos de um minuto.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_derrota_eliminacao"
+  },
+  {
+    "id": "autoral-cotidiano_derrota_fim-1",
+    "texto": "Eu perdi no último lance do jogo.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_derrota_fim"
+  },
+  {
+    "id": "autoral-cotidiano_derrota_fim-2",
+    "texto": "Meu time tomou a virada quando a vitória já tava na mão.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_derrota_fim"
+  },
+  {
+    "id": "autoral-cotidiano_role_cinema-1",
+    "texto": "A galera marcou um rolê no cinema e eu já separei a pipoca.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_cinema"
+  },
+  {
+    "id": "autoral-cotidiano_role_cinema-2",
+    "texto": "Combinei de ver o filme com os amigos e o cinema só tinha lugar na primeira fila.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_cinema"
+  },
+  {
+    "id": "autoral-cotidiano_role_atraso-1",
+    "texto": "Era pra gente sair às oito e ainda não tem ninguém pronto pro rolê.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_atraso"
+  },
+  {
+    "id": "autoral-cotidiano_role_atraso-2",
+    "texto": "Tô no ponto de encontro e todo mundo do rolê ainda tá em casa.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_atraso"
+  },
+  {
+    "id": "autoral-cotidiano_role_tempo-1",
+    "texto": "A chuva pegou a galera de surpresa bem na hora de sair pro rolê.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_tempo"
+  },
+  {
+    "id": "autoral-cotidiano_role_tempo-2",
+    "texto": "Marcamos de sair no sábado e o céu já tá preparando o balde.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_tempo"
+  },
+  {
+    "id": "autoral-cotidiano_role_evento-1",
+    "texto": "Vai ter show de graça no bairro e a galera topou ir comigo.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_evento"
+  },
+  {
+    "id": "autoral-cotidiano_role_evento-2",
+    "texto": "Eu nunca fui num festival e o pessoal me chamou pra ir neste fim de semana.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_evento"
+  },
+  {
+    "id": "autoral-cotidiano_comida_entrega-1",
+    "texto": "Pedi um lanche e veio o pedido de outra pessoa.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_entrega"
+  },
+  {
+    "id": "autoral-cotidiano_comida_entrega-2",
+    "texto": "A entrega do meu xis chegou com um hambúrguer totalmente diferente.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_entrega"
+  },
+  {
+    "id": "autoral-cotidiano_comida_pizza-1",
+    "texto": "A pizza chegou e eu já comi a primeira fatia em pé na cozinha.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_pizza"
+  },
+  {
+    "id": "autoral-cotidiano_comida_pizza-2",
+    "texto": "A última fatia de pizza ficou na caixa e começou a disputa.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_pizza"
+  },
+  {
+    "id": "autoral-cotidiano_comida_doce-1",
+    "texto": "Meu brigadeiro deu certo e eu comi metade da panela antes de esfriar.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_doce"
+  },
+  {
+    "id": "autoral-cotidiano_comida_doce-2",
+    "texto": "Fiz um bolo de caneca e pela primeira vez ele não ficou duro.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_doce"
+  },
+  {
+    "id": "autoral-cotidiano_comida_teste-1",
+    "texto": "Experimentei um molho novo e ele era apimentado demais.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_teste"
+  },
+  {
+    "id": "autoral-cotidiano_comida_teste-2",
+    "texto": "Achei que o molho do lanche era suave. A primeira mordida desmentiu.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_teste"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_onibus-1",
+    "texto": "O ônibus passou direto no ponto bem na minha frente.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_onibus"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_onibus-2",
+    "texto": "Perdi o ônibus por um segundo e agora tô aqui esperando o próximo.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_onibus"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_telefone-1",
+    "texto": "Meu celular descarregou bem na hora de abrir o ingresso.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_telefone"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_telefone-2",
+    "texto": "O celular apagou com o código da entrada ainda na tela.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_telefone"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_roupa-1",
+    "texto": "Meu chinelo arrebentou no meio da rua.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_roupa"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_roupa-2",
+    "texto": "Saí de casa e só na esquina percebi que a meia tinha um buraco enorme.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_roupa"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_chave-1",
+    "texto": "Fiquei do lado de fora porque esqueci a chave em casa.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_chave"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_chave-2",
+    "texto": "A porta fechou e a chave ficou lá dentro.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_chave"
+  },
+  {
+    "id": "autoral-cotidiano_conquista_musica-1",
+    "texto": "Aprendi minha primeira música inteira no violão.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_conquista_musica"
+  },
+  {
+    "id": "autoral-cotidiano_conquista_musica-2",
+    "texto": "Finalmente consegui tocar o refrão no teclado sem errar.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_conquista_musica"
+  },
+  {
+    "id": "autoral-cotidiano_conquista_treino-1",
+    "texto": "Corri cinco quilômetros pela primeira vez sem parar.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_conquista_treino"
+  },
+  {
+    "id": "autoral-cotidiano_conquista_treino-2",
+    "texto": "Aprendi a andar de skate sem pôr o pé no chão em toda curva.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_conquista_treino"
+  },
+  {
+    "id": "autoral-cotidiano_conquista_criativa-1",
+    "texto": "Meu primeiro desenho digital ficou pronto hoje.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_conquista_criativa"
+  },
+  {
+    "id": "autoral-cotidiano_conquista_criativa-2",
+    "texto": "Acabei de terminar a pintura que comecei no mês passado.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_conquista_criativa"
+  },
+  {
+    "id": "autoral-cotidiano_conquista_habilidade-1",
+    "texto": "Hoje eu consegui montar um cubo mágico do começo ao fim.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_conquista_habilidade"
+  },
+  {
+    "id": "autoral-cotidiano_conquista_habilidade-2",
+    "texto": "Passei uma tarde montando um quebra-cabeça e coloquei a última peça agora.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_conquista_habilidade"
+  },
+  {
+    "id": "autoral-cotidiano_susto_inseto-1",
+    "texto": "Abri a janela e entrou uma mariposa enorme voando na minha cara.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_susto_inseto"
+  },
+  {
+    "id": "autoral-cotidiano_susto_inseto-2",
+    "texto": "Tava no sofá e uma barata passou do meu lado. Dei um pulo.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_susto_inseto"
+  },
+  {
+    "id": "autoral-cotidiano_susto_toque-1",
+    "texto": "Meu celular tocou no volume máximo do nada e eu quase derrubei tudo.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_susto_toque"
+  },
+  {
+    "id": "autoral-cotidiano_susto_toque-2",
+    "texto": "O despertador disparou sem eu esperar e eu acordei assustado.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_susto_toque"
+  },
+  {
+    "id": "autoral-cotidiano_susto_objeto-1",
+    "texto": "Uma panela caiu sozinha na cozinha e eu dei um pulo.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_susto_objeto"
+  },
+  {
+    "id": "autoral-cotidiano_susto_objeto-2",
+    "texto": "Ouvi um estrondo no corredor. Era uma pilha de livros que caiu.",
+    "intencao": "cotidiano",
+    "particao": "treino",
+    "fonte": "autoral",
+    "grupo": "cotidiano_susto_objeto"
+  },
+  {
+    "id": "autoral-cotidiano_vitoria_torneio-1",
+    "texto": "Ganhei o torneio de videogame da galera no domingo.",
+    "intencao": "cotidiano",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cotidiano_vitoria_torneio"
+  },
+  {
+    "id": "autoral-cotidiano_derrota_recorde-1",
+    "texto": "Fiquei a um ponto de bater meu recorde no arcade e perdi.",
+    "intencao": "cotidiano",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cotidiano_derrota_recorde"
+  },
+  {
+    "id": "autoral-cotidiano_role_lotacao-1",
+    "texto": "A gente chegou na festa e a fila dobrava a esquina.",
+    "intencao": "cotidiano",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_lotacao"
+  },
+  {
+    "id": "autoral-cotidiano_role_lotacao-2",
+    "texto": "O rolê de ontem tava tão cheio que nem deu pra encontrar o pessoal.",
+    "intencao": "cotidiano",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_lotacao"
+  },
+  {
+    "id": "autoral-cotidiano_comida_sem_bebida-1",
+    "texto": "Meu pedido veio sem a bebida e eu só vi quando abri a sacola.",
+    "intencao": "cotidiano",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_sem_bebida"
+  },
+  {
+    "id": "autoral-cotidiano_comida_sobremesa_errada-1",
+    "texto": "Mandei fazer um sorvete e o que chegou parecia uma sopa.",
+    "intencao": "cotidiano",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_sobremesa_errada"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_fone-1",
+    "texto": "Meu fone quebrou bem na hora de sair pra correr.",
+    "intencao": "cotidiano",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_fone"
+  },
+  {
+    "id": "autoral-cotidiano_conquista_danca-1",
+    "texto": "Finalmente consegui aprender a coreografia inteira que eu queria.",
+    "intencao": "cotidiano",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cotidiano_conquista_danca"
+  },
+  {
+    "id": "autoral-cotidiano_susto_spoiler-1",
+    "texto": "O filme ficou em silêncio e do nada saiu um grito da TV. Pulei do sofá.",
+    "intencao": "cotidiano",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cotidiano_susto_spoiler"
+  },
+  {
+    "id": "autoral-cotidiano_susto_campainha-1",
+    "texto": "A campainha tocou de madrugada e era só a vizinha no número errado.",
+    "intencao": "cotidiano",
+    "particao": "validacao",
+    "fonte": "autoral",
+    "grupo": "cotidiano_susto_campainha"
+  },
+  {
+    "id": "autoral-cotidiano_vitoria_chefao-1",
+    "texto": "Passei do chefão final depois de uma semana tentando.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_vitoria_chefao"
+  },
+  {
+    "id": "autoral-cotidiano_derrota_controle-1",
+    "texto": "O controle travou no meio da fase e meu personagem caiu do mapa.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_derrota_controle"
+  },
+  {
+    "id": "autoral-cotidiano_role_endereco-1",
+    "texto": "Fui pro encontro no endereço errado e a galera já tinha começado o karaokê.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_endereco"
+  },
+  {
+    "id": "autoral-cotidiano_role_cancelamento-1",
+    "texto": "Cancelaram o rolê bem quando eu terminei de me arrumar.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_role_cancelamento"
+  },
+  {
+    "id": "autoral-cotidiano_comida_combinacao-1",
+    "texto": "Resolvi pôr um tempero diferente no miojo e, por incrível que pareça, ficou delicioso.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_combinacao"
+  },
+  {
+    "id": "autoral-cotidiano_comida_lanche_chao-1",
+    "texto": "Minha coxinha caiu de ponta no chão antes da primeira mordida.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_comida_lanche_chao"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_cafe-1",
+    "texto": "Virei uma caneca de café na mesa e molhei até o tapete.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_cafe"
+  },
+  {
+    "id": "autoral-cotidiano_imprevisto_carteira-1",
+    "texto": "Só descobri que tava sem carteira quando chegou minha vez na fila.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_imprevisto_carteira"
+  },
+  {
+    "id": "autoral-cotidiano_conquista_bike-1",
+    "texto": "Andei de bicicleta sem rodinha pela primeira vez, nem acreditei.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_conquista_bike"
+  },
+  {
+    "id": "autoral-cotidiano_susto_trovao-1",
+    "texto": "Deu um trovão tão alto que o gato caiu do sofá de susto.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_susto_trovao"
+  },
+  {
+    "id": "autoral-cotidiano_susto_casaco-1",
+    "texto": "Achei que tinha alguém no quarto escuro, mas era meu moletom pendurado.",
+    "intencao": "cotidiano",
+    "particao": "teste",
+    "fonte": "autoral",
+    "grupo": "cotidiano_susto_casaco"
   }
 ]

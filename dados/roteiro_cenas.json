@@ -1,0 +1,110 @@
+{
+  "jogo_vitoria": [
+    {
+      "emocao": "medo",
+      "alvo": "alegria",
+      "texto": "Alegria, só deixa o placar salvar antes de fechar. Meu coração ainda tá na tela de carregamento."
+    },
+    {
+      "emocao": "alegria",
+      "alvo": "medo",
+      "texto": "Medo, quando salvar, libera a dancinha. Essa eu ensaiei desde o tutorial."
+    }
+  ],
+  "jogo_derrota": [
+    {
+      "emocao": "tristeza",
+      "alvo": "raiva",
+      "texto": "Raiva, a revanche pode esperar um minuto. Eu ainda tô de luto pelo último coraçãozinho."
+    },
+    {
+      "emocao": "raiva",
+      "alvo": "tristeza",
+      "texto": "Tá, Tristeza, um minuto. Só não me pede pra rever o replay. Aquilo foi um crime contra o meu ego."
+    }
+  ],
+  "role": [
+    {
+      "emocao": "ansiedade",
+      "alvo": "alegria",
+      "texto": "Alegria, eu topo a ideia. Mas 'mais tarde' é que horas? Meu alarme tá pedindo coordenadas."
+    },
+    {
+      "emocao": "nojinho",
+      "alvo": "ansiedade",
+      "texto": "Ansiedade, se a coordenada que te mandarem for 'perto daquele poste', pergunta de novo, pelo amor."
+    }
+  ],
+  "comida": [
+    {
+      "emocao": "nojinho",
+      "alvo": "alegria",
+      "texto": "Alegria, pra você essa mistura é uma aventura. Pra mim é uma coisa que olha de volta."
+    },
+    {
+      "emocao": "alegria",
+      "alvo": "nojinho",
+      "texto": "Fechado, Nojinho. Se ela piscar, a gente pula direto pra sobremesa."
+    }
+  ],
+  "imprevisto": [
+    {
+      "emocao": "alegria",
+      "alvo": "raiva",
+      "texto": "Raiva, você pode continuar reclamando enquanto eu penso no plano B? Assim a gente economiza uma reunião."
+    },
+    {
+      "emocao": "raiva",
+      "alvo": "alegria",
+      "texto": "Fechado, Alegria. Anota aí que o plano A ganhou uma estrela de cinco. E foi por pena."
+    }
+  ],
+  "conquista": [
+    {
+      "emocao": "tristeza",
+      "alvo": "ansiedade",
+      "texto": "Ansiedade, larga a lista por um segundo. Eu queria guardar esse momento antes de ele virar só mais um risquinho."
+    },
+    {
+      "emocao": "alegria",
+      "alvo": "tristeza",
+      "texto": "Ó, Tristeza, o risquinho já virou estrelinha. Ninguém passa pro próximo episódio até acabar a música."
+    }
+  ],
+  "susto": [
+    {
+      "emocao": "nojinho",
+      "alvo": "medo",
+      "texto": "Medo, eu aceito seu alerta. Mas dá pra tocar só uma sirene da próxima vez, em vez de ensaiar o desfile inteiro?"
+    },
+    {
+      "emocao": "medo",
+      "alvo": "nojinho",
+      "texto": "Uma sirene. Combinado, Nojinho. Só não reclama se a sirene tiver a minha voz fazendo 'AAAA'."
+    }
+  ],
+  "apresentacao": [
+    {
+      "emocao": "alegria",
+      "alvo": "medo",
+      "texto": "Medo, esse chiado foi o microfone pedindo bis antes da primeira frase. Já temos fã!"
+    },
+    {
+      "emocao": "medo",
+      "alvo": "alegria",
+      "texto": "Bis?! Alegria, eu já achei que o microfone tava chamando reforço!"
+    }
+  ],
+  "oportunidade": [
+    {
+      "emocao": "medo",
+      "alvo": "alegria",
+      "texto": "Alegria, eu sei que a proposta parece um presentão. Posso olhar rapidinho se tem boleto dentro da caixa?"
+    },
+    {
+      "emocao": "nojinho",
+      "alvo": "medo",
+      "texto": "Medo, manda foto da letra miúda. Pra mim, se precisa de lupa, merece uma segunda leitura."
+    }
+  ]
+}

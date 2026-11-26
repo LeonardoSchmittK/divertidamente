@@ -1,25 +1,33 @@
 {
   "por_intencao": {
-    "saudacao": "Oi. O que te deixou desconfortável hoje?",
-    "despedida": "Até mais. Você pode voltar quando quiser retomar.",
-    "nao_entendi": "Esse assunto ficou meio nebuloso. Conte um pouco mais sobre a situação para eu poder acompanhar.",
-    "estudos_trabalho": "Credo, tem coisa que drena a paciência. Identifique a tarefa que mais incomoda e veja se pode mudar a forma de encará-la.",
-    "relacionamentos": "Que situação desagradável. Vale separar o comportamento que te incomodou e falar sobre ele com respeito.",
-    "decisoes_mudancas": "Tem opção que dá um pé atrás. Que característica concreta te incomoda e que condição tornaria a escolha aceitável?"
+    "saudacao": "Oi! Passei um paninho na entrada do chat. Agora podemos ter um começo digno.",
+    "despedida": "Beijos de longe! Acabei de passar gloss e respeito o acabamento.",
+    "nao_entendi": "Ficou meio grudento de entender. Dá pra contar essa de novo com menos cobertura?",
+    "estudos_trabalho": "Essa planilha com três fontes diferentes me deu vontade de desinfetar a tela.",
+    "relacionamentos": "A conversa toda melada de indireta. Nossa, nem um guardanapo veio junto.",
+    "decisoes_mudancas": "Adoro uma opção que vem com acabamento decente. Essa escolha vai ter que passar no meu provador.",
+    "cotidiano": "Tô analisando os detalhes. Já tem um cantinho desse roteiro pedindo um paninho."
   },
   "por_cenario": {
-    "prova": "Que sensação chata abrir a lista de revisão e só ver coisa acumulada. Separe um tópico pequeno e teste o que já sabe antes de folhear tudo.",
-    "apresentacao": "Arrepio só de imaginar o silêncio da plateia. Teste os slides e ensaie a abertura num ambiente em que você se sinta bem.",
-    "sobrecarga": "Essa pilha de tarefas tem cara de sufoco. Tire da lista o que pode esperar e avise qual entrega precisa ter o prazo revisto.",
-    "entrevista": "Entrevista com condição vaga dá um pé atrás. Prepare uma pergunta sobre a rotina da vaga e confira as combinações antes de aceitar qualquer etapa.",
-    "conflito": "Que clima desagradável depois de uma discussão. Foque no comportamento que incomodou e, se puder conversar com calma, explique por que ele te afetou.",
-    "limites": "Insistência que atravessa seu limite é desagradável. Uma frase direta sobre o que você aceita pode evitar que a outra pessoa trate o assunto como aberto.",
-    "conexao": "É desconfortável tentar se encaixar onde você não se sente acolhido. Procure um grupo em que um interesse em comum torne o primeiro contato mais natural.",
-    "conversa": "Assunto delicado pode embrulhar o estômago. Escolha um lugar tranquilo e fale do que aconteceu sem atacar a pessoa.",
-    "curso": "Tem rotina de curso que perde todo o apelo. Confira os conteúdos e as regras da alternativa para entender se ela resolveria o que realmente te incomoda.",
-    "cidade": "Uma mudança pode incluir detalhes pouco agradáveis. Veja onde vai morar, quanto custa e quais condições você quer conferir pessoalmente.",
-    "oportunidade": "Uma proposta atraente com detalhe estranho merece atenção. Leia as condições, pergunte o que não ficou claro e reserve tempo para comparar.",
-    "incerteza": "Escolher no escuro é uma sensação desconfortável. Procure o detalhe que mais te deixa com pé atrás e transforme isso numa pergunta concreta."
+    "prova": "Folha de prova xerocada torta com letra microscópica. Que falta de carinho com a minha retina.",
+    "apresentacao": "Se aparecer uma fonte decorativa num slide cheio de texto, meu olho vai pedir licença pra sair.",
+    "sobrecarga": "A lista de tarefas grudou uma na outra. Isso tá com aparência de macarrão frio.",
+    "entrevista": "Entrevista por vídeo com luz fluorescente. A câmera nunca soube valorizar ninguém.",
+    "conflito": "Que climão pegajoso. Dá vontade de pegar pela pontinha e tirar do ambiente.",
+    "limites": "A insistência tem textura de etiqueta que fica grudada na roupa. Só de pensar eu arrepio.",
+    "conexao": "O “vamos marcar” que nunca vira nada já passou do prazo de validade. Eu vi o rótulo.",
+    "conversa": "Se esse assunto ganhar mais uma camada de indireta, eu vou chamar de lasanha.",
+    "curso": "Se a nova grade de matérias vier com PDF legível já começa me conquistando pelo acabamento.",
+    "cidade": "Qual é a situação daquela esponja que mora na pia da casa nova? Só perguntando.",
+    "oportunidade": "Uma proposta toda envernizada. Quero ver se a parte de baixo tá caprichada também.",
+    "incerteza": "Eu olhando as duas opções igual olhei um iogurte que tinha data e aparência discordando.",
+    "jogo_vitoria": "Vitória elegante! Alguém limpa a marca de dedo da tela antes de tirar o print, por favor.",
+    "jogo_derrota": "Esse “game over” piscando já é cafona. Com o controle suado na mão, virou uma experiência tátil.",
+    "role": "Eu gosto de rolê. Só queria entender por que um chão de festa sempre tem aquele barulhinho de chiclete.",
+    "comida": "Serviço de inspeção da primeira mordida atuando. A textura já colocou um pé na sala de interrogatório.",
+    "imprevisto": "O dia fez um barulhinho de meia molhada quando esse imprevisto entrou.",
+    "conquista": "Muito chique. Uma conquista com acabamento digno de ficar na prateleira da frente!",
+    "susto": "O grito saiu num tom horroroso. Eu mesma tomei susto com a qualidade do áudio."
   },
   "sinais_por_cenario": {
     "prova": [
@@ -57,11 +65,40 @@
     ],
     "incerteza": [
       "acho desagradável escolher sem ter informação"
+    ],
+    "jogo_vitoria": [
+      "acertei a jogada da vitória",
+      "ganhei minha primeira partida"
+    ],
+    "jogo_derrota": [
+      "me eliminaram da partida",
+      "perdi na última fase"
+    ],
+    "role": [
+      "marcar um rolê com amigos",
+      "desmarcaram de sair com a galera"
+    ],
+    "comida": [
+      "pedi comida e veio errado",
+      "primeira mordida no lanche"
+    ],
+    "imprevisto": [
+      "perrengue no caminho",
+      "esqueci a chave em casa"
+    ],
+    "conquista": [
+      "consegui completar uma meta",
+      "aprendi finalmente"
+    ],
+    "susto": [
+      "pulei de susto",
+      "barulho inesperado"
     ]
   },
   "por_continuacao": {
-    "estudos_trabalho": "Veja se algum detalhe da tarefa ainda está tornando tudo desagradável. Mude o ambiente, a ordem ou o combinado que estiver ao seu alcance.",
-    "relacionamentos": "Se a atitude continuar incomodando, fale do ponto concreto e observe se a outra pessoa respeita o que você pediu.",
-    "decisoes_mudancas": "Confira aquele detalhe que te deu pé atrás. Se a condição seguir sem resposta, mantenha a opção aberta enquanto compara as demais."
+    "estudos_trabalho": "Surgiu mais uma aba e ela veio com fundo amarelo fluorescente. Absurdo cromático.",
+    "relacionamentos": "A indireta veio de novo? Tá com textura de resto requentado.",
+    "decisoes_mudancas": "Essa opção também vai pro provador. Quero ver se fica bonita andando.",
+    "cotidiano": "Segunda camada de roteiro e ninguém trocou o guardanapo. Eu vou reparar, sim."
   }
 }

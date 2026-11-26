@@ -7,6 +7,7 @@ from threading import Barrier
 from uuid import uuid4
 
 from memoria_conversa import MemoriaConversa, SessaoInexistente
+from nucleo_chatbot import EMOCOES
 
 
 if importlib.util.find_spec('flask') and importlib.util.find_spec('flask_cors'):
@@ -66,6 +67,7 @@ class ServidorApiTests(unittest.TestCase):
         )
         self.assertEqual(resposta.status_code, 200)
         self.assertEqual(resposta.get_json()['texto'], 'Vamos por partes.')
+        self.assertNotIn('cena', resposta.get_json())
 
     def test_emocao_sem_modelo_nao_cancela_a_requisicao_agregada(self):
         resposta = self.client.post(
@@ -76,6 +78,33 @@ class ServidorApiTests(unittest.TestCase):
         self.assertEqual(dados['status'], 'parcial')
         self.assertEqual(len(dados['respostas']), 6)
         self.assertEqual(dados['respostas']['medo']['status'], 'nao_treinado')
+        cena = dados['cena']
+        self.assertIsNone(cena['gancho'])
+        self.assertEqual([evento['emocao'] for evento in cena['eventos']], ['alegria'])
+        self.assertEqual(cena['eventos'][0]['tipo'], 'reacao')
+
+    def test_agregado_de_uma_mensagem_inclui_reacoes_e_replicas(self):
+        class RecuperadorFalso:
+            def buscar(self, pensamento, intencao):
+                return 'A apresentação começou!', 'apresentacao', 0.9
+
+        registros = {}
+        for emocao in EMOCOES:
+            modelo = ModeloFalso()
+            modelo.nome = emocao
+            registros[emocao] = {'modelo': modelo, 'recuperador': RecuperadorFalso()}
+
+        client = create_app(registros).test_client()
+        resposta = client.post('/api/pensamento', json={'pensamento': 'Vou apresentar um seminário.'})
+        self.assertEqual(resposta.status_code, 200)
+        dados = resposta.get_json()
+        self.assertEqual(dados['status'], 'pronto')
+        self.assertEqual(set(dados['respostas']), set(EMOCOES))
+        self.assertEqual(dados['cena']['gancho'], 'apresentacao')
+        eventos = dados['cena']['eventos']
+        self.assertEqual([evento['tipo'] for evento in eventos], ['reacao'] * 6 + ['replica'] * 2)
+        self.assertEqual(eventos[-2]['alvo'], eventos[-3]['emocao'])
+        self.assertEqual(eventos[-1]['alvo'], eventos[-2]['emocao'])
 
     def test_entrada_vazia_e_emocao_invalida_sao_rejeitadas(self):
         vazia = self.client.post('/api/pensamento', json={'pensamento': ' '})
@@ -105,6 +134,7 @@ class ServidorApiTests(unittest.TestCase):
         dados = resposta.get_json()
         self.assertEqual(dados['status'], 'encaminhamento')
         self.assertEqual(len(dados['respostas']), 6)
+        self.assertEqual(dados['cena'], {'gancho': None, 'eventos': [], 'duracao_ms': 0})
 
 
 class SessaoApiTests(unittest.TestCase):

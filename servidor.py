@@ -13,6 +13,7 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 from werkzeug.exceptions import RequestEntityTooLarge
 
+from cena_emocoes import montar_cena
 from memoria_conversa import (
     ErroMemoria,
     MemoriaConversa,
@@ -37,19 +38,41 @@ registros_carregados = {}
 
 
 def carregar_modelos_disponiveis(nomes=EMOCOES):
-    """Carrega cada emoção treinada, preservando as demais em caso de falha."""
+    """Carrega pesos próprios e abre as outras vozes com a referência Medo."""
     from modelo_emocao import ModeloEmocao
 
-    registros_carregados.clear()
-    for nome in nomes:
+    nomes = tuple(nomes)
+    modelos = {}
+    for nome in dict.fromkeys(('medo', *nomes)):
         try:
-            modelo = ModeloEmocao(nome).carregar()
-        except (OSError, ValueError, TypeError, KeyError) as erro:
-            logging.warning('Emoção %s indisponível (%s). Rode python treinar.py %s.',
-                            nome, type(erro).__name__, nome)
+            modelos[nome] = ModeloEmocao(nome).carregar()
+        except FileNotFoundError:
             continue
-        registros_carregados[nome] = {'modelo': modelo, 'recuperador': modelo.recuperador}
-        logging.info('Emoção %s carregada.', nome)
+        except (OSError, ValueError, TypeError, KeyError) as erro:
+            logging.warning('Artefato de %s rejeitado (%s). Rode python treinar.py %s.',
+                            nome, type(erro).__name__, nome)
+
+    referencia = modelos.get('medo')
+    registros = {}
+    for nome in nomes:
+        modelo = modelos.get(nome)
+        modo = 'treinado'
+        if modelo is None:
+            if referencia is None:
+                logging.warning('Emoção %s indisponível. Treine a referência Medo.', nome)
+                continue
+            try:
+                modelo = ModeloEmocao(nome).carregar_base(referencia)
+            except (OSError, ValueError, TypeError, KeyError) as erro:
+                logging.warning('Base da emoção %s indisponível (%s).', nome, type(erro).__name__)
+                continue
+            modo = 'base'
+        registros[nome] = {
+            'modelo': modelo, 'recuperador': modelo.recuperador, 'modo_modelo': modo,
+        }
+        logging.info('Emoção %s carregada em modo %s.', nome, modo)
+    registros_carregados.clear()
+    registros_carregados.update(registros)
     return registros_carregados
 
 
@@ -149,13 +172,13 @@ def create_app(registros=None, caminho_memoria=None):
     def processar_pensamento():
         pensamento, contexto, sessao_id = ler_entrada()
         if detectar_mensagem_de_crise(pensamento):
+            respostas = {nome: resposta_de_encaminhamento(nome) for nome in EMOCOES}
             return jsonify({
                 'pensamento': pensamento,
                 'timestamp': instante_utc(),
                 'status': 'encaminhamento',
-                'respostas': {
-                    nome: resposta_de_encaminhamento(nome) for nome in EMOCOES
-                },
+                'respostas': respostas,
+                'cena': montar_cena(respostas),
             })
         sessao_id, anteriores = ler_sessao(sessao_id)
         disponiveis = obter_registros()
@@ -166,6 +189,7 @@ def create_app(registros=None, caminho_memoria=None):
             )
             for nome in EMOCOES
         }
+        cena = montar_cena(respostas)
         memorizar(sessao_id, pensamento, respostas)
         parcial = any(item['status'] != 'pronto' for item in respostas.values())
         return responder({
@@ -173,6 +197,7 @@ def create_app(registros=None, caminho_memoria=None):
             'timestamp': instante_utc(),
             'status': 'parcial' if parcial else 'pronto',
             'respostas': respostas,
+            'cena': cena,
         }, sessao_id)
 
     return app

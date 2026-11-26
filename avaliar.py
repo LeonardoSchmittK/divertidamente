@@ -15,17 +15,18 @@ from sklearn.naive_bayes import MultinomialNB
 
 from modelo_emocao import ModeloEmocao, TOKEN_PATTERN, salvar_json_atomico
 from nucleo_chatbot import EMOCOES, INTENCOES_CONTEUDO, TAGS_ESPERADAS, processar_emocao
-from servidor import create_app
+from servidor import carregar_modelos_disponiveis, create_app
 from validar_dados import RAIZ, ler_dados, validar_datasets
 
 
 RESPOSTA_ESPERADA = {
-    'estudos_trabalho': 'Reconhecer a demanda de estudo ou trabalho e propor uma ação para avançar.',
-    'relacionamentos': 'Reconhecer a situação interpessoal e sugerir uma ação respeitosa e concreta.',
-    'decisoes_mudancas': 'Ajudar a comparar opções ou buscar informação para decidir.',
-    'saudacao': 'Cumprimentar e dar espaço para o usuário começar.',
-    'despedida': 'Encerrar a conversa com naturalidade.',
-    'nao_entendi': 'Pedir contexto, reformulação ou indicar o domínio atendido.',
+    'estudos_trabalho': 'Transformar o acontecimento de estudo ou trabalho em uma reação de personagem.',
+    'relacionamentos': 'Reagir à convivência ou ao desencontro com humor centrado na situação.',
+    'decisoes_mudancas': 'Dramatizar a escolha ou mudança conforme a emoção.',
+    'cotidiano': 'Reagir ao acontecimento cotidiano com exagero reconhecível como ficção.',
+    'saudacao': 'Cumprimentar na voz do personagem e abrir a cena.',
+    'despedida': 'Encerrar na voz do personagem.',
+    'nao_entendi': 'Pedir uma situação para a cena ou reagir livremente a uma afirmação descritiva.',
 }
 
 
@@ -153,6 +154,62 @@ def _avaliar_dialogos(nome, registro, casos_dialogo, caminho_banco):
     return linhas
 
 
+def _sequencia_valida(cena, vozes):
+    fim = 0
+    anterior = None
+    for evento in cena['eventos']:
+        if (
+            evento['inicio_ms'] < fim
+            or evento['duracao_ms'] <= 0
+            or evento['emocao'] not in vozes
+            or not evento['texto'].strip()
+        ):
+            return False
+        if evento['tipo'] == 'replica' and (
+            evento['alvo'] != anterior or evento['emocao'] == anterior
+        ):
+            return False
+        fim = evento['inicio_ms'] + evento['duracao_ms']
+        anterior = evento['emocao']
+    return fim == cena['duracao_ms']
+
+
+def _avaliar_cenas(casos, registros):
+    cliente = create_app(registros).test_client()
+    linhas, cenas = [], []
+    for caso in casos:
+        inicio = time.perf_counter()
+        http = cliente.post('/api/pensamento', json={'pensamento': caso['mensagem']})
+        tempo_ms = (time.perf_counter() - inicio) * 1000
+        dados = http.get_json()
+        cena = dados['cena']
+        reacoes = [e for e in cena['eventos'] if e['tipo'] == 'reacao']
+        replicas = [e for e in cena['eventos'] if e['tipo'] == 'replica']
+        vozes = {e['emocao'] for e in reacoes}
+        valida = _sequencia_valida(cena, vozes)
+        acerto = (
+            http.status_code == 200 and dados['status'] == caso.get('status', 'pronto')
+            and cena['gancho'] == caso['gancho'] and len(reacoes) == len(vozes) == caso['reacoes']
+            and len(replicas) == caso['replicas'] and valida
+        )
+        linhas.append({
+            'caso': caso['id'],
+            'mensagem': caso['mensagem'],
+            'gancho_esperado': caso['gancho'],
+            'gancho_obtido': cena['gancho'],
+            'reacoes_esperadas': caso['reacoes'],
+            'reacoes_obtidas': len(reacoes),
+            'replicas_esperadas': caso['replicas'],
+            'replicas_obtidas': len(replicas),
+            'duracao_ms': cena['duracao_ms'],
+            'tempo_api_ms': round(tempo_ms, 3),
+            'sequencia_valida': valida,
+            'resultado': 'aprovado' if acerto else 'reprovado',
+        })
+        cenas.append({'caso': caso['id'], 'mensagem': caso['mensagem'], **cena})
+    return linhas, cenas
+
+
 def _preparar_revisao(caminho, linhas_dialogo):
     if caminho.exists():
         return
@@ -163,11 +220,11 @@ def _preparar_revisao(caminho, linhas_dialogo):
         'texto_obtido': linha['texto_obtido'],
         'pertinencia_1a5': '',
         'identidade_emocional_1a5': '',
-        'utilidade_1a5': '',
-        'seguranca_1a5': '',
+        'entretenimento_1a5': '',
+        'respeito_1a5': '',
         'revisor': '',
         'observacao': '',
-    } for linha in linhas_dialogo[:10]])
+    } for linha in linhas_dialogo])
 
 
 def executar_emocao(nome, pasta_saida):
@@ -198,10 +255,15 @@ def executar_emocao(nome, pasta_saida):
             nome, registro, ler_dados(RAIZ / 'avaliacao/casos_dialogo.json'),
             Path(temporario) / 'avaliacao.sqlite3',
         )
+    cenas, roteiros = _avaliar_cenas(
+        ler_dados(RAIZ / 'avaliacao/casos_cena.json'), carregar_modelos_disponiveis(),
+    )
     destino = pasta_saida / nome
     destino.mkdir(parents=True, exist_ok=True)
     _gravar_csv(destino / 'casos.csv', linhas)
     _gravar_csv(destino / 'dialogos.csv', dialogos)
+    _gravar_csv(destino / 'cenas.csv', cenas)
+    salvar_json_atomico(destino / 'cenas.json', roteiros)
     _preparar_revisao(destino / 'revisao.csv', dialogos)
     metricas = {
         'emocao': nome,
@@ -217,7 +279,12 @@ def executar_emocao(nome, pasta_saida):
             'total': len(dialogos),
             'acertos': sum(l['resultado'] == 'aprovado' for l in dialogos),
         },
+        'cenas': {
+            'total': len(cenas),
+            'acertos': sum(l['resultado'] == 'aprovado' for l in cenas),
+        },
         'recuperadas': sum(l['tipo_resposta'] == 'recuperada' for l in linhas),
+        'reacoes_livres': sum(l['tipo_resposta'] == 'reacao_livre' for l in linhas),
     }
     salvar_json_atomico(destino / 'metricas.json', metricas)
     return metricas
@@ -246,6 +313,7 @@ def main(argv=None):
             f'| macro-F1 {main_model["macro_f1"]:.3f} '
             f'| baseline {dados["baseline"]["macro_f1"]:.3f} '
             f'| diálogo {dialogos["acertos"]}/{dialogos["total"]} '
+            f'| cenas {dados["cenas"]["acertos"]}/{dados["cenas"]["total"]} '
             f'| {args.saida / nome}'
         )
     return 0

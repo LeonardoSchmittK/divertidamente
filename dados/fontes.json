@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "arquivo": "dados/intencoes.json",
-  "sha256_do_arquivo": "8b64fffc13e1fb1ca4ddb7661135983716ab308be12461ff8f4ec558b68f2d38",
+  "sha256_do_arquivo": "b294459f7e931a63d55e0043379e102fb3b3f2287a9ac2c474946829cf62dded",
   "fontes": {
     "tatoeba": {
       "nome": "Tatoeba",
@@ -39,8 +39,8 @@
     "autoral": {
       "nome": "Exemplos simulados do DivertIA",
       "natureza": "Textos elaborados para o projeto com apoio de IA generativa",
-      "registros": 201,
-      "criterios": "Entradas escritas a partir de cenários fictícios plausíveis para preencher lacunas de cobertura. A curadoria manteve expressões coloquiais e selecionou situações do público-alvo sem coletar mensagens de usuários."
+      "registros": 273,
+      "criterios": "Entradas escritas a partir de cenários fictícios plausíveis para preencher lacunas de cobertura. A curadoria manteve expressões coloquiais e incluiu jogos, rolês, comida, sustos e outros episódios cotidianos. A intenção cotidiano foi composta integralmente de exemplos simulados elaborados com apoio de IA generativa."
     }
   }
 }
