@@ -1,111 +1,146 @@
-# Relatório de implementação e auditoria A3
+# DivertIA
 
-- **Projeto:** DivertIA
-- **Repositório:** `divertimente`
-- **Branch:** `base-para-treinamento`
-- **Data:** 25 de novembro de 2026
+Relatório técnico de Inteligência Artificial • Avaliação A3
 
-## Resumo
+[Ler o relatório completo em PDF](relatorio-tecnico.pdf) · [Consultar o roteiro de defesa](plano-a3.md). O PDF incorpora automaticamente as distribuições do corpus, o diagrama, as métricas e três casos reprovados quando disponíveis.
 
-O projeto implementa a estrutura de um chatbot que recebe uma mensagem e produz seis respostas independentes, uma por emoção: Alegria, Raiva, Tristeza, Medo, Nojinho e Ansiedade. O classificador identifica a intenção de conteúdo; não identifica o estado emocional real da pessoa.
+## 1. Introdução e problema
 
-O backend e o avaliador estão implementados, mas o produto não está pronto para treino ou demonstração ponta a ponta. As bases anteriores foram escritas para o projeto, não têm origem real verificável e estão fora dos caminhos ativos. O manifesto bloqueia treino, avaliação e carregamento de modelos até a aprovação de fontes válidas. Nenhuma métrica de modelo foi produzida.
+O DivertIA é um protótipo educacional para estudantes que querem refletir sobre situações de estudo, convivência e escolha. Uma pessoa pode relatar que está receosa com uma prova, por exemplo, e receber uma sugestão concreta para se preparar. O mesmo relato pode ser apresentado a seis perspectivas. Medo procura identificar um risco que a pessoa pode reduzir. Alegria procura um recurso ou uma oportunidade. O assunto da conversa permanece o mesmo, embora a linguagem e a sugestão possam mudar.
 
-O projeto está na branch local `base-para-treinamento`. O frontend foi mantido sem alterações. Nenhum conteúdo foi enviado ao repositório remoto.
+### Necessidade e público
 
-## Escopo e condições
+Um estudante que precisa negociar um prazo ou se preparar para uma conversa difícil pode ter dificuldade para formular o primeiro passo. O protótipo oferece uma maneira de explorar a situação em português, sem exigir que o usuário conheça os nomes das categorias. A demanda é uma hipótese de produto para um cenário educacional simulado, acompanhada por dez perguntas exemplificativas no plano da A3. Ainda falta ouvir estudantes fora da equipe para verificar com que frequência enfrentam essas situações e se consideram as respostas úteis.
 
-A proposta recebida foi um chatbot em português para estudantes, com respostas de seis perspectivas emocionais a situações de estudo e trabalho, relacionamentos e decisões. Ansiedade integra obrigatoriamente as seis emoções. A autorização do professor para uma equipe de seis pessoas foi informada; o comprovante escrito e uma lista reconciliada dos integrantes não estão nos arquivos de referência.
+### Objetivos verificáveis
 
-A implementação foi conduzida sob estas condições:
+O primeiro objetivo é reconhecer o assunto de uma mensagem inédita. Uma prova, uma dificuldade com um amigo e uma mudança de curso devem receber rótulos distintos. O segundo é selecionar uma resposta compatível com a situação e com a perspectiva escolhida. O terceiro é permitir que uma continuação curta recupere um assunto recente. Cada objetivo pede uma evidência diferente. Comparam-se rótulos com o gabarito, leem-se as respostas efetivas e executam-se diálogos de mais de um turno.
 
-- manter o trabalho na branch `base-para-treinamento`;
-- trabalhar localmente e não publicar sem autorização explícita;
-- manter o frontend existente e registrar as mudanças pequenas necessárias à integração;
-- não usar dados sintéticos como fonte de treino ou avaliação;
-- manter a técnica própria de IA, sem serviço externo de geração.
+Medo é a referência de implementação. As perspectivas Alegria, Raiva, Tristeza, Nojinho e Ansiedade usam a mesma estrutura, com respostas próprias. O desempenho de uma execução individual se refere à versão dos dados e ao modelo que a produziram. Para usar o resultado na defesa das seis emoções, cada integrante precisa mostrar a execução da sua perspectiva e explicar uma decisão ou limitação encontrada.
 
-O exemplo “tenho uma prova amanhã” representa seis respostas estilizadas à mesma situação. A intenção classificada descreve o assunto da mensagem; não representa diagnóstico nem leitura da emoção do usuário. Cada modelo classifica separadamente, então as intenções atribuídas podem divergir.
+## 2. Requisitos e casos de uso
 
-## Implementação
+O usuário escreve uma situação em linguagem livre. Pode escolher uma perspectiva ou solicitar as disponíveis. A equipe definiu três demandas de conteúdo e três categorias auxiliares para abrir ou encerrar a conversa e pedir mais detalhes. A intenção classificada expressa o tema do relato. Nenhum rótulo representa uma conclusão sobre a saúde ou o estado emocional da pessoa.
 
-| Área | Implementação | Motivo |
-|---|---|---|
-| API (`servidor.py`) | Flask com rotas de estado, resposta por emoção e resposta agregada. Entradas são validadas; erros ficam isolados por emoção. | Permitir integração gradual dos seis modelos e informar disponibilidade à interface. |
-| Fluxo (`nucleo_chatbot.py`) | Normalização da mensagem e do contexto, encaminhamento lexical de crise, classificação, geração, fallback e filtro de saída. | Manter o contrato de entrada previsível e oferecer fallback quando o modelo ou a saída falham. |
-| Classificador (`modelo_emocao.py`, `preprocessamento.py`) | Bag of Words + MLP por emoção, com validação de classes, metadados e limiar de fallback. | Implementar um classificador próprio, reprodutível e inspecionável. |
-| Gerador (`gerador_lstm.py`) | LSTM condicionado à intenção, com validação de comprimento e repetição e fallback cadastrado. | Gerar respostas para as intenções de conteúdo sem depender de LLM externo. |
-| Avaliação (`avaliar.py`) | Métricas de classificação e comparação com Multinomial Naive Bayes + BoW. | Comparar uma alternativa técnica no mesmo conjunto de dados. |
-| Dados (`validar_dados.py`, `emocoes/origem_dos_dados.json`) | Exigência de origem, licença, autorização e registro por arquivo; bloqueio de execução sem fontes aprovadas. | Impedir que amostras sem proveniência sejam tratadas como evidência. |
-| Segurança | Regra lexical encaminha declarações explícitas identificadas para SAMU 192, UPA/pronto-socorro, pessoa de confiança e CVV 188. | Dar acesso rápido a recursos humanos antes da classificação. |
-| Histórico de dados | 12 arquivos distribuídos entre as seis emoções e 30 casos antigos foram movidos para `dados_legados_sinteticos/`. As ampliações artificiais do gerador foram removidas. | Preservar rastreabilidade histórica sem usar esses textos no treino nem no teste. |
-| Documentação | README, plano e relatório foram organizados em `docs/` com nomes descritivos; arquivos de referência da A3 também estão em `docs/referencias/`. | Separar instruções operacionais, plano de conclusão, auditoria e material recebido. |
+| Entrada simulada | Resultado que o usuário deveria receber |
+|---|---|
+| “Tenho duas entregas e só uma tarde. Por onde começo?” | Em estudos e trabalho, identificar a pressão de prazo e propor uma ação que ajude a reduzir o risco de atraso. |
+| “Como dizer ao meu colega que preciso de mais espaço?” | Em relacionamentos, ajudar a preparar uma conversa sobre limites, respeitando a decisão do usuário. |
+| “Recebi uma proposta em outra cidade. O que devo considerar?” | Em decisões e mudanças, indicar um critério para comparar condições e riscos antes de escolher. |
+| “E depois?” | Se a pessoa acabou de falar de uma situação, retomar o assunto. Sem antecedente suficiente, pedir esclarecimento. |
 
-As respostas do gerador e do fallback dependem de dados reais aprovados e de revisão humana. O código estar disponível não comprova qualidade de modelo.
+### Continuação, mudança de assunto e encaminhamento
 
-## Dados e proveniência
+Na continuação, o mecanismo considera a fala anterior do usuário quando a nova mensagem é compatível com uma expressão curta reconhecida. Se a pessoa passa da prova para uma discussão com um colega, a nova mensagem deve determinar a intenção. Isolar o histórico por sessão e perspectiva evita que uma fala feita em outra conversa seja tratada como antecedente desta.
 
-As fontes são requisito bloqueador. Os arquivos anteriores continham padrões de intenção, pares de mensagem/resposta e casos de avaliação redigidos para completar a estrutura do protótipo. Não há registro que comprove origem em mensagens reais nem permissão para uso e redistribuição. Eles foram arquivados, não reaproveitados como exemplos.
+O domínio abrange reflexão sobre dificuldades cotidianas. Perguntas alheias ao escopo ou sem contexto suficiente devem levar a um pedido de reformulação. Uma regra prioritária cobre algumas expressões explícitas de risco e devolve um encaminhamento fixo para apoio humano. O protótipo não oferece diagnóstico nem contata um serviço por conta própria. Uma lista de expressões pode perder uma menção indireta ou interpretar uma citação como fala do usuário. Essa limitação também precisa aparecer na demonstração.
 
-Foram avaliadas três fontes candidatas:
+## 3. Dados e conhecimento
 
-| Fonte | Cobertura | Decisão |
-|---|---|---|
-| [BRIGHTER](https://huggingface.co/datasets/brighter-dataset/BRIGHTER-emotion-categories) | Corpus rotulado por emoção e licença CC BY 4.0. Não cobre Ansiedade nem pares de resposta para o domínio do projeto. | Não atende ao conjunto completo de classificadores e ao LSTM. |
-| [MAIA-DQE](https://aclanthology.org/2023.gem-1.pdf) | Diálogos de atendimento, rótulo de ansiedade e uma parcela pequena em português brasileiro. Respostas de agente em inglês. | Escopo linguístico e de domínio limitado; CC BY-ND 4.0 e indicação de pesquisa não comprovam permissão para transformação e redistribuição pretendidas. |
-| [Portuguese Emotion Recognition — Weak Supervision](https://github.com/diogocortiz/PortugueseEmotionRecognitionWeakSupervision) | Publicações em português com rótulos de emoção. | O repositório fornece identificadores, não texto redistribuível; não oferece respostas conversacionais nem cobre as seis emoções e as intenções do projeto. |
+O modelo aprende a intenção a partir de mensagens rotuladas. Um segundo arquivo descreve situações como prova, conflito ou mudança de cidade com expressões que as caracterizam. Cada emoção possui sua própria resposta para cada situação e uma resposta geral por intenção. Essa separação permite que os integrantes discutam se a classificação está correta mesmo quando discordam do texto que uma perspectiva deveria devolver.
 
-Nenhuma fonte foi aprovada. O manifesto está bloqueado, e `python validar_dados.py`, `python treinar.py ...` e `python avaliar.py ...` terminam com erro até existirem dados reais rastreáveis e autorizados. Os 30 casos antigos não atendem ao mínimo de 20 casos reais independentes.
+<!-- dados -->
 
-## Estado por requisito
+### Origem e preparação
 
-| Requisito | Estado | Evidência e pendência |
-|---|---|---|
-| R1 — Conversação | Parcial | API individual e agregada implementada. O backend aceita até seis turnos, mas o React não envia o histórico e o LSTM não tem exemplos contextuais de treino. |
-| R2 — Domínio e dados | Bloqueado | Intenções de conteúdo definidas. Nenhuma fonte real foi aprovada para as seis emoções, o domínio, as respostas e o conjunto de avaliação. |
-| R3 — IA própria | Código implementado | BoW + MLP e LSTM são próprios; baseline Naive Bayes está disponível. Treino e comparação com dados reais não foram executados. |
-| R4 — Fluxo e fallback | Código implementado; integração pendente | Validação, falhas parciais, fallback, filtro e encaminhamento estão no código. Flask e TensorFlow não estavam instalados para o teste ponta a ponta. O limiar padrão de 25% ainda precisa de calibração baseada em dados válidos. |
-| R5 — Testes | Parcial | Há 20+ testes de software. Os casos de chatbot anteriores são sintéticos e foram arquivados; faltam pelo menos 20 casos reais e resultados obtidos. |
-| R6 — Métricas | Código implementado | O avaliador calcula métricas e baseline. Não há resultados de modelo nem avaliação humana. |
-| R7 — Execução e autoria | Parcial | Instruções e dependências registradas. Faltam teste ponta a ponta, pesos válidos, ambiente verificado, integrantes conciliados e comprovante da autorização para seis pessoas. |
+O recorte público reúne frases originais do Tatoeba em português. A seleção usou frases com o indicador de originalidade no corpus e perfis que declaram português brasileiro. O catálogo registra as exportações consultadas e seus hashes. Os campos de cada frase preservam ID, crédito e referência para verificação. A licença é CC BY 2.0 FR. Intenção, grupo e partição são anotações do DivertIA. O corpus de aprendizagem de idiomas fornece exemplos linguísticos e não documenta atendimentos a estudantes. [Tatoeba](https://tatoeba.org/pt-br/downloads)
 
-## Limitações técnicas e acadêmicas
+As demais entradas são situações simuladas preparadas com apoio de IA. Elas cobrem lacunas no vocabulário e na taxonomia. A curadoria separou famílias de formulações entre partições e comparou caixa, pontuação, acentos, caracteres e palavras para investigar possíveis duplicatas. O agrupamento reduz o risco de medir a memória de uma paráfrase. Verbos, construções e escolhas de registro dos mesmos autores ainda podem ocorrer em várias partições.
 
-### Contexto e interface
+### Limites de representatividade
 
-O backend aceita `contexto` com até seis turnos e 2.400 caracteres, e mensagens com até 2.000 caracteres. O React mantém `historicoChat`, mas não o envia à API. O gerador aceita contexto na inferência, porém o corpus anterior não continha exemplos contextuais válidos. Assim, o chatbot não possui memória conversacional funcional na interface atual. A integração requer uma alteração pequena no payload do React e dados reais contextuais; a interface permaneceu sem alterações conforme a condição do projeto.
+A proporção de fontes varia entre as intenções. Um aluno que usa abreviações, troca de assunto no meio da frase ou escreve com vocabulário regional pode produzir mensagens pouco representadas. Os resultados medem generalização dentro deste recorte. O teste com participantes voluntários, situações não sensíveis e consentimento adequado é uma etapa futura de validação do produto.
 
-O React contém fatos pessoais estáticos na tela de apresentação, sem proveniência documentada. `base_conhecimento.json` foi removido da árvore atual, mas seu conteúdo permanece em commits históricos. A revisão da interface e do histórico está pendente.
+## 4. Arquitetura e técnica de IA
 
-### Classificação, geração e fallback
+O DivertIA combina regras, classificação supervisionada e recuperação de respostas. Cada etapa responde a uma pergunta diferente. O classificador escolhe um assunto. O recuperador procura, dentro dele, um cenário com vocabulário semelhante. A resposta pertence à base da perspectiva selecionada. Essa composição permite investigar separadamente um erro de intenção e uma resposta genérica para uma intenção correta.
 
-Os seis classificadores independentes podem atribuir intenções diferentes à mesma mensagem. O desenho segue a divisão por emoção do projeto, mas ainda falta uma justificativa técnica comparada com um classificador comum e seis geradores.
+<!-- fluxo -->
 
-O corpus anterior tinha cerca de 21–37 pares por emoção; Medo também usava expansões artificiais. Esses volumes não sustentavam conclusões sobre qualidade do LSTM e foram arquivados. O filtro implementado rejeita saídas curtas ou repetitivas e usa resposta cadastrada; não avalia sozinho coerência, segurança nem adequação emocional. A taxa de acionamento só pode ser medida depois de treino e avaliação válidos.
+### Como os modelos decidem
 
-O classificador usa 25% como limiar padrão quando a calibração não produz um valor válido. Com seis classes, a referência nominal uniforme é 16,7%, mas esse cálculo não calibra confiança. O limiar requer validação com mensagens reais fora do escopo e análise de falsos aceites e falsos fallbacks.
+O treino transforma palavras isoladas, pares de palavras e fragmentos de três a cinco caracteres em vetores TF-IDF. A ponderação dá peso a termos informativos dentro do corpus. Os fragmentos permitem compartilhar parte da evidência entre grafias próximas. A regressão logística aprende pesos por classe com as entradas de treino. A validação seleciona a regularização e o limiar mínimo de aceitação. Uma pontuação inferior ao limiar pode direcionar o fluxo para esclarecimento.
 
-O encaminhamento de crise é baseado em palavras e expressões explícitas. Pode falhar em mensagens indiretas ou acionar fora de contexto; não é detector completo. A resposta de encaminhamento referencia [CVV 188](https://cvv.org.br/ligue-188-3/) e as [orientações do Ministério da Saúde](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/suicidio-prevencao).
+O recuperador compara a consulta com sinais cadastrados para os cenários da intenção aceita. Uma correspondência suficiente seleciona a resposta específica da emoção. Quando o assunto foi reconhecido, mas falta evidência para um cenário, existe uma resposta geral de conteúdo. Esse resultado tem significado diferente de uma mensagem completamente incompreendida.
 
-### Entrega acadêmica e equipe
+### Alternativas consideradas
 
-O material de referência aponta entregas de demanda real, roteiro de investigação, fluxograma, comparação de técnica, relatório de pelo menos seis páginas e apresentação. Não foram localizadas entrevistas, dez perguntas validadas ou critérios de sucesso observáveis. Os resultados do classificador, revisão humana e três erros concretos ainda dependem dos dados e dos seis ciclos de avaliação.
+O protótipo anterior propunha um gerador LSTM. Um conjunto pequeno de respostas torna custoso ensinar o modelo a formular novas frases e a manter o tom de cada voz. A recuperação restringe a saída a textos inspecionáveis e permite localizar a decisão que precisa de revisão. Sua limitação é a repetição. Para comparar técnicas de classificação, o experimento também executa Naive Bayes multinomial com contagens nas mesmas partições. As bibliotecas oferecem os algoritmos. A taxonomia, a combinação das rotas, o conjunto de dados e as verificações pertencem ao projeto.
 
-O checkpoint apresenta divergências entre o cadastro da equipe e as atribuições por emoção. A equipe de seis foi informada como autorizada, mas a autorização escrita não está nos documentos recebidos. A entrega final requer a lista oficial de seis nomes, responsabilidades conciliadas e comprovante do professor.
+## 5. Implementação e reprodução
 
-## Verificações
+O backend em Python concentra o processamento usado pelo terminal e pela API Flask. O terminal envia a mensagem à mesma rota empregada pelos clientes. Isso permite demonstrar contexto e fallback de ponta a ponta sem introduzir diferenças entre a versão apresentada e a versão medida. Os modelos são carregados por emoção. A indisponibilidade de uma perspectiva pode ser informada sem descartar a resposta de outra já treinada.
 
-Na auditoria local, Python 3.14.6 estava disponível; Flask, Flask-CORS, TensorFlow e `front/node_modules` não estavam instalados. A suíte contém 23 testes: 21 aprovados e dois grupos de integração não executados pela ausência dessas dependências. Nenhum treino, carregamento real de pesos ou teste React/API foi executado.
+| Arquivo | Decisão da implementação |
+|---|---|
+| modelo_emocao.py | Ajusta o classificador e carrega o artefato treinado. A inferência usa o vocabulário aprendido no treino. |
+| nucleo_chatbot.py | Decide quando retomar a fala anterior, classifica a entrada e resolve a rota de resposta ou encaminhamento. |
+| memoria_conversa.py | Associa uma janela de histórico à chave composta de sessão e emoção no banco SQLite. |
+| servidor.py e chatbot.py | Validam a entrada e expõem o fluxo pela API local e pelo terminal. |
+| treinar.py e avaliar.py | Separam o ajuste do modelo, a aplicação aos casos de avaliação e o registro dos resultados. |
 
-Quatro artefatos locais de pesos e vocabulário, sem configuração de treino, foram removidos. Eles dependiam dos dados arquivados e não eram carregados com o manifesto bloqueado. Uma varredura textual do estado versionado não encontrou credenciais aparentes. Ela não cobre credenciais em histórico ou segredos codificados de outra forma.
+### Exemplo de código do fluxo
 
-As versões estão declaradas em `requirements.txt` e `front/package.json`. TensorFlow está fixado no intervalo 2.22.x. A instalação e o build ainda precisam ser verificados no ambiente de entrega.
+<!-- codigo -->
 
-## Arquivos de documentação
+O núcleo usa a consulta construída com a mensagem e, quando aplicável, seu contexto. A primeira saída da previsão é o texto geral cadastrado. A recuperação pode substituí-lo por uma resposta mais específica da mesma intenção. É possível observar intenção, confiança, cenário e uso de contexto durante uma demonstração pelo terminal com a opção de depuração.
 
-- [README e execução](../README.md)
-- [Plano de conclusão da A3](plano-a3.md)
-- [Enunciado da A3](referencias/enunciado-a3.docx)
-- [Checkpoint da equipe](referencias/checkpoint-equipe.docx)
+### Memória e execução
 
-O plano detalha os critérios de aceite, os seis comandos de treino e as ações restantes. A documentação descreve o estado verificado do repositório; não há resultados de modelo, pesos válidos ou aprovação de fontes a declarar.
+Uma sessão persistente recebe um identificador e pode ser retomada após reiniciar o processo. A janela usa até seis mensagens, com até 600 caracteres por mensagem e 2.400 no total. O terminal pode usar uma sessão temporária por padrão. Na API, apagar a sessão remove os registros associados. O arquivo SQLite é local e o identificador permite acesso ao histórico correspondente. O README descreve a instalação, os testes e os comandos para criar e retomar sessões. Para reproduzir a medição, execute o treino e a avaliação da mesma emoção na mesma versão dos dados.
+
+## 6. Experimentos e avaliação
+
+O experimento separa treino, seleção de configuração e avaliação final. O vocabulário e os pesos são aprendidos no treino. A partição de validação permite escolher os parâmetros antes de abrir os resultados reservados do teste. Comparar modelos com os mesmos casos controla uma diferença importante entre experimentos. A comparação combina mudanças de representação e de algoritmo, portanto uma diferença de desempenho não permite atribuir o ganho apenas aos fragmentos de caracteres ou apenas à regressão logística.
+
+<!-- metricas -->
+
+### Leitura dos resultados
+
+A acurácia mede a fração de intenções corretas. O macro-F1 calcula a média do F1 das classes com o mesmo peso, o que ajuda a identificar desempenhos desiguais mesmo quando a acurácia é aceitável. A taxa de fallback mede a fração de entradas encaminhadas à categoria de esclarecimento. É desejável esclarecer uma pergunta genuinamente ambígua, mas pedir detalhes desnecessários sobre uma prova é um erro para o usuário. É preciso ler o rótulo esperado para interpretar esse indicador.
+
+Os casos registram entrada, expectativa, saída e resultado. A tabela de diálogos verifica a memória. A ficha de revisão humana avalia pertinência, voz, utilidade e segurança. Só um leitor pode dizer se a sugestão atendeu à necessidade expressa.
+
+## 6.1 Análise de falhas observadas
+
+<!-- falhas -->
+
+### Como testar uma melhoria
+
+Guardar o ID do caso e identificar o componente em que houve a primeira divergência. Se a intenção saiu errada, comparar as palavras da frase com as da classe prevista, verificar a confiança e rodar um teste controlado com uma reformulação independente. Se a classe estava correta, inspecionar os sinais dos cenários e o conteúdo da resposta geral. Esse procedimento separa hipóteses sobre o erro de evidências que de fato as sustentam.
+
+Reaplicar o mesmo caso depois de uma correção verifica regressão naquele exemplo. Para demonstrar ganho de generalização, reservar novos grupos antes do próximo treino e apresentar o desempenho em uma avaliação independente. A planilha completa permite ao leitor verificar tanto os erros aqui comentados quanto os acertos que não apareceram nesta seleção.
+
+## 7. Discussão e conclusão
+
+O valor do DivertIA depende de a perspectiva acrescentar algo concreto à situação. Em uma apresentação acadêmica, uma sugestão do Medo pode ajudar o aluno a preparar uma forma de retomar a fala se esquecer o próximo trecho. Uma frase genérica sobre preocupação, mesmo com o rótulo correto, oferece menos ajuda. Por isso o resultado registrado na tabela de classificação deve ser lido junto com a resposta obtida e a situação que motivou a mensagem.
+
+### O que o protótipo permite explicar
+
+A combinação de regras, modelo linear e recuperação torna possível seguir uma decisão até seu ponto de origem. Uma fala curta pode falhar porque não há histórico, porque não corresponde a uma forma de continuação reconhecida ou porque o contexto anterior perdeu espaço na janela. Uma resposta vaga pode ser a escolha intencional da resposta geral ou o resultado de selecionar sinais excessivamente genéricos. Guardar a rota e o cenário permite investigar essas possibilidades sem expor uma conversa real.
+
+O desenho por emoção permite trabalho independente e facilita a distribuição do treinamento entre os integrantes. Com o mesmo corpus, mesma semente e mesmos parâmetros, treinar seis cópias pode produzir o mesmo classificador. O principal diferencial entre vozes fica então nas respostas de cada perspectiva. Se a equipe adotar um único classificador compartilhado no futuro, poderá reduzir custo e manter a separação das bases. Essa mudança deve preservar o isolamento do contexto e a capacidade de comparar as vozes em uma mesma situação.
+
+### Próxima validação com o público
+
+A próxima etapa é verificar, com consentimento, se estudantes conseguem retomar o assunto e identificar qual ação a resposta sugere. Registrar situações fictícias propostas pelos participantes é uma forma de ampliar o vocabulário sem pedir histórias pessoais. Um leitor externo pode anotar se pedir esclarecimento foi adequado, se a resposta específica acrescentou algo e se o tom respeitou a situação. As contribuições e as revisões humanas devem ser registradas com a evidência correspondente antes da entrega coletiva.
+
+## Referências e contribuições
+
+### Materiais da disciplina
+
+Professor Marcelo da Silva. Projeto integrador de Inteligência Artificial, A3 de 40 pontos, §§ 3–10. Aula “Tecnologias possíveis e conceitos essenciais”, slides 6–7, 14–15 e 18–20. Checkpoint técnico de 11/11/2026, seções 1–5. O enunciado e a cópia do checkpoint da equipe estão em docs/referencias. O roteiro de defesa e os critérios de entrega estão em docs/plano-a3.md.
+
+### Dados e bibliotecas
+
+Tatoeba. Exportações de sentenças em português e atribuição por registro. O catálogo dados/fontes.json identifica a versão utilizada, as licenças e os autores. [Arquivos do corpus](https://tatoeba.org/pt-br/downloads) e [licença CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/).
+
+Scikit-learn. Vetorização, modelos lineares e classificação por Naive Bayes. [Extração de atributos](https://scikit-learn.org/stable/modules/feature_extraction.html), [regressão logística](https://scikit-learn.org/stable/modules/linear_model.html) e [Naive Bayes multinomial](https://scikit-learn.org/stable/modules/naive_bayes.html).
+
+SQLite. Transações no banco de dados local de sessões. [Documentação de transações](https://sqlite.org/lang_transaction.html).
+
+### Autoria e uso de IA generativa
+
+O responsável pelo Medo definiu a divisão do trabalho por perspectiva e pediu a preparação da base de referência e do fluxo de treino. A equipe informou a autorização do professor para seis integrantes. A identificação completa da turma, a lista reconciliada dos seis nomes e a vinculação das contribuições individuais aos arquivos ou commits ainda dependem de confirmação da equipe.
+
+O Codex auxiliou na seleção e organização de exemplos, elaboração de situações simuladas e respostas, implementação de código, execução de verificações e elaboração deste relatório. Os campos de fonte distinguem o material público das entradas simuladas. Os dados, os scripts, os resultados e o histórico do projeto permitem conferir as afirmações técnicas. O treino individual, a avaliação humana das respostas e a defesa cabem aos respectivos responsáveis. Nenhuma nota de revisão humana é atribuída aqui sem registro.

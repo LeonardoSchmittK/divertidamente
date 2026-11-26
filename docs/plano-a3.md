@@ -1,81 +1,102 @@
-# Plano de conclusão da A3
+# DivertIA e a entrega da A3
 
-## Estado
+O DivertIA atende estudantes que querem conversar, em português, sobre estudo e trabalho, relacionamentos e escolhas cotidianas. Medo é a perspectiva de referência, com [avaliação registrada](../avaliacao/resultados/medo/metricas.json). Alegria, Raiva, Tristeza, Nojinho e Ansiedade ficam a cargo dos outros cinco integrantes. Cada pessoa entrega a base da sua perspectiva, executa o treino e explica pelo menos uma decisão e um erro observado. A autorização do professor para a equipe de seis foi informada pelo grupo.
 
-O protótipo tem backend Flask, interface React, seis pipelines emocionais, classificador BoW + MLP, gerador LSTM, respostas de fallback, filtro de saída, encaminhamento lexical de crise e avaliador com baseline Naive Bayes. Ansiedade está incluída. Os dados anteriores eram sintéticos e foram removidos dos caminhos de treino e avaliação.
+## Demanda, escopo e dez perguntas do público
 
-O bloqueio atual é a ausência de fontes reais aprovadas. Treino, avaliação e carregamento de modelos permanecem bloqueados pelo manifesto `emocoes/origem_dos_dados.json`. A API e a interface ainda não passaram por teste ponta a ponta; o frontend não transmite contexto.
+O cenário é um projeto educacional simulado para um público concreto. Um estudante pode abrir o chat quando tem dificuldade em organizar uma tarefa, preparar uma conversa ou comparar caminhos. A perspectiva de Medo deve reconhecer uma preocupação plausível e propor um próximo passo proporcional, sem presumir que a pessoa está com medo. O escopo exclui diagnóstico, terapia, decisão pelo usuário e ações externas. A meta observável é reconhecer o assunto, responder de forma pertinente e pedir esclarecimento quando faltar informação.
 
-## 1. Aprovar as fontes
+As perguntas abaixo são exemplos simulados de levantamento para o marco 1 (§6 do enunciado). Servem para definir o produto. A avaliação usa casos reservados separadamente.
 
-- Selecionar dados reais em português brasileiro, com licença ou consentimento compatível com uso acadêmico e redistribuição.
-- Confirmar cobertura de estudos/trabalho, relacionamentos e decisões/mudanças, além das seis emoções: Alegria, Raiva, Tristeza, Medo, Nojinho e Ansiedade.
-- Obter pares reais de mensagem e resposta para o LSTM. Dados de classificação, geração e avaliação podem vir de fontes distintas.
-- Registrar fonte, licença, autorização, método de coleta, revisão, anonimização e hash por arquivo e por registro.
-- Separar treino, validação e teste por conversa, pessoa ou fonte. Manter pelo menos 20 casos de teste reais, revisados e independentes.
-- Atualizar `emocoes/origem_dos_dados.json` e confirmar que `python validar_dados.py` termina sem erros.
+| Demanda | Perguntas do público |
+|---|---|
+| Organizar uma situação de estudos ou trabalho | 1. Tenho duas entregas na sexta. Como decido qual começar? <br>2. Travei na hora de apresentar meu seminário. Como me preparo para a próxima vez? <br>3. Meu estágio e meu curso marcaram atividades para o mesmo horário. Por onde começo? |
+| Preparar uma conversa | 4. Minha amiga parou de falar comigo depois de uma discussão. Como puxo assunto? <br>5. Como digo ao meu colega que preciso de mais espaço? <br>6. Meus amigos combinaram um passeio e eu fiquei de fora. O que posso perguntar? |
+| Comparar escolhas e mudanças | 7. Recebi uma proposta em outra cidade. O que devo considerar antes de aceitar? <br>8. Como escolho entre continuar no curso e tentar outra área? <br>9. Tenho duas opções que parecem boas. Como comparo o que posso perder em cada uma? |
+| Retomar o tema na mesma conversa | 10. Depois de falar do seminário, o estudante pergunta “E se eu travar de novo?”. A resposta deve retomar a apresentação ou pedir o detalhe que está faltando. |
 
-BRIGHTER, MAIA-DQE e Portuguese Emotion Recognition — Weak Supervision foram avaliados. As limitações de cobertura, idioma, resposta conversacional ou redistribuição estão registradas no manifesto e no README.
+## Critérios de avaliação e evidências da entrega
 
-## 2. Preparar os conjuntos
+| Critério do enunciado (§10) | Pontos | Evidência a apresentar |
+|---|---:|---|
+| Problema, contexto e requisitos | 5 | Público, situação de uso, três demandas, limites e dez perguntas reais ou simuladas. Explicitar a origem dessa caracterização. |
+| Dados e preparação | 5 | Versão dos dados, fontes, licença ou permissão, composição das partições, limpeza, privacidade e exemplos de entradas e respostas. |
+| Arquitetura e fundamentos de IA | 8 | Fluxo, algoritmo, alternativa considerada e motivo para a escolha. Apontar onde ocorre a decisão de responder ou pedir esclarecimento. |
+| Protótipo funcional e autoria técnica | 9 | Executar pela interface escolhida, demonstrar classificação e recuperação próprias, seguir com uma segunda pergunta e mostrar uma falha tratada. |
+| Testes, resultados e reflexão crítica | 6 | Tabela com 20+ perguntas, resultados medidos e três falhas observadas com causa, impacto e melhoria possível. |
+| Relatório técnico | 4 | PDF ou DOCX com seis páginas mínimas de conteúdo efetivo, referências, declaração do uso de IA e contribuições verificáveis. |
+| Apresentação e defesa | 3 | Demonstração ao vivo, participação dos integrantes e resposta a uma pergunta reformulada ou mudança de requisito. |
+| **Total** | **40** | A pontuação é atribuída pelo professor. |
 
-- Manter uma taxonomia comum nos seis classificadores: `estudos_trabalho`, `relacionamentos`, `decisoes_mudancas`, `saudacao`, `despedida` e `nao_entendi`.
-- Preencher `emocoes/<emocao>/dados_treino.json` e `dados_respostas.json` somente com entradas rastreáveis e aprovadas.
-- Garantir pelo menos dez padrões por intenção e cinco pares conversacionais por intenção como piso estrutural; definir suficiência com base na distribuição real.
-- Revisar rótulos e respostas com duas pessoas. Registrar divergências e decisões de anotação.
-- Remover duplicatas exatas e próximas entre as partições. Não usar paráfrases, ampliações ou respostas geradas como novas amostras.
-- Revisar os casos de teste para incluir entradas típicas, paráfrases reais, ambiguidades e mensagens fora de escopo.
+| Requisito (§4) | Verificação que pode ser repetida |
+|---|---|
+| R1. Conversação | Usar o terminal ou a API para enviar uma mensagem e continuar a conversa. O terminal é uma interface válida. A integração visual pode ser feita depois. |
+| R2. Domínio e conhecimento | Mostrar os exemplos rotulados nas três categorias de conteúdo e as respostas próprias de cada perspectiva. Explicar o que acontece em saudações, despedidas e mensagens fora do domínio. |
+| R3. IA própria | Abrir a rotina de treino e a de decisão. Seguir uma frase desde os atributos textuais até a intenção e a seleção da resposta. Cada integrante explica o que foi ajustado com dados e o que foi escrito como regra. |
+| R4. Fluxo completo | Demonstrar o caminho normal, uma ambiguidade e um pedido alheio ao domínio. Explicar a prioridade do encaminhamento humano e as limitações das regras que o acionam. |
+| R5. Validação | Reservar ao menos 20 perguntas distintas do treino. Cobrir casos típicos, reformulados, ambíguos e fora do escopo. Para cada entrada, registrar resposta ou comportamento esperado, saída efetiva e julgamento. Testes unitários complementam a tabela. |
+| R6. Análise | Calcular acertos divididos pelo total de casos com critério definido. Separar classificação, rota e pertinência da resposta. Apresentar matriz de confusão e taxa de fallback com seus denominadores. |
+| R7. Autoria e execução | Entregar código ou ZIP, instruções de instalação, treino, execução e avaliação, dados autorizados ou instruções para recriá-los, resultados e contribuições reais por integrante. |
 
-## 3. Fixar critérios e comparação
+## Desenho técnico e decisões
 
-- Definir metas antes do treino para macro-F1 por emoção, recall de `nao_entendi`, qualidade humana das respostas, taxa de fallback do LSTM e latência.
-- Comparar BoW + MLP e BoW + Multinomial Naive Bayes nos mesmos dados, classes e partições.
-- Registrar a alternativa descartada e a justificativa técnica dos seis classificadores independentes. A divisão por integrante, isoladamente, não justifica o desenho.
-- Documentar a apresentação de intenções divergentes entre emoções. A interface atual mostra as respostas independentes.
-- Calibrar o fallback só na validação; reservar o teste para a avaliação final.
+A arquitetura escolhida é híbrida. As regras tratam situações que pedem uma resposta previsível. Para as mensagens restantes, a classificação identifica o assunto e a recuperação procura uma resposta na base daquela perspectiva. A emoção determina **como o bot responde**. O rótulo de intenção indica **sobre o que a pessoa falou**. Na mesma situação de prova, o Medo pode preparar um plano caso algo dê errado, enquanto a Alegria pode chamar atenção para algo que o estudante já conseguiu fazer.
 
-## 4. Fechar contexto, segurança e qualidade
+~~~mermaid
+flowchart TD
+    A["Mensagem pelo terminal ou pela API"] --> B["Validar a entrada e verificar regras prioritárias"]
+    B -->|Encaminhamento| C["Resposta de encaminhamento"]
+    B -->|Mensagem comum| D["Consultar contexto da sessão e da emoção"]
+    D --> E["Interpretar a intenção com o classificador"]
+    E -->|Informação insuficiente| F["Pedir esclarecimento ou explicar o escopo"]
+    E -->|Intenção aceita| G["Buscar resposta da emoção por similaridade TF-IDF"]
+    G --> H["Resposta selecionada ou fallback"]
+    H --> I["Manter o contexto da conversa em SQLite"]
+~~~
 
-- Contexto: integrar `historicoChat` ao campo `contexto` no payload React. O backend já aceita até seis turnos e 2.400 caracteres; a mensagem aceita até 2.000 caracteres.
-- Contexto: reunir exemplos reais com histórico e resposta correspondente antes de treinar o LSTM para uso contextual.
-- Crise: avaliar os gatilhos lexicais com mensagens autorizadas e casos limítrofes; testar as rotas individual e agregada. A resposta fixa encaminha para SAMU 192, UPA/pronto-socorro, pessoa de confiança e CVV 188.
-- Gerador: avaliar coerência, adequação emocional, repetição, comprimento e fallback cadastrado. Medir a taxa de rejeição do filtro.
-- Limiar: medir falsos aceites e falsos fallbacks na validação, incluindo mensagens fora do escopo.
+- **Classificação.** Treinar um classificador por emoção sobre as mesmas categorias. O modelo usa evidências das palavras e de partes das palavras para decidir entre intenções. A equipe pode treinar e entregar cada perspectiva independentemente. O custo desse desenho é que classificadores treinados separadamente podem divergir sobre a mesma frase. Usar os mesmos casos de teste permite descobrir onde isso ocorre.
+- **Resposta.** Recuperar texto de uma base própria de exemplos e respostas usando TF-IDF e similaridade. Os pesos destacam termos informativos. A comparação entre vetores mede sobreposição de vocabulário e pode perder sinônimos. A alternativa anterior era um gerador LSTM. Com poucas respostas por emoção, seria difícil atribuir uma frase inadequada a um exemplo específico. Recuperar uma resposta identificável permite auditar sua origem e corrigir o conteúdo.
+- **Comparação.** Usar Naive Bayes como referência de classificação e comparar no mesmo teste reservado. Ajustar o limiar de aceitação na validação. Um acerto de intenção pode ainda produzir uma resposta vaga. Por isso a avaliação deve também examinar o texto devolvido.
+- **Memória.** Guardar localmente em SQLite o contexto necessário por sessão e emoção. Uma continuação curta, como “e se der errado?”, precisa de um assunto anterior para ganhar sentido. Uma mudança explícita de assunto deve prevalecer. A janela e a retenção realmente implementadas devem ser descritas no README. O histórico local deve ficar fora dos arquivos enviados ao professor.
 
-## 5. Treinar e avaliar as seis emoções
+Para demonstrar memória, usar duas sessões e a mesma pergunta curta. Na primeira, mencionar uma prova e perguntar “e depois?”. Na segunda, começar diretamente por “e depois?”. Registrar as duas saídas. Em seguida, retomar a primeira sessão após reiniciar o processo e testar uma mudança explícita para um conflito com um amigo. Quando duas emoções estiverem disponíveis, repetir a leitura de histórico para verificar o isolamento das respostas entre elas.
 
-Executar um ciclo independente para cada emoção, com a mesma semente e configuração:
+## Fontes, seleção e partições
 
-| Emoção | Treino | Avaliação |
+O §3 permite cenários e bases fictícios coerentes e documentados. O §6 permite perguntas simuladas, e o §10 pede declaração do apoio de IA generativa. A antiga exigência de usar exclusivamente falas reais era uma escolha registrada no projeto. A equipe pode elaborar exemplos, registrar a autoria ou o apoio de IA e revisar seu conteúdo. Só identificar um texto como entrevista, fala espontânea, material revisado ou avaliação humana quando houver registro desse trabalho.
+
+| Material | Como usar | O que permite verificar |
 |---|---|---|
-| Alegria | `python treinar.py alegria 200 --seed 42` | `python avaliar.py --emocao alegria` |
-| Raiva | `python treinar.py raiva 200 --seed 42` | `python avaliar.py --emocao raiva` |
-| Tristeza | `python treinar.py tristeza 200 --seed 42` | `python avaliar.py --emocao tristeza` |
-| Medo | `python treinar.py medo 200 --seed 42` | `python avaliar.py --emocao medo` |
-| Nojinho | `python treinar.py nojinho 200 --seed 42` | `python avaliar.py --emocao nojinho` |
-| Ansiedade | `python treinar.py ansiedade 200 --seed 42` | `python avaliar.py --emocao ansiedade` |
+| Frases e cenários elaborados para o projeto | Descrever situações fictícias em português, aplicar uma intenção e identificar origem e grupo de cenário. Variar a formulação para representar o público. | A equipe consegue explicar o rótulo escolhido. A cobertura de linguagem espontânea permanece uma questão a medir com dados independentes. |
+| Frases públicas do Tatoeba | O recorte contém 125 frases originais em português, com ID, URL, crédito por frase e licença CC BY 2.0 FR. As exportações e seus hashes estão no [catálogo de fontes](../dados/fontes.json). [Download e licenças](https://tatoeba.org/en/downloads) | A origem de cada frase é consultável. O Tatoeba fornece frases de exemplo e traduções. As anotações de intenção e as respostas pertencem ao projeto. |
+| Base de respostas por emoção | Associar exemplos de situação a uma resposta na voz da perspectiva. Incluir identificação da fonte, intenção e versão. Medo deve identificar uma preocupação concreta e uma reação proporcional. | É possível inspecionar qual resposta foi selecionada, revisar afirmações indevidas e alterar um exemplo sem reescrever todas as perspectivas. |
+| Teste e validação | Definir resultados esperados antes de rodar o sistema. Manter a mesma situação e suas variantes em uma única partição. Reservar casos próprios para ambiguidades, fora de escopo e continuação. | O limiar depende da validação. O teste reservado estima o desempenho da versão congelada no conjunto documentado. |
 
-Arquivar hashes dos dados, configuração, curvas, previsões, métricas dos dois classificadores, limiar, latência, taxa de filtro e avaliação humana. Registrar erros por intenção e pelo menos uma resposta inadequada por emoção. Manter o conjunto de teste congelado.
+## Da referência Medo à entrega dos seis integrantes
 
-## 6. Validar a aplicação
+1. **Preparar a referência.** Validar origem, licença, rótulos, duplicatas e separação dos dados. Treinar Medo, avaliar e preservar a configuração, identificadores dos casos e saídas obtidas. Registrar separadamente qual revisão humana ocorreu.
+2. **Repetir em cada perspectiva.** Cada responsável revisa sua base, treina a emoção, reproduz a avaliação e explica um caso que deu certo e um que precisa melhorar. Cada execução deve identificar a versão dos dados e do código. O [README](../README.md) indica o ponto de partida para a execução.
+3. **Reunir as evidências.** Comparar as perspectivas para uma mesma entrada, rever no mínimo três falhas efetivamente observadas, calcular as métricas e preencher as contribuições com nomes e referências a arquivos, testes ou commits. Conciliar o cabeçalho do checkpoint preenchido com a equipe de seis autorizada.
 
-- Instalar `requirements.txt` e registrar versões de Python, TensorFlow e Node.js.
-- Iniciar Flask com os modelos aprovados; testar `/api/emocoes`, rotas individual e agregada, entrada inválida, modelo ausente, falha isolada, fallback e encaminhamento de crise.
-- Iniciar o React contra a API; validar seis respostas, estados parciais e erros. Repetir o teste ponta a ponta após a integração de contexto.
-- Executar o build do frontend e confirmar que a inicialização do professor está documentada.
-- Incluir pesos reproduzíveis no pacote de entrega ou fornecer instruções reproduzíveis para gerá-los a partir das fontes aprovadas.
+Para a defesa, reservar uma pergunta de cada uma das três intenções, uma reformulação e uma ambígua ou fora do escopo. Esses são os cinco desafios A–E do checkpoint. Repetir um caso em tempo real e explicar a resposta. O professor sugere oito minutos, dos quais cinco para apresentação e demonstração e três para perguntas.
 
-Flask, Flask-CORS, TensorFlow e `front/node_modules` não estavam instalados na auditoria atual. Nenhum teste ponta a ponta foi concluído.
+O relatório final (§7) tem sete seções de conteúdo. Deve tratar do problema, requisitos e casos de uso, dados, arquitetura, implementação, experimentos e discussão final. Acrescentar fontes, contribuições, identificação da turma e dos integrantes. O mínimo de seis páginas exclui capa, sumário, referências, anexos, telas isoladas, listagens extensas e páginas em branco. A equipe pode usar a formatação sugerida de A4, Arial/Aptos 11–12, espaçamento 1,5 e margens de 2,5 cm.
 
-## 7. Completar a entrega acadêmica
+## Roteiro da defesa em oito minutos
 
-- **Demanda:** apresentar o problema validado, o público, dez perguntas de investigação e critérios observáveis de sucesso.
-- **Etapa 3:** incluir fluxograma, técnica principal, baseline, alternativa descartada e dez decisões ou perguntas do roteiro da disciplina.
-- **R5/R6:** apresentar os casos, saídas esperadas e obtidas, matriz de confusão, acurácia, precisão, recall, macro-F1, cobertura de fallback, latência e revisão humana. Descrever pelo menos três erros concretos.
-- **Equipe:** conciliar os nomes e atribuições divergentes no checkpoint; registrar seis integrantes e anexar a autorização do professor para a exceção ao limite padrão de quatro pessoas.
-- **Relatório e defesa:** produzir relatório com pelo menos seis páginas de conteúdo, contribuições individuais e apresentação com cenário típico, entrada inédita, fallback, crise, estado parcial, métricas e limitações.
-- **Privacidade:** revisar dados, metadados, pesos, interface e histórico Git antes da entrega. `base_conhecimento.json` permanece em commits antigos; a interface ainda contém fatos pessoais estáticos.
+| Tempo | O que mostrar à turma |
+|---|---|
+| 0:00–0:45 | Apresentar o público, uma situação cotidiana e o objetivo da perspectiva Medo. Explicar por que o tema da frase e a voz da resposta são decisões diferentes. |
+| 0:45–1:40 | Mostrar o diagrama no relatório. Usar uma linha do corpus para explicar treino, validação e teste. Mostrar o crédito se a frase veio do Tatoeba. |
+| 1:40–3:15 | Abrir `python chatbot.py --emocao medo --debug --sessao nova`. Enviar “Estou com receio da prova de amanhã.”, depois “E depois?”. Mostrar intenção, cenário e indicador de contexto. Abrir outra sessão e enviar só “E depois?” para comparar as saídas. |
+| 3:15–4:15 | Abrir a avaliação de Medo e comparar o classificador com o Naive Bayes nos mesmos casos. Ler uma linha reprovada, mostrar o que a pessoa recebeu e indicar a hipótese de correção. |
+| 4:15–5:00 | Mostrar como as perspectivas disponíveis responderiam à mesma situação e explicar uma limitação. Cada integrante aponta seu arquivo, teste ou decisão. Quem não falou na demonstração participa das perguntas. |
+| 5:00–8:00 | Receber a pergunta inédita do professor. Usar o modo de depuração para explicar o resultado. Se houver falha, identificar o componente a investigar e propor um exemplo novo para testar a correção. |
 
-## Marco de liberação
+O [relatório em PDF](relatorio-tecnico.pdf) reúne os dados do experimento selecionado. O [manuscrito](relatorio-implementacao.md) contém o texto editável. Depois de treinar e avaliar outra emoção, instale a dependência opcional com `python -m pip install reportlab` e execute, por exemplo, `python docs/gerar_relatorio.py --emocao alegria --saida docs/relatorio-alegria.pdf`. A configuração padrão produz o relatório de Medo.
 
-O treino começa após aprovação das fontes e validação dos conjuntos. A entrega final exige os seis ciclos de treino e avaliação, teste ponta a ponta, evidências acadêmicas, lista conciliada da equipe e autorização arquivada. Até a aprovação das fontes, os scripts bloqueiam treino, avaliação e carregamento de pesos.
+## Como conferir os materiais do professor
+
+- O [enunciado arquivado](referencias/enunciado-a3.docx) é idêntico ao DOCX de Downloads. As seções 3–4 estabelecem o escopo e R1–R7, as seções 6–9 detalham marcos e entregas e a seção 10 contém a rubrica.
+- A aula *Tecnologias possíveis e conceitos essenciais* tem 23 slides nas versões PDF e PPTX recebidas. Os slides 6–7 tratam de contexto e dados, 14–15 de arquitetura híbrida e fallback, 18–20 de validação e defesa. O slide 22 pede três intenções, duas frases por intenção, escolha da arquitetura, justificativa, exemplo de fallback e critério de teste. O marco 3 pede fluxo, justificativa, comparação com uma alternativa e critérios de fallback. O número dez refere-se às perguntas do público no marco 1.
+- O modelo de checkpoint de 11/11/2026 recebido em Downloads é um formulário em branco. A [cópia da equipe](referencias/checkpoint-equipe.docx) contém uma autoavaliação anterior de sete itens concluídos e três em andamento. A ficha é diagnóstica. Para o estado atual, conferir as evidências executáveis, os arquivos de avaliação e as contribuições registradas.

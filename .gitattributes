@@ -4,3 +4,4 @@ emocoes/*/*.json text eol=lf
 avaliacao/*.json text eol=lf
 avaliacao/resultados/*/*.json text eol=lf
 avaliacao/resultados/*/*.csv text eol=lf
+*.pdf binary
