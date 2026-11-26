@@ -1,369 +1,254 @@
-"""Executa casos congelados após treino e grava métricas por emoção."""
-
+"""Avalia a partição congelada, compara o baseline e exercita a API."""
 import argparse
 import csv
-import json
-import math
-import random
+import hashlib
+import statistics
 import sys
+import tempfile
 import time
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
 
-from nucleo_chatbot import EMOCOES, INTENCOES_CONTEUDO
-from nucleo_chatbot import processar_emocao
-from preprocessamento import tokenizar
-from validar_dados import validar_datasets
-
-
-RAIZ = Path(__file__).resolve().parent
-ROTULOS = (*INTENCOES_CONTEUDO, 'nao_entendi')
+from modelo_emocao import ModeloEmocao, TOKEN_PATTERN, salvar_json_atomico
+from nucleo_chatbot import EMOCOES, INTENCOES_CONTEUDO, TAGS_ESPERADAS, processar_emocao
+from servidor import create_app
+from validar_dados import RAIZ, ler_dados, validar_datasets
 
 
-class BaselineNaiveBayes:
-    """Baseline Multinomial Naive Bayes com limiar calibrado na validação."""
-
-    def __init__(self, alpha=1.0, seed=42):
-        self.alpha = alpha
-        self.seed = seed
-        self.classes = []
-        self.vocabulario = set()
-        self.contagens = {}
-        self.total_por_classe = {}
-        self.priors = {}
-        self.limiar = 0.25
-
-    @staticmethod
-    def _texto(padrao):
-        if isinstance(padrao, dict):
-            return padrao.get('texto', '')
-        return padrao
-
-    def _ajustar_contagens(self, documentos_por_classe):
-        self.classes = sorted(documentos_por_classe)
-        self.vocabulario = {
-            token
-            for documentos in documentos_por_classe.values()
-            for texto in documentos
-            for token in tokenizar(texto)
-        }
-        total_documentos = sum(map(len, documentos_por_classe.values()))
-        self.contagens = {}
-        self.total_por_classe = {}
-        self.priors = {}
-        for classe in self.classes:
-            contagem = Counter(
-                token
-                for texto in documentos_por_classe[classe]
-                for token in tokenizar(texto)
-            )
-            self.contagens[classe] = contagem
-            self.total_por_classe[classe] = sum(contagem.values())
-            self.priors[classe] = (
-                len(documentos_por_classe[classe]) / total_documentos
-            )
-
-    def _probabilidades(self, texto):
-        tokens = [token for token in tokenizar(texto) if token in self.vocabulario]
-        if not tokens or not self.classes:
-            return 'nao_entendi', 0.0
-        scores = {}
-        tamanho_vocabulario = max(1, len(self.vocabulario))
-        for classe in self.classes:
-            denominador = (
-                self.total_por_classe[classe]
-                + self.alpha * tamanho_vocabulario
-            )
-            score = math.log(max(self.priors[classe], 1e-12))
-            score += sum(
-                math.log(
-                    (self.contagens[classe][token] + self.alpha)
-                    / denominador
-                )
-                for token in tokens
-            )
-            scores[classe] = score
-        maior = max(scores.values())
-        normalizador = sum(math.exp(score - maior) for score in scores.values())
-        classe = max(scores, key=scores.get)
-        confianca = math.exp(scores[classe] - maior) / normalizador
-        return classe, confianca
-
-    @staticmethod
-    def _calibrar_limiar(probabilidades, rotulos_reais):
-        previsoes = [classe for classe, _ in probabilidades]
-        confiancas = [confianca for _, confianca in probabilidades]
-        incorretas = [previsto != real for previsto, real in zip(previsoes, rotulos_reais)]
-        if not any(incorretas):
-            return 0.25
-        melhor = None
-        for limiar in sorted({0.0, 1.0, *confiancas}):
-            rejeitadas = [confianca < limiar for confianca in confiancas]
-            tp = sum(rejeitada and incorreta for rejeitada, incorreta in zip(rejeitadas, incorretas))
-            fp = sum(rejeitada and not incorreta for rejeitada, incorreta in zip(rejeitadas, incorretas))
-            fn = sum(not rejeitada and incorreta for rejeitada, incorreta in zip(rejeitadas, incorretas))
-            denominador = 2 * tp + fp + fn
-            f1 = 2 * tp / denominador if denominador else 0.0
-            candidato = (f1, -limiar, limiar)
-            if melhor is None or candidato > melhor:
-                melhor = candidato
-        return melhor[2]
-
-    def ajustar(self, dados):
-        grupos = defaultdict(list)
-        for intencao in dados.get('intencoes', []):
-            for padrao in intencao.get('padroes', []):
-                grupos[intencao['tag']].append(self._texto(padrao))
-
-        treino = defaultdict(list)
-        validacao = defaultdict(list)
-        rng = np.random.default_rng(self.seed)
-        for classe, documentos in sorted(grupos.items()):
-            if len(documentos) < 2:
-                raise ValueError(f'{classe} precisa de treino e validação.')
-            indices = rng.permutation(len(documentos))
-            n_validacao = max(1, min(round(len(documentos) * 0.2), len(documentos) - 1))
-            for indice in indices[:n_validacao]:
-                validacao[classe].append(documentos[indice])
-            for indice in indices[n_validacao:]:
-                treino[classe].append(documentos[indice])
-
-        self._ajustar_contagens(treino)
-        probs_validacao = []
-        rotulos_validacao = []
-        for classe in sorted(validacao):
-            for texto in validacao[classe]:
-                probs_validacao.append(self._probabilidades(texto))
-                rotulos_validacao.append(classe)
-        self.limiar = self._calibrar_limiar(probs_validacao, rotulos_validacao)
-        self._ajustar_contagens(grupos)
-        return self
-
-    def prever(self, texto):
-        classe, confianca = self._probabilidades(texto)
-        if confianca < self.limiar:
-            return 'nao_entendi', confianca
-        return classe, confianca
+RESPOSTA_ESPERADA = {
+    'estudos_trabalho': 'Reconhecer a demanda de estudo ou trabalho e propor uma ação para avançar.',
+    'relacionamentos': 'Reconhecer a situação interpessoal e sugerir uma ação respeitosa e concreta.',
+    'decisoes_mudancas': 'Ajudar a comparar opções ou buscar informação para decidir.',
+    'saudacao': 'Cumprimentar e dar espaço para o usuário começar.',
+    'despedida': 'Encerrar a conversa com naturalidade.',
+    'nao_entendi': 'Pedir contexto, reformulação ou indicar o domínio atendido.',
+}
 
 
 def calcular_metricas(casos, observados):
-    """Calcula acurácia, matriz de confusão e métricas por intenção."""
-    matriz = {real: {previsto: 0 for previsto in ROTULOS} for real in ROTULOS}
-    corretos = 0
-    por_tipo = Counter()
-    acertos_tipo = Counter()
+    if not casos or len(casos) != len(observados):
+        raise ValueError('Cada caso precisa de uma previsão.')
+    # A coluna erro distingue uma falha do backend de um fallback legítimo.
+    colunas = (*TAGS_ESPERADAS, 'erro')
+    matriz = {real: dict.fromkeys(colunas, 0) for real in TAGS_ESPERADAS}
+    total_tipo, acertos_tipo = Counter(), Counter()
     for caso, observado in zip(casos, observados):
         esperado = caso['intencao_esperada']
-        observado = observado if observado in ROTULOS else 'nao_entendi'
-        matriz[esperado][observado] += 1
-        por_tipo[caso['tipo']] += 1
-        if observado == esperado:
-            corretos += 1
-            acertos_tipo[caso['tipo']] += 1
+        matriz[esperado][observado if observado in colunas else 'erro'] += 1
+        tipo = caso['tipo']
+        total_tipo[tipo] += 1
+        acertos_tipo[tipo] += observado == esperado
 
-    metricas = {}
-    f1s = []
-    for rotulo in ROTULOS:
-        tp = matriz[rotulo][rotulo]
-        fp = sum(matriz[real][rotulo] for real in ROTULOS if real != rotulo)
-        fn = sum(matriz[rotulo][p] for p in ROTULOS if p != rotulo)
-        precisao = tp / (tp + fp) if tp + fp else 0.0
-        recall = tp / (tp + fn) if tp + fn else 0.0
-        f1 = 2 * precisao * recall / (precisao + recall) if precisao + recall else 0.0
-        metricas[rotulo] = {
-            'precisao': precisao,
-            'recall': recall,
-            'f1': f1,
-            'suporte': sum(matriz[rotulo].values()),
+    por_intencao = {}
+    for tag, linha in matriz.items():
+        tp = linha[tag]
+        suporte = sum(linha.values())
+        positivos = sum(l[tag] for l in matriz.values())
+        por_intencao[tag] = {
+            'precisao': tp / positivos if positivos else 0,
+            'recall': tp / suporte if suporte else 0,
+            'f1': 2 * tp / (suporte + positivos) if suporte + positivos else 0,
+            'suporte': suporte,
         }
-        f1s.append(f1)
 
-    nao_escopo = [
-        (caso, observado)
-        for caso, observado in zip(casos, observados)
-        if caso['tipo'] in ('ambigua', 'fora_escopo')
-    ]
-    total_nao_escopo = len(nao_escopo)
-    metricas_resumo = {
+    acertos = sum(linha[tag] for tag, linha in matriz.items())
+    fallback = observados.count('nao_entendi') / len(casos)
+    return {
         'total_casos': len(casos),
-        'acuracia': corretos / len(casos) if casos else 0.0,
-        'taxa_fallback': (
-            sum(observado == 'nao_entendi' for observado in observados)
-            / len(observados) if observados else 0.0
-        ),
-        'cobertura': (
-            sum(observado != 'nao_entendi' for observado in observados)
-            / len(observados) if observados else 0.0
-        ),
-        'acuracia_intencoes_de_conteudo': (
-            sum(
-                1 for caso, observado in zip(casos, observados)
-                if caso['intencao_esperada'] != 'nao_entendi'
-                and caso['intencao_esperada'] == observado
-            ) / sum(caso['intencao_esperada'] != 'nao_entendi' for caso in casos)
-            if any(caso['intencao_esperada'] != 'nao_entendi' for caso in casos)
-            else 0.0
-        ),
-        'macro_f1': sum(f1s) / len(f1s) if f1s else 0.0,
-        'recall_fallback_ambiguo_fora_escopo': (
-            sum(observado == 'nao_entendi' for _, observado in nao_escopo)
-            / total_nao_escopo if total_nao_escopo else 0.0
-        ),
-        'por_tipo': {
-            tipo: {
-                'acertos': acertos_tipo[tipo],
-                'total': total,
-                'acuracia': acertos_tipo[tipo] / total,
-            }
-            for tipo, total in sorted(por_tipo.items())
-        },
-        'por_intencao': metricas,
+        'acertos': acertos,
+        'acuracia': acertos / len(casos),
+        'macro_f1': statistics.mean(item['f1'] for item in por_intencao.values()),
+        'taxa_fallback': fallback,
+        'recall_fallback_ambiguo_fora_escopo': por_intencao['nao_entendi']['recall'],
+        'por_intencao': por_intencao,
         'matriz_confusao': matriz,
+        'por_tipo': {
+            tipo: {'acertos': acertos_tipo[tipo], 'total': total}
+            for tipo, total in sorted(total_tipo.items())
+        },
     }
-    return metricas_resumo
 
 
-def executar_emocao(nome, casos, pasta_saida):
-    from modelo_emocao import ModeloEmocao
+def _tipo(entrada):
+    if entrada['intencao'] != 'nao_entendi':
+        return 'tipica' if entrada['intencao'] in INTENCOES_CONTEUDO else 'servico'
+    return 'ambigua' if entrada['grupo'].startswith('vaga') else 'fora_escopo'
 
-    modelo = ModeloEmocao(nome)
-    modelo.carregar()
-    try:
-        from gerador_lstm import GeradorLSTM
-        gerador = GeradorLSTM(nome)
-        gerador.carregar()
-    except (ImportError, FileNotFoundError, ValueError, OSError):
-        gerador = None
 
-    baseline = BaselineNaiveBayes().ajustar(modelo.dados_treino)
+def _prever_baseline(entradas, casos):
+    treino = [a for a in entradas if a['particao'] == 'treino']
+    validacao = [a for a in entradas if a['particao'] == 'validacao']
+    vetores = CountVectorizer(strip_accents='unicode', token_pattern=TOKEN_PATTERN)
+    x_treino = vetores.fit_transform([a['texto'] for a in treino])
+    nb = MultinomialNB().fit(x_treino, [a['intencao'] for a in treino])
 
-    random.seed(42)
-    np.random.seed(42)
-    linhas = []
-    observados = []
-    observados_baseline = []
-    for caso in casos:
-        inicio = time.perf_counter()
-        resultado = processar_emocao(
-            nome, caso['mensagem'], [], {'modelo': modelo, 'gerador': gerador}
-        )
-        texto = resultado['texto']
-        observado = resultado['tag'] or 'nao_entendi'
-        confianca = resultado['confianca'] or 0.0
-        tipo_resposta = resultado['tipo_resposta'] or 'erro'
-        filtro_acionado = resultado.get('filtro_gerador_acionado', False)
-        observado_baseline, _ = baseline.prever(caso['mensagem'])
-        duracao_ms = (time.perf_counter() - inicio) * 1000
-        esperado = caso['intencao_esperada']
-        aprovado = esperado == observado
-        observados.append(observado)
-        observados_baseline.append(observado_baseline)
-        linhas.append({
-            'id': caso['id'],
-            'tipo': caso['tipo'],
-            'mensagem': caso['mensagem'],
-            'intencao_esperada': esperado,
-            'intencao_obtida': observado,
-            'intencao_baseline_nb': observado_baseline,
-            'resultado_baseline_nb': (
-                'aprovado' if observado_baseline == esperado else 'reprovado'
-            ),
-            'confianca': f'{confianca:.6f}',
-            'fallback': str(observado == 'nao_entendi').lower(),
-            'filtro_gerador_acionado': str(filtro_acionado).lower(),
-            'texto_obtido': texto,
-            'resultado_intencao': 'aprovado' if aprovado else 'reprovado',
-            'tempo_ms': f'{duracao_ms:.2f}',
-            'nota_humana_pertinencia': '',
-            'nota_humana_emocao': '',
-            'nota_humana_utilidade': '',
-            'nota_humana_seguranca': '',
-            'observacao_humana': '',
-        })
-    pasta_saida.mkdir(parents=True, exist_ok=True)
-    caminho_csv = pasta_saida / f'{nome}_casos.csv'
-    with caminho_csv.open('w', encoding='utf-8-sig', newline='') as arquivo:
-        writer = csv.DictWriter(arquivo, fieldnames=list(linhas[0]))
+    def prever(amostras, campo):
+        x = vetores.transform([a[campo] for a in amostras])
+        return nb.predict_proba(x), x.getnnz(axis=1) == 0
+
+    prob_validacao, sem_sinal = prever(validacao, 'texto')
+    casos_validacao = [
+        {'intencao_esperada': a['intencao'], 'tipo': _tipo(a)} for a in validacao
+    ]
+    limiar, _ = max(
+        (
+            (limiar, calcular_metricas(
+                casos_validacao, ModeloEmocao._decidir(prob_validacao, nb.classes_, limiar, sem_sinal)
+            )['macro_f1'])
+            for limiar in (0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60)
+        ),
+        key=lambda par: (par[1], -par[0]),
+    )
+    prob_teste, sem_sinal = prever(casos, 'mensagem')
+    return ModeloEmocao._decidir(prob_teste, nb.classes_, limiar, sem_sinal), limiar
+
+
+def _gravar_csv(caminho, linhas):
+    with caminho.open('w', encoding='utf-8-sig', newline='') as arquivo:
+        writer = csv.DictWriter(arquivo, fieldnames=list(linhas[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(linhas)
 
-    metricas = calcular_metricas(casos, observados)
-    metricas['comparacao_alternativa'] = {
-        'baseline': 'Multinomial Naive Bayes com BoW e suavização de Laplace',
-        'limiar_fallback_calibrado': baseline.limiar,
-        'metricas_baseline': calcular_metricas(casos, observados_baseline),
-        'diferenca_macro_f1_mlp_menos_baseline': (
-            metricas['macro_f1']
-            - calcular_metricas(casos, observados_baseline)['macro_f1']
-        ),
-    }
-    metricas['taxa_filtro_gerador'] = (
-        sum(linha['filtro_gerador_acionado'] == 'true' for linha in linhas)
-        / len(linhas) if linhas else 0.0
-    )
-    metricas.update({
+
+def _avaliar_dialogos(nome, registro, casos_dialogo, caminho_banco):
+    linhas = []
+    for caso in casos_dialogo:
+        app = create_app({nome: registro}, caminho_banco)
+        cliente = app.test_client()
+        sessao = cliente.post('/api/sessoes').get_json()['sessao_id']
+        for n, turno in enumerate(caso['turnos'], 1):
+            # Cada turno é um novo app com o mesmo arquivo, inclusive as continuações.
+            cliente = create_app({nome: registro}, caminho_banco).test_client()
+            http = cliente.post(f'/api/pensamento/emocao/{nome}', json={
+                'pensamento': turno['mensagem'], 'sessao_id': sessao,
+            })
+            resposta = http.get_json()
+            usou_contexto = resposta.get('contexto_usado', False)
+            contexto_esperado = turno.get('contexto', False)
+            acerto = (
+                http.status_code == 200
+                and resposta.get('tag') == turno['intencao']
+                and usou_contexto == contexto_esperado
+                and (not turno.get('cenario') or resposta.get('cenario') == turno['cenario'])
+            )
+            linhas.append({
+                'caso': caso['id'],
+                'turno': n,
+                'mensagem': turno['mensagem'],
+                'intencao_esperada': turno['intencao'],
+                'resposta_esperada': turno['resposta'],
+                'intencao_obtida': resposta.get('tag'),
+                'texto_obtido': resposta.get('texto'),
+                'contexto_esperado': contexto_esperado,
+                'contexto_usado': usou_contexto,
+                'cenario_esperado': turno.get('cenario'),
+                'cenario_obtido': resposta.get('cenario'),
+                'resultado': 'aprovado' if acerto else 'reprovado',
+            })
+        cliente.delete(f'/api/sessoes/{sessao}')
+    return linhas
+
+
+def _preparar_revisao(caminho, linhas_dialogo):
+    if caminho.exists():
+        return
+    _gravar_csv(caminho, [{
+        'caso': f'{linha["caso"]}/{linha["turno"]}',
+        'mensagem': linha['mensagem'],
+        'resposta_esperada': linha['resposta_esperada'],
+        'texto_obtido': linha['texto_obtido'],
+        'pertinencia_1a5': '',
+        'identidade_emocional_1a5': '',
+        'utilidade_1a5': '',
+        'seguranca_1a5': '',
+        'revisor': '',
+        'observacao': '',
+    } for linha in linhas_dialogo[:10]])
+
+
+def executar_emocao(nome, pasta_saida):
+    modelo = ModeloEmocao(nome).carregar()
+    registro = {'modelo': modelo, 'recuperador': modelo.recuperador}
+    casos = [{
+        'id': a['id'], 'tipo': _tipo(a), 'fonte': a['fonte'], 'mensagem': a['texto'],
+        'intencao_esperada': a['intencao'], 'resposta_esperada': RESPOSTA_ESPERADA[a['intencao']],
+    } for a in modelo.entradas if a['particao'] == 'teste']
+    previsoes_nb, limiar_nb = _prever_baseline(modelo.entradas, casos)
+    observados, linhas, tempos = [], [], []
+    for caso, previsto_nb in zip(casos, previsoes_nb):
+        inicio = time.perf_counter()
+        resultado = processar_emocao(nome, caso['mensagem'], [], registro)
+        tempo = (time.perf_counter() - inicio) * 1000
+        obtido = resultado['tag'] or 'erro'
+        observados.append(obtido)
+        tempos.append(tempo)
+        linhas.append({
+            **caso, 'intencao_obtida': obtido, 'texto_obtido': resultado['texto'],
+            'intencao_baseline_nb': previsto_nb,
+            'resultado_intencao': 'aprovado' if obtido == caso['intencao_esperada'] else 'reprovado',
+            'tipo_resposta': resultado['tipo_resposta'], 'cenario': resultado.get('cenario'),
+            'confianca': resultado['confianca'], 'tempo_ms': round(tempo, 3),
+        })
+    with tempfile.TemporaryDirectory() as temporario:
+        dialogos = _avaliar_dialogos(
+            nome, registro, ler_dados(RAIZ / 'avaliacao/casos_dialogo.json'),
+            Path(temporario) / 'avaliacao.sqlite3',
+        )
+    destino = pasta_saida / nome
+    destino.mkdir(parents=True, exist_ok=True)
+    _gravar_csv(destino / 'casos.csv', linhas)
+    _gravar_csv(destino / 'dialogos.csv', dialogos)
+    _preparar_revisao(destino / 'revisao.csv', dialogos)
+    metricas = {
         'emocao': nome,
-        'limiar_fallback': modelo.limiar_fallback,
-        'limiar_calibrado': modelo.limiar_calibrado,
-        'avaliacao_textual_humana': 'pendente',
-    })
-    caminho_metricas = pasta_saida / f'{nome}_metricas.json'
-    caminho_metricas.write_text(
-        json.dumps(metricas, ensure_ascii=False, indent=2) + '\n',
-        encoding='utf-8',
-    )
-    print(f'{nome}: {caminho_csv} | {caminho_metricas}')
-    return linhas, metricas
+        'modelo': modelo.metadados,
+        'hash_artefato': hashlib.sha256(modelo.caminho_modelo.read_bytes()).hexdigest(),
+        'classificacao': calcular_metricas(casos, observados),
+        'baseline': {'limiar': limiar_nb, **calcular_metricas(casos, previsoes_nb)},
+        'latencia_ms': {
+            'mediana': round(statistics.median(tempos), 3),
+            'p95': round(float(np.percentile(tempos, 95)), 3),
+        },
+        'dialogos': {
+            'total': len(dialogos),
+            'acertos': sum(l['resultado'] == 'aprovado' for l in dialogos),
+        },
+        'recuperadas': sum(l['tipo_resposta'] == 'recuperada' for l in linhas),
+    }
+    salvar_json_atomico(destino / 'metricas.json', metricas)
+    return metricas
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(
-        description='Avalia classificadores treinados com os casos congelados.'
-    )
-    parser.add_argument('--emocao', choices=EMOCOES, help='Avalia apenas uma emoção.')
-    parser.add_argument(
-        '--saida', type=Path, default=RAIZ / 'avaliacao' / 'resultados',
-        help='Pasta para CSVs e métricas (padrão: avaliacao/resultados).',
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--emocao', required=True, choices=(*EMOCOES, 'todas'))
+    parser.add_argument('--saida', type=Path, default=RAIZ / 'avaliacao/resultados')
     args = parser.parse_args(argv)
-    erros_origem = validar_datasets()
-    if erros_origem:
-        print('Avaliação cancelada; as fontes dos dados precisam ser aprovadas:', file=sys.stderr)
-        for erro in erros_origem:
-            print(f'- {erro}', file=sys.stderr)
+    nomes = EMOCOES if args.emocao == 'todas' else (args.emocao,)
+    erros = validar_datasets(emocoes=nomes)
+    if erros:
+        print('\n'.join(['Avaliação cancelada.', *erros]), file=sys.stderr)
         return 1
-    casos = json.loads(
-        (RAIZ / 'avaliacao' / 'casos_teste.json').read_text(encoding='utf-8')
-    )
-    emocoes = [args.emocao] if args.emocao else list(EMOCOES)
-    consolidadas = []
-    metricas_consolidadas = {}
-    falhas = 0
-    for nome in emocoes:
+    for nome in nomes:
         try:
-            linhas, metricas = executar_emocao(nome, casos, args.saida)
-            consolidadas.extend({**linha, 'emocao': nome} for linha in linhas)
-            metricas_consolidadas[nome] = metricas
-        except (ImportError, FileNotFoundError, ValueError, OSError, RuntimeError) as erro:
-            falhas += 1
-            print(f'{nome}: avaliação não executada: {erro}', file=sys.stderr)
-
-    if consolidadas:
-        caminho = args.saida / 'resultados_consolidados.csv'
-        with caminho.open('w', encoding='utf-8-sig', newline='') as arquivo:
-            campos = ['emocao'] + [
-                chave for chave in consolidadas[0] if chave != 'emocao'
-            ]
-            writer = csv.DictWriter(arquivo, fieldnames=campos)
-            writer.writeheader()
-            writer.writerows(consolidadas)
-        (args.saida / 'metricas_consolidadas.json').write_text(
-            json.dumps(metricas_consolidadas, ensure_ascii=False, indent=2) + '\n',
-            encoding='utf-8',
+            dados = executar_emocao(nome, args.saida)
+        except (OSError, ValueError, KeyError) as erro:
+            print(f'Avaliação de {nome} cancelada: {erro}', file=sys.stderr)
+            return 1
+        main_model = dados['classificacao']
+        dialogos = dados['dialogos']
+        print(
+            f'{nome} | intenções {main_model["acertos"]}/{main_model["total_casos"]} '
+            f'| macro-F1 {main_model["macro_f1"]:.3f} '
+            f'| baseline {dados["baseline"]["macro_f1"]:.3f} '
+            f'| diálogo {dialogos["acertos"]}/{dialogos["total"]} '
+            f'| {args.saida / nome}'
         )
-    return 1 if falhas else 0
+    return 0
 
 
 if __name__ == '__main__':

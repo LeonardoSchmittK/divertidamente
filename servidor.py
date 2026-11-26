@@ -11,90 +11,117 @@ from pathlib import Path
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+from werkzeug.exceptions import RequestEntityTooLarge
 
+from memoria_conversa import (
+    ErroMemoria,
+    MemoriaConversa,
+    SessaoInexistente,
+    validar_sessao_id,
+)
 from nucleo_chatbot import (
     EMOCOES,
     ErroEntrada,
     estado_emocoes,
     instante_utc,
     detectar_mensagem_de_crise,
+    normalizar_contexto,
     processar_emocao,
     resposta_de_encaminhamento,
     validar_pensamento,
 )
-from validar_dados import validar_datasets
 
-
-if sys.platform == 'win32':
-    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
 
 RAIZ_PROJETO = Path(__file__).resolve().parent
-modelos = {}
-geradores = {}
+registros_carregados = {}
 
 
-def carregar_modelos_disponiveis():
-    """Carrega cada classificador e gerador sem interromper as outras emoções."""
-    modelos.clear()
-    geradores.clear()
-    erros_origem = validar_datasets()
-    if erros_origem:
-        logging.error(
-            'Modelos não serão carregados enquanto a origem dos dados não '
-            'estiver aprovada: %s',
-            '; '.join(erros_origem),
-        )
-        return
-
-    from gerador_lstm import GeradorLSTM
+def carregar_modelos_disponiveis(nomes=EMOCOES):
+    """Carrega cada emoção treinada, preservando as demais em caso de falha."""
     from modelo_emocao import ModeloEmocao
 
-    for nome in EMOCOES:
+    registros_carregados.clear()
+    for nome in nomes:
         try:
-            modelo = ModeloEmocao(nome)
-            modelo.carregar()
-            modelos[nome] = modelo
-            logging.info('Classificador %s carregado.', nome)
-        except Exception as erro:  # noqa: BLE001 - falha isolada por emoção
-            logging.warning('Classificador %s indisponível: %s', nome, erro)
-
-        try:
-            gerador = GeradorLSTM(nome, pasta_raiz=RAIZ_PROJETO)
-            gerador.carregar()
-            geradores[nome] = gerador
-            logging.info('Gerador %s carregado.', nome)
-        except Exception as erro:  # noqa: BLE001 - pode usar resposta cadastrada
-            logging.warning('Gerador %s indisponível: %s', nome, erro)
+            modelo = ModeloEmocao(nome).carregar()
+        except (OSError, ValueError, TypeError, KeyError) as erro:
+            logging.warning('Emoção %s indisponível (%s). Rode python treinar.py %s.',
+                            nome, type(erro).__name__, nome)
+            continue
+        registros_carregados[nome] = {'modelo': modelo, 'recuperador': modelo.recuperador}
+        logging.info('Emoção %s carregada.', nome)
+    return registros_carregados
 
 
-def _registros_atuais():
-    return {
-        nome: {
-            'modelo': modelos.get(nome),
-            'gerador': geradores.get(nome),
-        }
-        for nome in EMOCOES
-    }
-
-
-def create_app(registros=None):
-    """Cria a API; ``registros`` permite testar rotas sem carregar pesos."""
+def create_app(registros=None, caminho_memoria=None):
+    """Cria a API com registros e arquivo de memória configuráveis."""
     app = Flask(__name__)
-    CORS(app)
+    app.config['MAX_CONTENT_LENGTH'] = 65536
+    CORS(app, origins=[r'http://(?:localhost|127\.0\.0\.1)(?::\d+)?'])
+    memoria = MemoriaConversa(
+        caminho_memoria or os.environ.get('DIVERTIA_MEMORIA_DB')
+        or RAIZ_PROJETO / 'var' / 'memoria.sqlite3'
+    )
 
     def obter_registros():
-        return registros if registros is not None else _registros_atuais()
+        return registros if registros is not None else registros_carregados
 
     @app.get('/api/emocoes')
     def listar_emocoes():
         return jsonify(estado_emocoes(obter_registros()))
 
+    @app.errorhandler(ErroEntrada)
+    def entrada_invalida(erro):
+        return jsonify({'error': str(erro)}), 400
+
+    @app.errorhandler(RequestEntityTooLarge)
+    def corpo_excedido(_erro):
+        return jsonify({'error': 'O corpo da requisição excede 64 KiB.'}), 413
+
+    @app.errorhandler(SessaoInexistente)
+    def sessao_inexistente(_erro):
+        return jsonify({'error': 'Sessão de conversa inexistente.'}), 404
+
+    @app.errorhandler(ErroMemoria)
+    def memoria_indisponivel(erro):
+        app.logger.error('Memória indisponível (%s).', type(erro.__cause__).__name__)
+        return jsonify({'error': str(erro)}), 503
+
     def ler_entrada():
-        try:
-            return validar_pensamento(request.get_json(silent=True)), None
-        except ErroEntrada as erro:
-            return None, (jsonify({'error': str(erro)}), 400)
+        dados = request.get_json(silent=True)
+        pensamento, contexto = validar_pensamento(dados)
+        return pensamento, contexto, dados.get('sessao_id')
+
+    def ler_sessao(sessao_id):
+        if sessao_id is None:
+            return None, {}
+        sessao_id = validar_sessao_id(sessao_id)
+        return sessao_id, memoria.ler_contextos(sessao_id)
+
+    def memorizar(sessao_id, pensamento, respostas):
+        if sessao_id is not None:
+            memoria.registrar(sessao_id, pensamento, {
+                nome: resultado['texto']
+                for nome, resultado in respostas.items()
+                if resultado['status'] == 'pronto' and resultado['texto']
+            })
+
+    def responder(dados, sessao_id=None, status=200):
+        if sessao_id is not None:
+            dados['sessao_id'] = sessao_id
+        resposta = jsonify(dados)
+        if sessao_id is not None:
+            resposta.headers['Cache-Control'] = 'no-store'
+        return resposta, status
+
+    @app.post('/api/sessoes')
+    def criar_sessao():
+        return responder({}, memoria.criar_sessao(), status=201)
+
+    @app.delete('/api/sessoes/<sessao_id>')
+    def apagar_sessao(sessao_id):
+        memoria.apagar_sessao(validar_sessao_id(sessao_id))
+        return '', 204
 
     @app.post('/api/pensamento/emocao/<nome>')
     def processar_emocao_individual(nome):
@@ -102,28 +129,25 @@ def create_app(registros=None):
         if nome not in EMOCOES:
             return jsonify({'error': f"Emoção '{nome}' inválida."}), 404
 
-        entrada, erro = ler_entrada()
-        if erro:
-            return erro
-        pensamento, contexto = entrada
+        pensamento, contexto, sessao_id = ler_entrada()
         if detectar_mensagem_de_crise(pensamento):
             return jsonify(resposta_de_encaminhamento(nome))
+        sessao_id, anteriores = ler_sessao(sessao_id)
         resultado = processar_emocao(
-            nome, pensamento, contexto, obter_registros().get(nome)
+            nome, pensamento, normalizar_contexto(anteriores.get(nome, []) + contexto),
+            obter_registros().get(nome),
         )
         if resultado['status'] == 'nao_treinado':
-            return jsonify(resultado), 503
+            return responder(resultado, sessao_id, status=503)
         if resultado['status'] == 'erro':
             logging.error('Falha durante a resposta de %s.', nome)
-            return jsonify(resultado), 500
-        return jsonify(resultado)
+            return responder(resultado, sessao_id, status=500)
+        memorizar(sessao_id, pensamento, {nome: resultado})
+        return responder(resultado, sessao_id)
 
     @app.post('/api/pensamento')
     def processar_pensamento():
-        entrada, erro = ler_entrada()
-        if erro:
-            return erro
-        pensamento, contexto = entrada
+        pensamento, contexto, sessao_id = ler_entrada()
         if detectar_mensagem_de_crise(pensamento):
             return jsonify({
                 'pensamento': pensamento,
@@ -133,20 +157,23 @@ def create_app(registros=None):
                     nome: resposta_de_encaminhamento(nome) for nome in EMOCOES
                 },
             })
+        sessao_id, anteriores = ler_sessao(sessao_id)
         disponiveis = obter_registros()
         respostas = {
             nome: processar_emocao(
-                nome, pensamento, contexto, disponiveis.get(nome)
+                nome, pensamento, normalizar_contexto(anteriores.get(nome, []) + contexto),
+                disponiveis.get(nome),
             )
             for nome in EMOCOES
         }
+        memorizar(sessao_id, pensamento, respostas)
         parcial = any(item['status'] != 'pronto' for item in respostas.values())
-        return jsonify({
+        return responder({
             'pensamento': pensamento,
             'timestamp': instante_utc(),
             'status': 'parcial' if parcial else 'pronto',
             'respostas': respostas,
-        })
+        }, sessao_id)
 
     return app
 
@@ -155,6 +182,8 @@ app = create_app()
 
 
 if __name__ == '__main__':
+    if sys.platform == 'win32':
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     logging.basicConfig(level=logging.INFO, format='%(levelname)s %(message)s')
     carregar_modelos_disponiveis()
     print('\nServidor DivertIA em http://127.0.0.1:5000\n')

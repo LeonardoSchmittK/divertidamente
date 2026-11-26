@@ -6,7 +6,11 @@ echo ============================================================
 echo.
 
 echo [1/2] Iniciando servidor Python...
-start "DivertIA - Backend" /D "%~dp0" cmd /k python servidor.py
+if exist "%~dp0.venv\Scripts\python.exe" (
+    start "DivertIA - Backend" /D "%~dp0" cmd /k .venv\Scripts\python.exe servidor.py
+) else (
+    start "DivertIA - Backend" /D "%~dp0" cmd /k python servidor.py
+)
 
 echo [2/2] Iniciando frontend React...
 start "DivertIA - Frontend" /D "%~dp0front" cmd /k npm.cmd run dev

@@ -1,14 +1,8 @@
 import unittest
 
 from nucleo_chatbot import (
-    EMOCOES,
-    ErroEntrada,
-    detectar_mensagem_de_crise,
-    estado_emocoes,
-    normalizar_contexto,
-    processar_emocao,
-    resposta_gerada_valida,
-    validar_pensamento,
+    EMOCOES, ErroEntrada, detectar_mensagem_de_crise, estado_emocoes,
+    normalizar_contexto, processar_emocao, validar_pensamento,
 )
 
 
@@ -17,28 +11,29 @@ class ModeloSimulado:
 
     def __init__(self, tag='estudos_trabalho'):
         self.tag = tag
-        self.respostas = {
-            'estudos_trabalho': 'Vamos por partes.',
-            'nao_entendi': 'Pode explicar de outro jeito?',
-        }
+        self.consulta = None
 
     def prever(self, pensamento):
-        return self.respostas.get(self.tag), self.tag, 0.8
+        self.consulta = pensamento
+        return self.responder_intencao(self.tag), self.tag, 0.8
 
     def responder_intencao(self, tag):
-        return self.respostas.get(tag)
+        return 'Pode explicar de outro jeito?' if tag == 'nao_entendi' else 'Vamos por partes.'
 
 
-class GeradorSimulado:
-    def __init__(self, falhar=False):
+class RecuperadorSimulado:
+    def __init__(self, recupera=True):
+        self.recupera = recupera
         self.chamada = None
-        self.falhar = falhar
 
-    def gerar(self, pensamento, intencao, contexto=None):
-        self.chamada = (pensamento, intencao, contexto)
-        if self.falhar:
-            raise RuntimeError('falha de geração')
-        return 'Uma resposta gerada agora para você pensar com calma.'
+    def buscar(self, pensamento, intencao):
+        self.chamada = pensamento, intencao
+        if self.recupera:
+            return 'Confira a matéria da prova.', 'prova', 0.75
+        return None
+
+    def continuar(self, intencao):
+        return 'Escolha a próxima atividade agora.'
 
 
 class NucleoChatbotTests(unittest.TestCase):
@@ -57,8 +52,7 @@ class NucleoChatbotTests(unittest.TestCase):
 
     def test_limita_contexto_aos_seis_turnos_mais_recentes(self):
         contexto = [
-            {'role': 'user', 'content': f'mensagem {indice}'}
-            for indice in range(10)
+            {'role': 'user', 'content': f'mensagem {indice}'} for indice in range(10)
         ]
         resultado = normalizar_contexto(contexto)
         self.assertEqual(len(resultado), 6)
@@ -74,91 +68,65 @@ class NucleoChatbotTests(unittest.TestCase):
         self.assertEqual(resultado['status'], 'nao_treinado')
         self.assertIsNone(resultado['texto'])
 
-    def test_contexto_chega_ao_gerador(self):
-        modelo = ModeloSimulado()
-        gerador = GeradorSimulado()
-        contexto = [{'papel': 'user', 'texto': 'Estou preocupado.'}]
+    def test_recuperacao_de_resposta_informa_cenario(self):
+        modelo, recuperador = ModeloSimulado(), RecuperadorSimulado()
         resultado = processar_emocao(
-            'ansiedade', 'Tenho uma prova.', contexto,
-            {'modelo': modelo, 'gerador': gerador},
+            'ansiedade', 'Tenho uma prova.', [],
+            {'modelo': modelo, 'recuperador': recuperador},
         )
-        self.assertEqual(
-            resultado['texto'],
-            'Uma resposta gerada agora para você pensar com calma.',
-        )
-        self.assertEqual(gerador.chamada[1:], ('estudos_trabalho', contexto))
-        self.assertEqual(resultado['tipo_resposta'], 'lstm')
+        self.assertEqual(resultado['texto'], 'Confira a matéria da prova.')
+        self.assertEqual(resultado['cenario'], 'prova')
+        self.assertEqual(resultado['tipo_resposta'], 'recuperada')
 
-    def test_fallback_nao_chama_gerador(self):
-        gerador = GeradorSimulado()
-        modelo = ModeloSimulado(tag='nao_entendi')
+    def test_contexto_da_continuacao_chega_ao_classificador_e_a_busca(self):
+        modelo, recuperador = ModeloSimulado(), RecuperadorSimulado()
         resultado = processar_emocao(
-            'ansiedade', '???', [], {'modelo': modelo, 'gerador': gerador}
+            'ansiedade', 'E depois?', [{'papel': 'user', 'texto': 'Tenho uma prova.'}],
+            {'modelo': modelo, 'recuperador': recuperador},
+        )
+        self.assertEqual(modelo.consulta, 'Tenho uma prova.\nE depois?')
+        self.assertEqual(recuperador.chamada[0], modelo.consulta)
+        self.assertEqual(resultado['tipo_resposta'], 'continuacao')
+        self.assertTrue(resultado['contexto_usado'])
+
+    def test_continuacao_sem_contexto_pede_esclarecimento_sem_classificar(self):
+        modelo = ModeloSimulado()
+        resultado = processar_emocao('ansiedade', 'E depois?', [], {'modelo': modelo})
+        self.assertEqual(resultado['tipo_resposta'], 'fallback')
+        self.assertIsNone(modelo.consulta)
+
+    def test_fallback_nao_chama_recuperador(self):
+        recuperador = RecuperadorSimulado()
+        resultado = processar_emocao(
+            'ansiedade', '???', [],
+            {'modelo': ModeloSimulado(tag='nao_entendi'), 'recuperador': recuperador},
         )
         self.assertEqual(resultado['status'], 'pronto')
-        self.assertEqual(resultado['tag'], 'nao_entendi')
         self.assertEqual(resultado['tipo_resposta'], 'fallback')
-        self.assertIsNone(gerador.chamada)
+        self.assertIsNone(recuperador.chamada)
 
-    def test_falha_do_gerador_recorre_a_resposta_cadastrada(self):
+    def test_similaridade_baixa_usa_resposta_geral_da_intencao(self):
         resultado = processar_emocao(
-            'ansiedade', 'Tenho uma prova.', [],
-            {'modelo': ModeloSimulado(), 'gerador': GeradorSimulado(falhar=True)},
+            'ansiedade', 'Não estou bem nos estudos.', [],
+            {'modelo': ModeloSimulado(), 'recuperador': RecuperadorSimulado(recupera=False)},
         )
         self.assertEqual(resultado['texto'], 'Vamos por partes.')
         self.assertEqual(resultado['tipo_resposta'], 'cadastrada')
+        self.assertIsNone(resultado['cenario'])
 
-    def test_saida_curta_ou_repetitiva_do_gerador_e_rejeitada(self):
-        self.assertFalse(resposta_gerada_valida('Tudo bem.'))
-        self.assertFalse(
-            resposta_gerada_valida(
-                'Você pode tentar pensar assim você pode tentar pensar assim.'
-            )
-        )
-        self.assertTrue(
-            resposta_gerada_valida(
-                'Uma resposta gerada agora para você pensar com calma.'
-            )
-        )
-
-    def test_gerador_de_baixa_qualidade_usa_resposta_cadastrada(self):
-        class GeradorRuim(GeradorSimulado):
-            def gerar(self, pensamento, intencao, contexto=None):
-                return 'Você pode tentar pensar assim você pode tentar pensar assim.'
-
-        resultado = processar_emocao(
-            'ansiedade', 'Tenho uma prova.', [],
-            {'modelo': ModeloSimulado(), 'gerador': GeradorRuim()},
-        )
-        self.assertEqual(resultado['texto'], 'Vamos por partes.')
-        self.assertEqual(resultado['tipo_resposta'], 'cadastrada')
-        self.assertTrue(resultado['filtro_gerador_acionado'])
-
-    def test_saida_nao_textual_do_gerador_usa_resposta_cadastrada(self):
-        class GeradorInvalido(GeradorSimulado):
-            def gerar(self, pensamento, intencao, contexto=None):
-                return None
-
-        resultado = processar_emocao(
-            'ansiedade', 'Tenho uma prova.', [],
-            {'modelo': ModeloSimulado(), 'gerador': GeradorInvalido()},
-        )
-        self.assertEqual(resultado['texto'], 'Vamos por partes.')
-        self.assertEqual(resultado['tipo_resposta'], 'cadastrada')
-        self.assertTrue(resultado['filtro_gerador_acionado'])
-
-    def test_declaracao_explicita_de_crise_encaminha_para_ajuda(self):
-        self.assertTrue(detectar_mensagem_de_crise('Quero me matar'))
-        self.assertTrue(detectar_mensagem_de_crise('Não quero mais viver'))
-        self.assertTrue(detectar_mensagem_de_crise('não aguento mais continuar'))
-        self.assertTrue(detectar_mensagem_de_crise('quero me machucar'))
+    def test_declaracao_explicita_de_crise_encaminha_e_ignora_modelo(self):
+        for texto in ('Quero me matar', 'Não quero mais viver', 'quero me machucar'):
+            with self.subTest(texto=texto):
+                self.assertTrue(detectar_mensagem_de_crise(texto))
+                self.assertEqual(
+                    processar_emocao('medo', texto, [], {})['status'], 'encaminhamento',
+                )
         self.assertFalse(detectar_mensagem_de_crise('Tenho uma prova amanhã'))
+        self.assertFalse(detectar_mensagem_de_crise('Quero dormir e acordar cedo para a prova'))
+        self.assertFalse(detectar_mensagem_de_crise('Não aguento mais esse prazo'))
+        self.assertFalse(detectar_mensagem_de_crise('Vou morrer de rir'))
 
     def test_estado_lista_seis_emocoes_sem_pesos(self):
         estado = estado_emocoes({})
         self.assertEqual(tuple(estado), EMOCOES)
         self.assertTrue(all(item['status'] == 'nao_treinado' for item in estado.values()))
-
-
-if __name__ == '__main__':
-    unittest.main()

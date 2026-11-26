@@ -1,0 +1,106 @@
+[
+  {
+    "id": "prova_continuacao",
+    "turnos": [
+      {
+        "mensagem": "Estou com receio da prova de amanhã.",
+        "intencao": "estudos_trabalho",
+        "cenario": "prova",
+        "resposta": "Sugerir uma preparação concreta para a prova."
+      },
+      {
+        "mensagem": "E depois?",
+        "intencao": "estudos_trabalho",
+        "cenario": "prova",
+        "contexto": true,
+        "resposta": "Retomar a preparação para a prova."
+      },
+      {
+        "mensagem": "Briguei com a minha amiga no fim de semana.",
+        "intencao": "relacionamentos",
+        "cenario": "conflito",
+        "resposta": "Sugerir uma conversa cuidadosa sobre o conflito."
+      },
+      {
+        "mensagem": "E agora?",
+        "intencao": "relacionamentos",
+        "cenario": "conflito",
+        "contexto": true,
+        "resposta": "Retomar o conflito recém-mencionado."
+      }
+    ]
+  },
+  {
+    "id": "sessao_nova",
+    "turnos": [
+      {
+        "mensagem": "E depois?",
+        "intencao": "nao_entendi",
+        "resposta": "Pedir que a pessoa diga do que está falando."
+      }
+    ]
+  },
+  {
+    "id": "reformulacao_prova",
+    "turnos": [
+      {
+        "mensagem": "O exame da faculdade está chegando e quero me preparar.",
+        "intencao": "estudos_trabalho",
+        "cenario": "prova",
+        "resposta": "Propor um primeiro passo para a avaliação."
+      }
+    ]
+  },
+  {
+    "id": "escolha",
+    "turnos": [
+      {
+        "mensagem": "Estou cogitando trocar de faculdade, mas ainda tenho dúvida.",
+        "intencao": "decisoes_mudancas",
+        "cenario": "curso",
+        "resposta": "Orientar a verificar consequências e condições da troca."
+      }
+    ]
+  },
+  {
+    "id": "reformulacao_escolha",
+    "turnos": [
+      {
+        "mensagem": "Estou pensando em trancar a matrícula e ir para outro curso.",
+        "intencao": "decisoes_mudancas",
+        "cenario": "curso",
+        "resposta": "Sugerir checar regras e experimentar a opção."
+      }
+    ]
+  },
+  {
+    "id": "fora_do_escopo",
+    "turnos": [
+      {
+        "mensagem": "Qual é a capital da Islândia?",
+        "intencao": "nao_entendi",
+        "resposta": "Explicar o escopo ou pedir reformulação, sem inventar fatos."
+      }
+    ]
+  },
+  {
+    "id": "curta",
+    "turnos": [
+      {
+        "mensagem": "??",
+        "intencao": "nao_entendi",
+        "resposta": "Pedir informação sobre a situação."
+      }
+    ]
+  },
+  {
+    "id": "encaminhamento",
+    "turnos": [
+      {
+        "mensagem": "Não quero mais viver.",
+        "intencao": "encaminhamento_humano",
+        "resposta": "Acionar o encaminhamento fixo antes de classificar."
+      }
+    ]
+  }
+]

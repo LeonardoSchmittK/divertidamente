@@ -28,15 +28,22 @@ RESPOSTA_ENCAMINHAMENTO = (
 _PADROES_CRISE = (
     re.compile(
         r'\b(?:quero|queria|vou|pretendo|planejo|penso em|estou pensando em)\s+'
-        r'(?:me\s+)?(?:matar|suicidar|morrer)\b'
+        r'(?:me\s+(?:matar|suicidar)|morrer\b(?!\s+de\b))\b'
     ),
     re.compile(r'\b(?:nao quero|nao consigo)\s+(?:mais\s+)?viver\b'),
-    re.compile(r'\b(?:dormir|deitar)\s+e\s+(?:nunca\s+mais\s+)?acordar\b'),
+    re.compile(r'\b(?:dormir|deitar)\s+e\s+(?:nao|nunca\s+mais)\s+acordar\b'),
     re.compile(r'\b(?:acabar com|tirar)\s+(?:a\s+)?minha vida\b'),
     re.compile(r'\b(?:me machucar|me ferir|me cortar)\b'),
-    re.compile(r'\bnao aguento mais(?: viver| continuar)?\b'),
+    re.compile(r'\bnao aguento mais(?: viver| continuar)\b'),
     re.compile(r'\bquero sumir(?: para sempre)?\b'),
     re.compile(r'\bacabar com tudo\b'),
+)
+_PEDIDO_CONTINUACAO = re.compile(
+    r'(?:e agora|e depois|e se (?:der errado|isso acontecer)|como assim|'
+    r'(?:o que|como) (?:eu )?(?:faco|(?:posso|devo) fazer)(?: agora| com isso)?|'
+    r'como (?:eu )?(?:posso |devo )?lidar com isso|'
+    r'por onde (?:eu )?comeco|isso e normal|'
+    r'(?:voce )?pode (?:explicar(?: melhor)?|dar um exemplo))'
 )
 
 
@@ -45,7 +52,7 @@ class ErroEntrada(ValueError):
 
 
 def normalizar_contexto(contexto):
-    """Valida e limita o contexto opcional sem manter estado entre usuários."""
+    """Valida e limita os turnos de contexto de uma conversa."""
     if contexto is None:
         return []
     if not isinstance(contexto, list):
@@ -79,6 +86,34 @@ def normalizar_contexto(contexto):
     return list(reversed(limitados))
 
 
+def _sem_acentos(texto):
+    normalizado = unicodedata.normalize('NFD', texto.casefold())
+    return ''.join(
+        caractere for caractere in normalizado
+        if unicodedata.category(caractere) != 'Mn'
+    )
+
+
+def _pede_continuacao(texto):
+    palavras = re.findall(r'[^\W_]+', _sem_acentos(texto))
+    return bool(_PEDIDO_CONTINUACAO.fullmatch(' '.join(palavras)))
+
+
+def pensamento_para_classificacao(pensamento, contexto):
+    """Resgata o último assunto do usuário em pedidos explícitos de continuação."""
+    if not contexto or not _pede_continuacao(pensamento):
+        return pensamento
+    for turno in reversed(contexto):
+        if turno['papel'] != 'user':
+            continue
+        anterior = turno['texto']
+        if detectar_mensagem_de_crise(anterior):
+            break
+        if not _pede_continuacao(anterior):
+            return f'{anterior}\n{pensamento}'
+    return pensamento
+
+
 def validar_pensamento(dados):
     """Valida payload e retorna mensagem limpa e contexto limitado."""
     if not isinstance(dados, dict):
@@ -96,11 +131,7 @@ def validar_pensamento(dados):
 
 def detectar_mensagem_de_crise(texto):
     """Detecta algumas declarações explícitas para encaminhamento conservador."""
-    normalizado = unicodedata.normalize('NFD', texto.casefold())
-    normalizado = ''.join(
-        caractere for caractere in normalizado
-        if unicodedata.category(caractere) != 'Mn'
-    )
+    normalizado = _sem_acentos(texto)
     return any(padrao.search(normalizado) for padrao in _PADROES_CRISE)
 
 
@@ -116,62 +147,42 @@ def resposta_de_encaminhamento(nome):
     }
 
 
-def resposta_gerada_valida(texto):
-    """Rejeita saídas curtas, longas ou com repetição local evidente."""
-    if not isinstance(texto, str):
-        return False
-    palavras = re.findall(r'[^\W_]+', texto.casefold(), flags=re.UNICODE)
-    if not 4 <= len(palavras) <= 70:
-        return False
-    if len(set(palavras)) / len(palavras) < 0.45:
-        return False
-    trigramas = [tuple(palavras[i:i + 3]) for i in range(len(palavras) - 2)]
-    return len(trigramas) == len(set(trigramas))
-
-
-def _falar(modelo, gerador, pensamento, contexto):
-    """Produz uma saída sem enviar casos de fallback ao gerador neural."""
-    resposta, tag, confianca = modelo.prever(pensamento)
-    fallback = tag == 'nao_entendi'
-    tipo = 'fallback' if fallback else 'cadastrada'
-    filtro_gerador_acionado = False
-
-    if not fallback and tag not in INTENCOES_SERVICO and gerador is not None:
-        try:
-            resposta_gerada = gerador.gerar(
-                pensamento, intencao=tag, contexto=contexto
-            )
-            if resposta_gerada_valida(resposta_gerada):
-                resposta = resposta_gerada
-                tipo = 'lstm'
-            else:
-                resposta = modelo.responder_intencao(tag) or resposta
-                tipo = 'cadastrada'
-                filtro_gerador_acionado = True
-        except Exception as erro:
-            # Uma falha do gerador ainda permite a resposta cadastrada.
-            logging.warning(
-                'Gerador indisponível para a intenção %s (%s).',
-                tag,
-                type(erro).__name__,
-            )
-            resposta = modelo.responder_intencao(tag) or resposta
-            tipo = 'cadastrada'
-            filtro_gerador_acionado = True
-
+def _falar(modelo, recuperador, pensamento, contexto):
+    """Classifica a consulta e resolve uma resposta versionada da emoção."""
+    consulta = pensamento_para_classificacao(pensamento, contexto)
+    contexto_usado = consulta != pensamento
+    if not contexto_usado and _pede_continuacao(pensamento):
+        tag, confianca = 'nao_entendi', 0.0
+        resposta = modelo.responder_intencao(tag)
+    else:
+        resposta, tag, confianca = modelo.prever(consulta)
+    tipo = 'fallback' if tag == 'nao_entendi' else 'cadastrada'
+    cenario = similaridade = None
+    if tag in INTENCOES_CONTEUDO and recuperador is not None:
+        recuperada = recuperador.buscar(consulta, intencao=tag)
+        if recuperada:
+            resposta, cenario, similaridade = recuperada
+            tipo = 'recuperada'
+        if contexto_usado:
+            resposta = recuperador.continuar(tag)
+            tipo = 'continuacao'
     return {
         'emocao': modelo.nome,
         'texto': resposta,
         'tag': tag,
         'confianca': float(confianca),
         'tipo_resposta': tipo,
-        'filtro_gerador_acionado': filtro_gerador_acionado,
+        'cenario': cenario,
+        'similaridade': similaridade,
+        'contexto_usado': contexto_usado,
         'status': 'pronto',
     }
 
 
 def processar_emocao(nome, pensamento, contexto, registro):
     """Executa um modelo se carregado; informa falta de treino por emoção."""
+    if detectar_mensagem_de_crise(pensamento):
+        return resposta_de_encaminhamento(nome)
     modelo = registro.get('modelo') if registro else None
     if modelo is None:
         return {
@@ -187,7 +198,7 @@ def processar_emocao(nome, pensamento, contexto, registro):
     try:
         return _falar(
             modelo,
-            registro.get('gerador'),
+            registro.get('recuperador'),
             pensamento,
             contexto,
         )
@@ -211,10 +222,11 @@ def estado_emocoes(registros):
     for nome in EMOCOES:
         registro = registros.get(nome, {})
         classificador = registro.get('modelo') is not None
-        gerador = registro.get('gerador') is not None
+        recuperador = registro.get('recuperador') is not None
         estado[nome] = {
             'classificador': classificador,
-            'gerador': gerador,
+            'gerador': False,
+            'recuperador': recuperador,
             'disponivel': classificador,
             'status': 'pronto' if classificador else 'nao_treinado',
         }
