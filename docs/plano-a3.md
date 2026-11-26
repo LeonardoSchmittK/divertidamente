@@ -29,16 +29,6 @@ O quadro reúne dez perguntas simuladas para o marco 1. São exemplos para espec
 | Apresentação e defesa | 3 | Demonstração em grupo, participação dos integrantes e resposta ao desafio inédito. |
 | **Total** | **40** | O professor atribui a nota. |
 
-| Requisito (§4) | Como demonstrar |
-|---|---|
-| R1. Conversação | Enviar uma história, ler a cena e perguntar “E depois?”. Repetir a pergunta curta numa sessão nova. O terminal atende ao requisito de interface utilizável. |
-| R2. Domínio e conhecimento | Mostrar as quatro categorias de conteúdo, seus cenários e as seis bases de falas. A troca de personagem deve alterar a reação preservando o fato narrado. |
-| R3. IA própria | Seguir uma frase da representação TF-IDF até a previsão da regressão logística e a busca dos sinais de um cenário. Mostrar como a equipe combina essas decisões com regras do roteiro. |
-| R4. Fluxo completo | Demonstrar entrada, interpretação, resposta e cena. Uma pergunta sem gancho pede esclarecimento. Uma expressão de risco coberta pelas regras interrompe a encenação. |
-| R5. Validação | Usar 20+ entradas inéditas típicas, reformuladas, ambíguas e fora do escopo. Preservar o texto obtido, inclusive nas falhas. Testar separadamente memória, ordem das reações e réplicas. |
-| R6. Resultados | Calcular acurácia, macro-F1, matriz de confusão e taxa de fallback. Avaliar separadamente pertinência da reação, distinção das vozes e legibilidade da troca. |
-| R7. Execução e autoria | Entregar código, instalação, dados autorizados, reprodução dos testes e contribuição demonstrável de cada integrante. Identificar a origem do classificador utilizado por cada voz. |
-
 ## Da mensagem à cena
 
 ~~~mermaid
