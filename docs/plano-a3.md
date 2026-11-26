@@ -73,7 +73,7 @@ A resposta deve usar um detalhe do acontecimento, permitir reconhecer a voz e ma
 
 ## Entrega acadêmica
 
-O professor autorizou uma equipe de seis, conforme informado pelo grupo. Para entrega nominal, a equipe precisa conciliar os nomes e a turma, associar cada pessoa a uma contribuição que efetivamente fez e registrar a leitura humana das respostas. As seis falas da demonstração, por si, não comprovam seis treinos distintos.
+Para entrega tem que conciliar os nomes, associar cada pessoa a uma contribuição que efetivamente fez e registrar a leitura humana das respostas. As seis falas da demonstração, por si, não comprovam seis treinos distintos.
 
 O [relatório](relatorio-tecnico.pdf) reúne o experimento e a análise. O [manuscrito](relatorio-implementacao.md) contém o texto editável. Depois de treinar e avaliar outra emoção, instalar a dependência opcional com `python -m pip install reportlab` e emitir sua versão com `python docs/gerar_relatorio.py --emocao alegria --saida docs/relatorio-alegria.pdf`. O comando sem argumentos gera a referência de Medo.
 
