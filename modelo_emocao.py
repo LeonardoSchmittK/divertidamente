@@ -1,244 +1,242 @@
-"""
-Classe principal do modelo de emoção.
-
-Cada emoção (raiva, medo, alegria, tristeza, nojinho) é uma instância
-de ModeloEmocao que encapsula:
-- Construção de rede neural com Keras/TensorFlow
-- Treinamento com dados específicos da emoção
-- Predição de intenção e geração de resposta
-- Integração com a base de conhecimento compartilhada
-"""
-
-import os
-import sys
+"""Classificador logístico e recuperação TF-IDF de respostas por emoção."""
+import hashlib
 import json
-import random
+import os
+import tempfile
+from itertools import chain
+from pathlib import Path
+
 import numpy as np
-import tensorflow as tf
-from tensorflow import keras
-from tensorflow.keras import layers
+import sklearn
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import f1_score
+from sklearn.pipeline import FeatureUnion
 
-from preprocessamento import (
-    preparar_dados,
-    texto_para_bow,
-    salvar_preprocessamento,
-    carregar_preprocessamento,
-)
+from nucleo_chatbot import TAGS_ESPERADAS
+from validar_dados import RAIZ, ler_dados, normalizar_texto, validar_cenarios, validar_respostas
 
-# Garante que prints com caracteres especiais funcionem no Windows
-if sys.platform == 'win32':
-    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+VERSAO_MODELO = 1
+TOKEN_PATTERN = r'(?u)\b\w+\b'
+
+
+def vetorizar():
+    return FeatureUnion([
+        ('palavras', TfidfVectorizer(
+            strip_accents='unicode', ngram_range=(1, 2), token_pattern=TOKEN_PATTERN,
+            sublinear_tf=True,
+        )),
+        ('caracteres', TfidfVectorizer(
+            strip_accents='unicode', analyzer='char_wb', ngram_range=(3, 5),
+            min_df=2, sublinear_tf=True,
+        )),
+    ], transformer_weights={'caracteres': 0.7})
+
+
+def salvar_json_atomico(caminho, dados):
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        mode='w', encoding='utf-8', dir=caminho.parent, delete=False, newline='\n',
+    ) as temporario:
+        arquivo = Path(temporario.name)
+    try:
+        arquivo.write_text(
+            json.dumps(dados, ensure_ascii=False, separators=(',', ':')) + '\n',
+            encoding='utf-8', newline='\n',
+        )
+        os.replace(arquivo, caminho)
+    finally:
+        arquivo.unlink(missing_ok=True)
 
 
 class ModeloEmocao:
-    """Modelo de classificação de intenção para uma emoção específica."""
+    """Treina em partições fixas e carrega parâmetros numéricos em JSON."""
 
-    def __init__(self, nome_emocao):
-        """
-        Args:
-            nome_emocao: nome da emoção (ex: 'raiva', 'medo', 'alegria').
-        """
+    def __init__(self, nome_emocao, raiz=RAIZ):
         self.nome = nome_emocao
-        self.pasta = os.path.join('emocoes', nome_emocao)
-        self.modelo = None
-        self.vocabulario = None
-        self.tags = None
-        self.dados_treino = None
-        self.base_conhecimento = None
+        self.raiz = Path(raiz)
+        self.pasta = self.raiz / 'emocoes' / self.nome
+        self.caminho_modelo = self.pasta / 'modelo.json'
+        self.passo = vetorizar()
+        self.classificador_referencia = None
 
-    # ------------------------------------------------------------------ #
-    #  Carregamento de dados                                              #
-    # ------------------------------------------------------------------ #
+    def _carregar_bases(self):
+        caminho = self.raiz / 'dados/intencoes.json'
+        bruto = caminho.read_text(encoding='utf-8')
+        self.entradas = json.loads(bruto)
+        caminhos = (self.raiz / 'dados/cenarios.json', self.pasta / 'dados_respostas.json')
+        textos_base = [p.read_text(encoding='utf-8') for p in caminhos]
+        cenarios, respostas = [json.loads(texto) for texto in textos_base]
+        erros = validar_cenarios(cenarios)
+        if not erros:
+            erros = validar_respostas(self.nome, respostas, cenarios)
+        if erros:
+            raise ValueError('; '.join(erros))
+        self.respostas = respostas
+        self.hash_treino = hashlib.sha256(bruto.encode()).hexdigest()
+        self.hash_base = hashlib.sha256('\0'.join(textos_base).encode()).hexdigest()
+        return cenarios
 
-    def carregar_dados_treino(self):
-        """Carrega o dataset JSON da emoção."""
-        caminho = os.path.join(self.pasta, 'dados_treino.json')
-        with open(caminho, 'r', encoding='utf-8') as f:
-            self.dados_treino = json.load(f)
-        return self.dados_treino
+    def _ajustar_vetores(self):
+        treino = [a for a in self.entradas if a['particao'] == 'treino']
+        textos = [a['texto'] for a in treino]
+        self.vocabulario = set(normalizar_texto(' '.join(textos)).split())
+        return self.passo.fit_transform(textos), [a['intencao'] for a in treino]
 
-    def carregar_base_conhecimento(self):
-        """Carrega a base de conhecimento compartilhada."""
-        with open('base_conhecimento.json', 'r', encoding='utf-8') as f:
-            self.base_conhecimento = json.load(f)
-        return self.base_conhecimento
+    def _sem_evidencia(self, texto):
+        return not self.vocabulario.intersection(normalizar_texto(texto).split())
 
-    # ------------------------------------------------------------------ #
-    #  Construção e treinamento do modelo                                 #
-    # ------------------------------------------------------------------ #
+    def treinar(self, seed=42):
+        cenarios = self._carregar_bases()
+        x, y = self._ajustar_vetores()
+        validacao = [a for a in self.entradas if a['particao'] == 'validacao']
+        textos = [a['texto'] for a in validacao]
+        reais = [a['intencao'] for a in validacao]
+        x_validacao = self.passo.transform(textos)
+        sem_evidencia = [self._sem_evidencia(texto) for texto in textos]
+        melhor = None
+        for regularizacao in (1, 4, 12, 32):
+            classificador = LogisticRegression(
+                C=regularizacao, max_iter=500, random_state=seed, class_weight='balanced',
+            ).fit(x, y)
+            probabilidades = classificador.predict_proba(x_validacao)
+            for limiar in (0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60):
+                previsoes = self._decidir(probabilidades, classificador.classes_, limiar, sem_evidencia)
+                macro_f1 = f1_score(reais, previsoes, labels=TAGS_ESPERADAS, average='macro')
+                pontuacao = (macro_f1, -regularizacao, -limiar)
+                if melhor is None or pontuacao > melhor[0]:
+                    melhor = pontuacao, classificador, limiar
 
-    def construir_modelo(self, tam_entrada, tam_saida):
-        """
-        Constrói a rede neural sequencial com Keras.
+        (f1_validacao, _, _), classificador, self.limiar = melhor
+        self.classes = tuple(classificador.classes_)
+        self.coeficientes = classificador.coef_
+        self.intercepto = classificador.intercept_
+        self.metadados = {
+            'versao': VERSAO_MODELO,
+            'sklearn': sklearn.__version__,
+            'emocao': self.nome,
+            'seed': seed,
+            'C': classificador.C,
+            'limiar': self.limiar,
+            'macro_f1_validacao': round(float(f1_validacao), 6),
+            'hash_intencoes': self.hash_treino,
+            'hash_respostas_cenarios': self.hash_base,
+        }
+        self.recuperador = RecuperadorRespostas(cenarios, self.respostas)
+        self.classificador_referencia = None
+        return self.metadados
 
-        Arquitetura:
-            Input(tam_entrada) -> Dense(128, relu) -> Dropout(0.5)
-                               -> Dense(64, relu)  -> Dropout(0.5)
-                               -> Dense(tam_saida, softmax)
-        """
-        self.modelo = keras.Sequential([
-            layers.Input(shape=(tam_entrada,)),
-            layers.Dense(128, activation='relu'),
-            layers.Dropout(0.5),
-            layers.Dense(64, activation='relu'),
-            layers.Dropout(0.5),
-            layers.Dense(tam_saida, activation='softmax'),
-        ])
-
-        self.modelo.compile(
-            optimizer='adam',
-            loss='categorical_crossentropy',
-            metrics=['accuracy'],
-        )
-
-        return self.modelo
-
-    def treinar(self, epochs=200, batch_size=8):
-        """
-        Pipeline completo de treinamento:
-        1. Carrega dados de treino
-        2. Prepara bag-of-words e labels
-        3. Constrói e treina o modelo
-
-        Args:
-            epochs: número de épocas de treinamento.
-            batch_size: tamanho do batch.
-
-        Returns:
-            Objeto History do Keras com métricas de treino.
-        """
-        self.carregar_dados_treino()
-
-        X, y, self.vocabulario, self.tags = preparar_dados(self.dados_treino)
-
-        self.construir_modelo(X.shape[1], y.shape[1])
-
-        print(f"\n{'='*50}")
-        print(f"🎭  Treinando emoção: {self.nome.upper()}")
-        print(f"📊  Vocabulário: {len(self.vocabulario)} palavras")
-        print(f"🏷️   Intenções: {len(self.tags)} tags")
-        print(f"📝  Exemplos de treino: {len(X)}")
-        print(f"{'='*50}\n")
-
-        historico = self.modelo.fit(
-            X, y,
-            epochs=epochs,
-            batch_size=batch_size,
-            verbose=1,
-        )
-
-        return historico
-
-    # ------------------------------------------------------------------ #
-    #  Persistência                                                       #
-    # ------------------------------------------------------------------ #
+    @staticmethod
+    def _decidir(probabilidades, classes, limiar, sem_evidencia):
+        return [
+            'nao_entendi' if sem_sinal or linha.max() < limiar else str(classes[linha.argmax()])
+            for linha, sem_sinal in zip(probabilidades, sem_evidencia)
+        ]
 
     def salvar(self):
-        """Salva o modelo .keras e o pickle de preprocessamento."""
-        caminho_modelo = os.path.join(self.pasta, f'modelo_{self.nome}.keras')
-        caminho_prep = os.path.join(self.pasta, f'preprocessamento_{self.nome}.pkl')
-
-        self.modelo.save(caminho_modelo)
-        salvar_preprocessamento(self.vocabulario, self.tags, caminho_prep)
-
-        print(f"\n✅ Modelo salvo em: {caminho_modelo}")
-        print(f"✅ Preprocessamento salvo em: {caminho_prep}")
+        salvar_json_atomico(self.caminho_modelo, {
+            **self.metadados,
+            'classes': self.classes,
+            'coeficientes': self.coeficientes.round(10).tolist(),
+            'intercepto': self.intercepto.round(10).tolist(),
+        })
 
     def carregar(self):
-        """Carrega modelo treinado, preprocessamento e dados."""
-        caminho_modelo = os.path.join(self.pasta, f'modelo_{self.nome}.keras')
-        caminho_prep = os.path.join(self.pasta, f'preprocessamento_{self.nome}.pkl')
+        dados = ler_dados(self.caminho_modelo)
+        if not isinstance(dados, dict):
+            raise ValueError('O artefato treinado precisa ser um objeto JSON.')
+        cenarios = self._carregar_bases()
+        esperado = {
+            'versao': VERSAO_MODELO,
+            'sklearn': sklearn.__version__,
+            'emocao': self.nome,
+            'hash_intencoes': self.hash_treino,
+            'hash_respostas_cenarios': self.hash_base,
+        }
+        if any(dados.get(chave) != valor for chave, valor in esperado.items()):
+            raise ValueError(f'Pesos incompatíveis. Rode python treinar.py {self.nome}.')
+        self.classes = tuple(dados['classes'])
+        total = len(TAGS_ESPERADAS)
+        if len(self.classes) != total or set(self.classes) != set(TAGS_ESPERADAS):
+            raise ValueError('Classes incompatíveis no artefato treinado.')
+        x, _ = self._ajustar_vetores()
+        self.coeficientes = np.asarray(dados['coeficientes'], dtype=float)
+        self.intercepto = np.asarray(dados['intercepto'], dtype=float)
+        self.limiar = float(dados['limiar'])
+        if (
+            self.coeficientes.shape != (total, x.shape[1])
+            or self.intercepto.shape != (total,)
+            or not np.isfinite(self.coeficientes).all()
+            or not np.isfinite(self.intercepto).all()
+            or not 0 < self.limiar < 1
+        ):
+            raise ValueError('Parâmetros inválidos no artefato treinado.')
+        self.metadados = {k: v for k, v in dados.items() if k not in (
+            'classes', 'coeficientes', 'intercepto',
+        )}
+        self.recuperador = RecuperadorRespostas(cenarios, self.respostas)
+        self.classificador_referencia = None
+        return self
 
-        if not os.path.exists(caminho_modelo):
-            raise FileNotFoundError(
-                f"Modelo não encontrado: {caminho_modelo}\n"
-                f"Treine primeiro com: python treinar.py {self.nome}"
-            )
-
-        self.modelo = keras.models.load_model(caminho_modelo)
-        self.vocabulario, self.tags = carregar_preprocessamento(caminho_prep)
-        self.carregar_dados_treino()
-        self.carregar_base_conhecimento()
-
-    # ------------------------------------------------------------------ #
-    #  Predição e resposta                                                #
-    # ------------------------------------------------------------------ #
-
-    def prever(self, texto):
-        """
-        Classifica a intenção do texto e retorna uma resposta no tom da emoção.
-
-        Args:
-            texto: pensamento digitado pelo usuário.
-
-        Returns:
-            Tupla (resposta, tag, confianca).
-        """
-        tag, confianca = self.classificar(texto)
-
-        # Se a confiança for muito baixa, usa resposta padrão
-        if confianca < 0.25:
-            return self._resposta_padrao(), tag, confianca
-
-        resposta = self.responder_intencao(tag)
-        if resposta is not None:
-            return resposta, tag, confianca
-
-        return self._resposta_padrao(), tag, confianca
+    def carregar_base(self, referencia):
+        """Usa a intenção do modelo de referência com as falas da própria emoção."""
+        cenarios = self._carregar_bases()
+        if self.hash_treino != referencia.hash_treino:
+            raise ValueError('A base de intenções mudou desde o treino da referência.')
+        self.classificador_referencia = referencia
+        self.recuperador = RecuperadorRespostas(cenarios, self.respostas)
+        return self
 
     def responder_intencao(self, tag):
-        """Escolhe uma resposta cadastrada, ignorando textos provisórios."""
-        for intencao in self.dados_treino['intencoes']:
-            if intencao['tag'] == tag:
-                respostas = [
-                    resposta for resposta in intencao['respostas']
-                    if 'PREENCHA:' not in resposta
-                ]
-                if not respostas:
-                    return None
-                resposta = random.choice(respostas)
-                return self._inserir_conhecimento(resposta)
-        return None
+        return self.respostas['por_intencao'][tag]
 
     def classificar(self, texto):
-        """Retorna somente a intenção prevista e sua confiança."""
-        bow = texto_para_bow(texto, self.vocabulario)
-        resultado = self.modelo.predict(np.array([bow]), verbose=0)[0]
+        if self.classificador_referencia is not None:
+            return self.classificador_referencia.classificar(texto)
+        if self._sem_evidencia(texto):
+            return 'nao_entendi', 0.0
+        logits = (self.passo.transform([texto]) @ self.coeficientes.T)[0] + self.intercepto
+        pesos = np.exp(logits - logits.max())
+        probabilidades = pesos / pesos.sum()
+        tag, = self._decidir([probabilidades], self.classes, self.limiar, [False])
+        return tag, float(probabilidades.max())
 
-        idx = np.argmax(resultado)
-        confianca = float(resultado[idx])
-        tag = self.tags[idx]
-        return tag, confianca
+    def prever(self, texto):
+        tag, confianca = self.classificar(texto)
+        return self.responder_intencao(tag), tag, confianca
 
-    def _resposta_padrao(self):
-        """Retorna resposta genérica quando a confiança é baixa."""
-        for intencao in self.dados_treino['intencoes']:
-            if intencao['tag'] in ('nao_entendi', 'desconhecido', 'padrao'):
-                return random.choice(intencao['respostas'])
-        return "..."
 
-    def _inserir_conhecimento(self, resposta):
-        """
-        Substitui placeholders {chave} na resposta por valores da base de
-        conhecimento. Exemplo: '{nome}' -> 'Lucas'.
-        """
-        if self.base_conhecimento is None:
-            self.carregar_base_conhecimento()
+class RecuperadorRespostas:
+    """Busca sinais dos cenários da intenção e devolve a resposta da emoção."""
 
-        pessoa = self.base_conhecimento.get('pessoa', {})
+    LIMIAR = 0.25
 
-        for chave, valor in pessoa.items():
-            placeholder = '{' + chave + '}'
-            if placeholder in resposta:
-                if isinstance(valor, list):
-                    resposta = resposta.replace(
-                        placeholder, ', '.join(str(v) for v in valor)
-                    )
-                elif isinstance(valor, dict):
-                    resposta = resposta.replace(
-                        placeholder, str(valor.get('nome', valor))
-                    )
-                else:
-                    resposta = resposta.replace(placeholder, str(valor))
+    def __init__(self, cenarios, respostas):
+        self.respostas = respostas['por_cenario']
+        self.continuacoes = respostas['por_continuacao']
+        self.vetores = TfidfVectorizer(
+            strip_accents='unicode', token_pattern=TOKEN_PATTERN, ngram_range=(1, 2),
+        )
+        pares = [
+            (cenario, sinal)
+            for cenario in cenarios
+            for sinal in chain(cenario['sinais'], respostas['sinais_por_cenario'][cenario['id']])
+        ]
+        self.indices, indicios = zip(*pares)
+        self.matriz = self.vetores.fit_transform(indicios)
 
-        return resposta
+    def continuar(self, intencao):
+        return self.continuacoes[intencao]
+
+    def buscar(self, pensamento, intencao):
+        consulta = self.vetores.transform([pensamento])
+        similaridades = (self.matriz @ consulta.T).toarray().ravel()
+        candidatos = [
+            (float(score), i) for i, score in enumerate(similaridades)
+            if score >= self.LIMIAR and self.indices[i]['intencao'] == intencao
+        ]
+        if not candidatos:
+            return None
+        score, indice = max(candidatos, key=lambda item: item[0])
+        codigo = self.indices[indice]['id']
+        return self.respostas[codigo], codigo, score

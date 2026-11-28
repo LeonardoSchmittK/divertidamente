@@ -1,24 +1,104 @@
 {
-  "conversas": [
-    {"entrada": "Fui mal numa prova e estou triste.", "variacoes": ["Tirei uma nota baixa e fiquei desanimado.", "A prova foi ruim e isso me deixou para baixo."], "resposta": "Sinto muito; você provavelmente esperava mais de si. Pode ficar triste sem transformar essa nota numa medida do seu valor. Quando estiver pronto, dá para pensar no que fazer depois."},
-    {"entrada": "Meu amigo se afastou de mim.", "variacoes": ["Sinto que meu amigo não quer mais ficar perto.", "Uma pessoa amiga parou de falar comigo como antes."], "resposta": "Isso pode doer muito, especialmente quando você sente falta da pessoa. Se conseguir, diga que percebeu a distância e pergunte se ela gostaria de conversar."},
-    {"entrada": "Estou me sentindo sozinho.", "resposta": "Sinto muito que a solidão esteja tão presente. Você não precisa resolver tudo agora; talvez mandar uma mensagem para alguém seguro seja um começo pequeno."},
-    {"entrada": "Não passei na entrevista de emprego.", "resposta": "É doloroso receber um não quando você tinha esperança. Você pode lamentar essa oportunidade e, quando tiver fôlego, decidir se quer pedir um retorno ou tentar outra vaga."},
-    {"entrada": "Estou cansado de tentar e não ver resultado.", "resposta": "Deve ser desgastante se esforçar sem perceber mudança. Talvez hoje você precise de descanso antes de decidir o que fazer; não precisa carregar tudo de uma vez."},
-    {"entrada": "Briguei com alguém que amo.", "resposta": "Uma briga com alguém importante pode deixar um vazio grande. Quando os dois estiverem mais calmos, talvez seja possível falar do que machucou sem tentar resolver tudo numa única conversa."},
-    {"entrada": "Sinto que decepcionei minha família.", "resposta": "Parece que você está se cobrando bastante. O que aconteceu pode importar, mas não resume todo o vínculo de vocês; talvez ajude conversar com alguém da família em quem confia."},
-    {"entrada": "Cometi um erro e não consigo parar de pensar nisso.", "resposta": "É difícil quando a mente volta ao mesmo momento. Você pode reconhecer o erro e reparar o que for possível, sem exigir de si que seja perfeito."},
-    {"entrada": "Estou com medo do futuro.", "resposta": "O futuro pode parecer pesado quando muita coisa está indefinida. Você não precisa encontrar todas as respostas hoje; vamos ficar com o que precisa de cuidado agora."},
-    {"entrada": "Meu relacionamento terminou.", "resposta": "Sinto muito. Mesmo quando um término é necessário, a perda pode doer. Tente se dar tempo e procure alguém de confiança para não passar por isso sozinho."},
-    {"entrada": "Tenho dificuldade de pedir ajuda.", "resposta": "Pedir ajuda pode parecer vulnerável, mas você não precisa explicar tudo perfeitamente. Pode começar dizendo a alguém de confiança: 'não estou bem e queria companhia'."},
-    {"entrada": "Estou triste sem saber exatamente por quê.", "resposta": "Você não precisa ter uma explicação pronta para merecer acolhimento. Talvez seja suficiente notar como está se sentindo e cuidar de si com gentileza por enquanto."},
-    {"entrada": "Sinto saudade de alguém que perdi.", "resposta": "A saudade pode aparecer de muitos jeitos e em momentos inesperados. Se ajudar, compartilhe uma lembrança dessa pessoa com alguém que também a conheceu."},
-    {"entrada": "Não estou conseguindo acompanhar meus estudos.", "resposta": "Deve ser frustrante sentir que está ficando para trás. Escolha uma pessoa ou professor com quem possa conversar e explique qual parte está mais difícil."},
-    {"entrada": "Recebi uma crítica e fiquei muito abalado.", "resposta": "Sinto muito que isso tenha te atingido. Você não precisa decidir agora se a crítica é justa; pode descansar e olhar para ela depois, com mais distância."},
-    {"entrada": "Estou decepcionado comigo mesmo.", "resposta": "É doloroso sentir que você não correspondeu às próprias expectativas. Tente se tratar como trataria alguém de quem gosta: com honestidade, mas sem crueldade."},
-    {"entrada": "Um amigo está passando por algo difícil e não sei ajudar.", "resposta": "Você não precisa ter a frase perfeita para estar presente. Pode perguntar se a pessoa quer conversar ou só companhia, e respeitar o que ela pedir."},
-    {"entrada": "Estou me sentindo sem esperança.", "resposta": "Sinto muito que tudo pareça tão pesado agora. Você merece apoio neste momento; tente falar com alguém de confiança hoje e não fique sozinho com isso."},
-    {"entrada": "Tenho saudade da minha antiga rotina.", "resposta": "Faz sentido sentir falta do que era familiar. Mudanças podem levar tempo; talvez haja uma pequena parte daquela rotina que você possa trazer de volta."},
-    {"entrada": "Hoje foi um dia muito triste.", "resposta": "Sinto muito que hoje tenha sido assim. Você não precisa transformar esse sentimento em uma lição agora; tente fazer algo gentil por si e buscar companhia se puder."}
-  ]
+  "por_intencao": {
+    "saudacao": "Oi… trouxe uma playlist tão triste que o fone pediu colo.",
+    "despedida": "Tchau… vou deixar o cursor piscando. É meu jeito de acenar.",
+    "nao_entendi": "Perdi o fio da história. Me conta de novo antes que ele vire novelo?",
+    "estudos_trabalho": "Minha caneta já deitou de lado. Faz parte da decoração do drama acadêmico.",
+    "relacionamentos": "Eu já coloquei um pianinho de fundo. A conversa encostou no botão de nota menor.",
+    "decisoes_mudancas": "Toda escolha tem uma opção que fica olhando pela janela. Já desenhei gotinhas no vidro dela.",
+    "cotidiano": "Então tá. Vou pôr essa cena na minha coletânea de dias com efeito de garoa."
+  },
+  "por_cenario": {
+    "prova": "Quando alguém diz “podem virar a folha”, minha alma toca uma nota longa no piano.",
+    "apresentacao": "O botão de mudar o slide fica tão sozinho ali. Eu me emociono antes mesmo do título.",
+    "sobrecarga": "Se eu chorar em cima da lista, será que a tinta borra três tarefas?",
+    "entrevista": "Todo “a gente entra em contato” tem um eco comprido. O meu tá em dó menor.",
+    "conflito": "O climão ficou sentado na mesa, balançando os pés. Nem sabe a saudade que faz uma conversa leve.",
+    "limites": "O meu “não” saiu baixinho. Mesmo assim, merece um piano de cauda inteiro.",
+    "conexao": "Já toquei uma nota triste pra cadeira vazia. Ela é ótima ouvinte, a cadeira.",
+    "conversa": "Minha fala imaginária veio com um intervalo enorme. Até a vírgula precisou sentar.",
+    "curso": "A grade antiga tá olhando minha mala como quem percebe que acabou a temporada.",
+    "cidade": "Quero saber se o barulhinho do portão cabe numa caixa. É o que eu guardava primeiro.",
+    "oportunidade": "A proposta chegou e eu já tô com saudade da versão de mim que ainda não sabia dela.",
+    "incerteza": "As duas opções na janela e eu no meio, com uma pasta chamada “talvez final definitivo”.",
+    "jogo_vitoria": "Que bonito. Até o placar me emocionou… e agora ele vai sumir quando fechar a tela.",
+    "jogo_derrota": "Meu controle ficou deitado de lado. Acho que a gente tá vivendo o luto pelo último ponto.",
+    "role": "Todo rolê tem um banco de praça que fica pra trás. Eu já compus a música dele.",
+    "comida": "A parte mais triste do lanche é a última mordida. A segunda é ouvir a embalagem vazia.",
+    "imprevisto": "O imprevisto entrou e a minha playlist trocou de faixa sozinha. Agora tem violoncelo.",
+    "conquista": "Ai, que bonito. Vou chorar um pouquinho. Dessa vez a lágrima veio toda convencida.",
+    "susto": "Foi só um susto. Agora meu coração tá fazendo um solo lento em cima da bateria."
+  },
+  "sinais_por_cenario": {
+    "prova": [
+      "fico desanimado só de pensar na prova"
+    ],
+    "apresentacao": [
+      "fiquei triste por não conseguir apresentar"
+    ],
+    "sobrecarga": [
+      "estou sem ânimo com tantas tarefas atrasadas"
+    ],
+    "entrevista": [
+      "fiquei desanimado com o resultado da entrevista"
+    ],
+    "conflito": [
+      "a discussão com minha amiga me deixou triste"
+    ],
+    "limites": [
+      "fico triste quando a família ignora meus limites"
+    ],
+    "conexao": [
+      "sinto saudade e vontade de ter amigos por perto"
+    ],
+    "conversa": [
+      "não sei como contar que essa conversa me machucou"
+    ],
+    "curso": [
+      "fico triste com a ideia de deixar o curso"
+    ],
+    "cidade": [
+      "vou sentir saudade se sair da minha cidade"
+    ],
+    "oportunidade": [
+      "fico triste de ter que deixar uma oportunidade"
+    ],
+    "incerteza": [
+      "a dúvida me deixa triste com o que posso perder"
+    ],
+    "jogo_vitoria": [
+      "acertei a jogada da vitória",
+      "ganhei minha primeira partida"
+    ],
+    "jogo_derrota": [
+      "me eliminaram da partida",
+      "perdi na última fase"
+    ],
+    "role": [
+      "marcar um rolê com amigos",
+      "desmarcaram de sair com a galera"
+    ],
+    "comida": [
+      "pedi comida e veio errado",
+      "primeira mordida no lanche"
+    ],
+    "imprevisto": [
+      "perrengue no caminho",
+      "esqueci a chave em casa"
+    ],
+    "conquista": [
+      "consegui completar uma meta",
+      "aprendi finalmente"
+    ],
+    "susto": [
+      "pulei de susto",
+      "barulho inesperado"
+    ]
+  },
+  "por_continuacao": {
+    "estudos_trabalho": "Já tá chovendo do lado de dentro do meu estojo também.",
+    "relacionamentos": "O pianinho voltou. Errou a nota e ficou triste consigo mesmo.",
+    "decisoes_mudancas": "Um novo “e se”. Vou guardar do lado dos outros, na seção de finais alternativos.",
+    "cotidiano": "Essa parte vai de bônus depois dos créditos, com a garoa em câmera lenta."
+  }
 }

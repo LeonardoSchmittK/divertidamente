@@ -1,174 +1,122 @@
-"""
-Interface principal do chatbot Divertida Mente.
-
-Carrega as emoções treinadas e executa um loop interativo onde o usuário
-digita pensamentos e cada emoção reage no seu estilo.
-
-Uso:
-    python chatbot.py                   # Todas as emoções
-    python chatbot.py --emocao raiva    # Apenas a raiva
-    python chatbot.py --debug           # Mostra tags e confiança
-"""
-
-import sys
-import os
-import json
+"""Chat DivertIA no terminal, com o mesmo fluxo da API Flask."""
 import argparse
+import sys
+import time
+from contextlib import nullcontext
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-# Garante que prints com caracteres especiais funcionem no Windows
-if sys.platform == 'win32':
-    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-
-# Suprime avisos verbosos do TensorFlow
-os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
-
-from modelo_emocao import ModeloEmocao
-from gerador_lstm import GeradorLSTM
-
-# Configuração visual de cada emoção
-EMOCOES = {
-    'raiva':    {'emoji': '😡', 'cor': '\033[91m', 'nome': 'RAIVA'},
-    'medo':     {'emoji': '😨', 'cor': '\033[95m', 'nome': 'MEDO'},
-    'ansiedade': {'emoji': '😰', 'cor': '\033[33m', 'nome': 'ANSIEDADE'},
-    'alegria':  {'emoji': '😄', 'cor': '\033[93m', 'nome': 'ALEGRIA'},
-    'tristeza': {'emoji': '😢', 'cor': '\033[94m', 'nome': 'TRISTEZA'},
-    'nojinho':  {'emoji': '🤢', 'cor': '\033[92m', 'nome': 'NOJINHO'},
-}
-RESET = '\033[0m'
+from nucleo_chatbot import EMOCOES
+from servidor import carregar_modelos_disponiveis, create_app
 
 
-def exibir_banner():
-    """Exibe o banner do chatbot."""
-    print("""
-╔══════════════════════════════════════════════════════╗
-║           🧠  DIVERTIDA MENTE — CHATBOT  🧠          ║
-║                                                      ║
-║   Digite um pensamento e veja como cada emoção       ║
-║   reage!  Digite 'sair' para encerrar.               ║
-╚══════════════════════════════════════════════════════════╝
-    """)
+RITMOS = {'normal': 1.0, 'rapido': 0.65, 'pausado': 1.35, 'instantaneo': 0.0}
 
 
-def exibir_base_conhecimento():
-    """Mostra um resumo da pessoa na base de conhecimento."""
-    try:
-        with open('base_conhecimento.json', 'r', encoding='utf-8') as f:
-            base = json.load(f)
-    except FileNotFoundError:
-        print("⚠️  base_conhecimento.json não encontrado!")
+def exibir_reacao(resultado, debug):
+    nome = resultado['emocao'].capitalize()
+    if resultado['texto'] is None:
+        print(f'{nome}: voz indisponível.')
         return
-
-    p = base['pessoa']
-    print(f"📋  Pessoa: {p['nome']}, {p['idade']} anos ({p['aniversario']})")
-    print(f"    📍 {p['cidade']}/{p['estado']}")
-    print(f"    🎓 {p['curso']} — {p['faculdade']} ({p['semestre']}º semestre)")
-    print(f"    🐾 Pet: {p['pet']['nome']} ({p['pet']['raca']})")
-    print(f"    🎮 Hobbies: {', '.join(p['hobbies'])}")
-    print(f"    😰 Medos: {', '.join(p['medos'])}")
-    print()
+    print(f'{nome}: {resultado["texto"]}')
+    if debug:
+        exibir_decisao(resultado)
 
 
-def carregar_emocoes(filtro=None):
-    """
-    Carrega os modelos treinados.
-
-    Args:
-        filtro: lista de nomes de emoção para carregar, ou None para todas.
-
-    Returns:
-        Dicionários de classificadores e geradores carregados.
-    """
-    modelos = {}
-    geradores = {}
-    lista = filtro if filtro else list(EMOCOES.keys())
-
-    for emocao in lista:
-        if emocao not in EMOCOES:
-            print(f"  ⚠️  '{emocao}' não é uma emoção válida. Pulando...")
-            continue
-        try:
-            modelo = ModeloEmocao(emocao)
-            modelo.carregar()
-            gerador = GeradorLSTM(emocao)
-            gerador.carregar()
-            modelos[emocao] = modelo
-            geradores[emocao] = gerador
-            info = EMOCOES[emocao]
-            print(f"  ✅ {info['emoji']} {info['nome']} carregada!")
-        except FileNotFoundError as erro:
-            print(
-                f"  ⚠️  {emocao.capitalize()} ainda não está pronta: {erro}"
-            )
-
-    return modelos, geradores
-
-
-def chat_loop(modelos, geradores, debug=False):
-    """Loop principal de interação com o usuário."""
-    while True:
-        try:
-            pensamento = input("\n💭 Pensamento: ").strip()
-        except (KeyboardInterrupt, EOFError):
-            print("\n\n👋 Até mais!")
-            break
-
-        if not pensamento:
-            continue
-        if pensamento.lower() in ('sair', 'exit', 'quit'):
-            print("\n👋 Até mais!")
-            break
-
-        print(f"\n{'─' * 55}")
-
-        for emocao, modelo in modelos.items():
-            info = EMOCOES[emocao]
-            tag, confianca = modelo.classificar(pensamento)
-            resposta = (
-                modelo.responder_intencao(tag)
-                if tag == 'saudacao' else None
-            )
-            if resposta is None:
-                resposta = geradores[emocao].gerar(
-                    pensamento, intencao=tag
-                )
-
-            linha = f"  {info['cor']}{info['emoji']} {info['nome']}: {resposta}{RESET}"
-            print(linha)
-
-            if debug:
-                print(f"       [tag: {tag} | confiança: {confianca:.2%}]")
-
-        print(f"{'─' * 55}")
-
-
-def main():
-    parser = argparse.ArgumentParser(description='🧠 Divertida Mente — Chatbot')
-    parser.add_argument(
-        '--emocao', '-e', type=str, default=None,
-        help='Testar apenas uma emoção específica (ex: raiva)',
+def exibir_decisao(resultado):
+    print(
+        f'  [{resultado["tag"]} | {resultado["tipo_resposta"]} '
+        f'| {resultado.get("modo_modelo", "-")} | confiança {resultado["confianca"]} '
+        f'| cenário {resultado.get("cenario")} | contexto {resultado.get("contexto_usado", False)}]'
     )
-    parser.add_argument(
-        '--debug', '-d', action='store_true',
-        help='Exibir tag e confiança de cada predição',
-    )
-    args = parser.parse_args()
 
-    exibir_banner()
 
-    print("🔄 Carregando emoções...\n")
+def reproduzir_cena(cena, ritmo):
+    inicio = time.monotonic()
+    for evento in cena['eventos']:
+        esperar = evento['inicio_ms'] * ritmo / 1000 - (time.monotonic() - inicio)
+        if esperar > 0:
+            time.sleep(esperar)
+        locutor = evento['emocao'].capitalize()
+        if evento['tipo'] == 'replica':
+            locutor += f' (para {evento["alvo"].capitalize()})'
+        print(f'{locutor}: {evento["texto"]}', flush=True)
+    esperar = cena['duracao_ms'] * ritmo / 1000 - (time.monotonic() - inicio)
+    if esperar > 0:
+        time.sleep(esperar)
 
-    filtro = [args.emocao.lower()] if args.emocao else None
-    modelos, geradores = carregar_emocoes(filtro)
 
-    if not modelos:
-        print("\n❌ Nenhuma emoção treinada encontrada!")
-        print("   Treine pelo menos uma: python treinar.py <emocao>")
-        print(f"   Opções: {', '.join(EMOCOES.keys())}")
-        sys.exit(1)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--emocao', '-e', choices=EMOCOES)
+    parser.add_argument('--debug', '-d', action='store_true', help='Exibe a decisão do chatbot.')
+    parser.add_argument('--sessao', metavar='nova|UUID', help='Cria ou retoma uma sessão persistente.')
+    parser.add_argument('--ritmo', choices=RITMOS, default='normal', help='Controla o tempo entre as falas.')
+    args = parser.parse_args(argv)
+    nomes = (args.emocao,) if args.emocao else EMOCOES
+    registros = carregar_modelos_disponiveis(nomes)
+    if not registros:
+        print('Treine uma emoção com python treinar.py medo e execute novamente.', file=sys.stderr)
+        return 1
 
-    exibir_base_conhecimento()
-    chat_loop(modelos, geradores, debug=args.debug)
+    ambiente = TemporaryDirectory() if args.sessao is None else nullcontext()
+    with ambiente as pasta:
+        app = create_app(registros, Path(pasta) / 'chat.sqlite3' if pasta else None)
+        cliente = app.test_client()
+        sessao = args.sessao
+        if sessao in (None, 'nova'):
+            resposta = cliente.post('/api/sessoes')
+            if resposta.status_code != 201:
+                print('Não foi possível iniciar a sessão.', file=sys.stderr)
+                return 1
+            sessao = resposta.get_json()['sessao_id']
+        if args.sessao:
+            print(f'Sessão {sessao}')
+        print('DivertIA. Mande uma situação e veja a cena. Digite /sair para encerrar.')
+        rota = '/api/pensamento'
+        if args.emocao:
+            rota += f'/emocao/{args.emocao}'
+        while True:
+            try:
+                pensamento = input('\nVocê: ').strip()
+            except (EOFError, KeyboardInterrupt):
+                print()
+                return 0
+            if pensamento.casefold() in ('/sair', 'sair', 'exit', 'quit'):
+                return 0
+            if not pensamento:
+                continue
+            resposta = cliente.post(rota, json={'pensamento': pensamento, 'sessao_id': sessao})
+            dados = resposta.get_json(silent=True) or {}
+            if resposta.status_code != 200:
+                print(dados.get('error', 'Não foi possível processar o pensamento.'))
+                if resposta.status_code == 404:
+                    return 1
+                continue
+            if args.emocao:
+                exibir_reacao(dados, args.debug)
+                continue
+            if dados['status'] == 'encaminhamento':
+                print(dados['respostas']['medo']['texto'])
+                continue
+            cena = dados['cena']
+            try:
+                reproduzir_cena(cena, RITMOS[args.ritmo])
+            except KeyboardInterrupt:
+                print()
+                return 0
+            if args.debug:
+                print(f'  [gancho {cena["gancho"]} | duração prevista {cena["duracao_ms"]} ms]')
+                for resultado in dados['respostas'].values():
+                    print(f'  {resultado["emocao"].capitalize()}')
+                    exibir_decisao(resultado)
+            if dados['status'] == 'parcial':
+                for resultado in dados['respostas'].values():
+                    if resultado['texto'] is None:
+                        exibir_reacao(resultado, False)
 
 
 if __name__ == '__main__':
-    main()
+    if sys.platform == 'win32':
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    raise SystemExit(main())

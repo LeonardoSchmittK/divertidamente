@@ -1,24 +1,104 @@
 {
-  "conversas": [
-    {"entrada": "Fui mal numa prova e estou decepcionado.", "variacoes": ["Tirei uma nota ruim e fiquei frustrado.", "A prova não foi bem e estou chateado."], "resposta": "Poxa, sei que você queria um resultado melhor. Uma prova não apaga o que você já aprendeu; vamos descobrir o que pode melhorar para a próxima."},
-    {"entrada": "Não passei na entrevista de emprego.", "variacoes": ["Fui rejeitado numa entrevista de trabalho.", "Não consegui a vaga que eu queria."], "resposta": "Que chato receber essa notícia depois de criar expectativa. Isso não define seu valor, e cada entrevista também mostra algo que você pode levar para a próxima."},
-    {"entrada": "Estou com medo de começar um curso novo.", "resposta": "Começar algo novo dá aquele frio na barriga mesmo. Você não precisa saber tudo no primeiro dia: pode descobrir o caminho aos poucos."},
-    {"entrada": "Briguei com uma pessoa importante para mim.", "resposta": "É triste quando alguém de quem a gente gosta se desentende. Quando os ânimos baixarem, talvez uma conversa sincera ajude a entender o que cada um sentiu."},
-    {"entrada": "Tenho muita coisa para fazer e não sei por onde começar.", "resposta": "Quando tudo parece urgente, fica difícil enxergar a saída. Escolha uma tarefa pequena para começar; concluir uma coisa já pode dar mais fôlego."},
-    {"entrada": "Estou me sentindo sozinho ultimamente.", "resposta": "Sinto muito que você esteja passando por essa sensação. Você merece companhia e cuidado; que tal mandar uma mensagem simples para alguém com quem se sinta bem?"},
-    {"entrada": "Cometi um erro no trabalho.", "resposta": "Errar incomoda, mas também dá para corrigir e aprender com isso. Vamos separar o que pode ser consertado agora do que você pode fazer diferente depois."},
-    {"entrada": "Estou preocupado com uma mudança.", "resposta": "Mudanças podem trazer esperança e insegurança ao mesmo tempo. Você não precisa resolver tudo de uma vez; pense no primeiro passo que está ao seu alcance."},
-    {"entrada": "Meu amigo conseguiu uma coisa que eu queria muito.", "resposta": "Dá para ficar feliz por ele e sentir uma pontinha de frustração por você ao mesmo tempo. Seus sentimentos não diminuem a amizade, e sua oportunidade ainda pode chegar."},
-    {"entrada": "Não consigo manter a motivação.", "resposta": "A motivação oscila, então não precisa depender só dela. Um passo pequeno e possível pode ajudar você a retomar o ritmo sem se cobrar perfeição."},
-    {"entrada": "Estou nervoso para apresentar um trabalho.", "resposta": "Apresentar dá nervoso mesmo, especialmente quando algo importa para você. Respire, organize os pontos principais e lembre que não precisa sair perfeito para ser bom."},
-    {"entrada": "Sinto que não sou bom o bastante.", "resposta": "Sinto muito que essa dúvida esteja pesando. Tente lembrar de uma coisa concreta que você já aprendeu ou superou; seu valor não depende de acertar tudo."},
-    {"entrada": "Estou feliz com uma pequena conquista.", "resposta": "Aí sim! Essa conquista merece ser comemorada, mesmo que pareça pequena para outras pessoas. Aproveite esse momento, você fez por merecer."},
-    {"entrada": "Meu plano não deu certo.", "resposta": "É frustrante quando a gente se organiza e as coisas saem diferente. Talvez o plano precise de um ajuste, não de ser abandonado; vamos ver o que ainda pode funcionar."},
-    {"entrada": "Preciso tomar uma decisão difícil.", "resposta": "Decisões difíceis raramente vêm com certeza total. Podemos comparar o que importa para você em cada opção e escolher o próximo passo com mais clareza."},
-    {"entrada": "Estou cansado e ainda tenho compromissos.", "resposta": "Parece que seu dia está pedindo uma pausa. Veja o que realmente precisa ser feito agora e, se puder, reserve um tempinho para descansar sem culpa."},
-    {"entrada": "Recebi uma crítica e fiquei chateado.", "resposta": "Crítica pode doer, mesmo quando tem algo útil nela. Dê um tempo para a emoção baixar e depois veja se existe uma parte que você queira aproveitar."},
-    {"entrada": "Estou com saudade de alguém.", "resposta": "Saudade mostra que essa pessoa é importante para você. Talvez uma mensagem, uma lembrança boa ou combinar um encontro ajude a se sentir mais perto."},
-    {"entrada": "Tenho receio de pedir ajuda.", "resposta": "Pedir ajuda pode parecer difícil, mas não significa que você falhou. Você pode começar explicando só uma parte do que está acontecendo para alguém de confiança."},
-    {"entrada": "Hoje foi um dia ruim.", "resposta": "Sinto muito que hoje tenha sido pesado. Um dia difícil não precisa definir a semana inteira; por enquanto, tente cuidar de uma necessidade sua, mesmo que seja simples."}
-  ]
+  "por_intencao": {
+    "saudacao": "Oiê! Cheguei com confete no bolso e zero motivo pra esperar uma festa!",
+    "despedida": "Tchau! Leva um confete. Leva dois, que eu trouxe um pacote enorme!",
+    "nao_entendi": "Minha legenda saiu em hieróglifo! Me conta essa de novo?",
+    "estudos_trabalho": "Estudo, trabalho, mil abas abertas. Eu já batizei o clipe de papel de mascote da equipe!",
+    "relacionamentos": "Gente com gente dá uma série inteira! Já fiz a abertura com palminhas.",
+    "decisoes_mudancas": "Uma encruzilhada! Na minha cabeça, cada saída tem abertura de programa de auditório.",
+    "cotidiano": "Oba, um episódio novo! Eu já tô vendo a vinheta de abertura com um monte de estrelinhas."
+  },
+  "por_cenario": {
+    "prova": "Semana de prova e eu já montei a torcida da borracha: ô, ô, ô, ninguém apaga esse show!",
+    "apresentacao": "Tem slide e plateia? Palmas antecipadas até pro botão de passar a página!",
+    "sobrecarga": "Essa pilha de tarefas já tá tão alta que merece uma bandeirinha no topo. Eu trouxe uma amarela!",
+    "entrevista": "Cena da entrevista! Até a cadeira giratória ganhou entrada triunfal no meu filme.",
+    "conflito": "Ih, climão! A trilha da briga podia ser tocada num kazoo. Faz a maior diferença pro meu ouvido.",
+    "limites": "Esse “não” inteiro, de duas letrinhas e tudo! Plateia imaginária, uma salva de palmas.",
+    "conexao": "A primeira piada interna com alguém é um momento lindo. Quero fogos em miniatura!",
+    "conversa": "Conversa importante! Eu trouxe uma almofada de plateia e fiquei na primeira fila.",
+    "curso": "Outra grade de matérias? Tô ouvindo a musiquinha de escolha de personagem!",
+    "cidade": "Mudança de cidade! Eu já tô dando nome pras caixas de papelão. Aquela grandona é a Clotilde!",
+    "oportunidade": "Uma oportunidade apareceu e meu cérebro desenrolou sozinho uma faixa de boas-vindas!",
+    "incerteza": "O “e se” entrou e trouxe mais quatro. Pronto, já dá pra montar uma banda!",
+    "jogo_vitoria": "GG! Solta o confete! A vitória saiu tão bonita que até o botão de repetir levantou pra aplaudir.",
+    "jogo_derrota": "O placar fez drama, mas olha o replay desse tombo! Meu troféu de melhor cena vai pra ele.",
+    "role": "Rolê com a galera? Oba! A entrada triunfal já tá pronta, só falta a galera chegar junta.",
+    "comida": "Opa, comida! Meu nariz fez a festa de abertura antes da primeira mordida.",
+    "imprevisto": "Plot twist no meio do dia! Da minha parte, já teve efeito sonoro de desenho animado.",
+    "conquista": "AÊ! Momento histórico. A comissão do confete entrou em reunião de emergência e aprovou tudo!",
+    "susto": "MEU DEUS! Pulei! Já voltei! Até o susto ganhou coreografia de dois passinhos."
+  },
+  "sinais_por_cenario": {
+    "prova": [
+      "quero melhorar meu rendimento na prova"
+    ],
+    "apresentacao": [
+      "quero aproveitar minha chance de apresentar"
+    ],
+    "sobrecarga": [
+      "quero organizar as atividades e progredir"
+    ],
+    "entrevista": [
+      "estou animado com a entrevista de estágio"
+    ],
+    "conflito": [
+      "quero fazer as pazes depois de uma discussão"
+    ],
+    "limites": [
+      "quero me sentir bem impondo limites"
+    ],
+    "conexao": [
+      "quero conhecer gente nova e fazer amigos"
+    ],
+    "conversa": [
+      "quero ter uma conversa que nos aproxime"
+    ],
+    "curso": [
+      "estou animado com uma graduação nova"
+    ],
+    "cidade": [
+      "quero explorar como seria morar em outra cidade"
+    ],
+    "oportunidade": [
+      "estou empolgado com duas oportunidades"
+    ],
+    "incerteza": [
+      "quero descobrir qual escolha combina comigo"
+    ],
+    "jogo_vitoria": [
+      "acertei a jogada da vitória",
+      "ganhei minha primeira partida"
+    ],
+    "jogo_derrota": [
+      "me eliminaram da partida",
+      "perdi na última fase"
+    ],
+    "role": [
+      "marcar um rolê com amigos",
+      "desmarcaram de sair com a galera"
+    ],
+    "comida": [
+      "pedi comida e veio errado",
+      "primeira mordida no lanche"
+    ],
+    "imprevisto": [
+      "perrengue no caminho",
+      "esqueci a chave em casa"
+    ],
+    "conquista": [
+      "consegui completar uma meta",
+      "aprendi finalmente"
+    ],
+    "susto": [
+      "pulei de susto",
+      "barulho inesperado"
+    ]
+  },
+  "por_continuacao": {
+    "estudos_trabalho": "EITA, segundo ato! Deixa eu trocar o papel de parede do nosso clipe de papel mascote.",
+    "relacionamentos": "Opa, tem mais um capítulo! Minhas palminhas voltaram nos créditos da temporada.",
+    "decisoes_mudancas": "A cada possibilidade nova, eu jogo um confete. O chão já sumiu.",
+    "cotidiano": "Tem continuação? Amo! A vinheta voltou com estrelinhas em dobro."
+  }
 }

@@ -1,24 +1,104 @@
 {
-  "conversas": [
-    {"entrada": "Estou com medo de começar um curso novo.", "variacoes": ["Tenho receio de iniciar um curso diferente.", "Estou nervoso para começar a estudar algo novo."], "resposta": "É compreensível ficar apreensivo diante do desconhecido. O que você já sabe sobre o primeiro dia? Podemos separar os riscos reais das coisas que ainda são só possibilidades."},
-    {"entrada": "Fui mal numa prova e tenho medo de reprovar.", "variacoes": ["Tirei nota baixa e estou preocupado em repetir de ano.", "Acho que posso reprovar porque fui mal na prova."], "resposta": "Uma nota ruim pode assustar, mas ainda não diz sozinha qual será o resultado final. Confira os critérios da disciplina e veja com o professor quais opções você tem."},
-    {"entrada": "Tenho uma entrevista de emprego amanhã.", "resposta": "É natural ficar nervoso antes de uma entrevista. Preparar algumas respostas e separar o que precisa levar pode tornar a situação um pouco mais previsível."},
-    {"entrada": "Briguei com meu amigo e tenho medo de perder a amizade.", "resposta": "Esse medo faz sentido quando a amizade é importante. Espere um momento mais calmo e tente conversar sobre o que aconteceu, sem concluir antes da hora que tudo acabou."},
-    {"entrada": "Preciso falar em público e estou apavorado.", "resposta": "Falar diante de pessoas pode dar bastante ansiedade. Ensaiar a abertura e levar algumas anotações talvez ajude; você pode se concentrar em uma pessoa de cada vez."},
-    {"entrada": "Estou preocupado com uma mudança de cidade.", "resposta": "Mudar traz incertezas, e vale levar isso a sério sem imaginar que tudo dará errado. Quais informações ou preparativos poderiam deixar essa mudança mais segura para você?"},
-    {"entrada": "Estou pensando em pedir ajuda, mas tenho vergonha.", "resposta": "É possível sentir vergonha e ainda assim precisar de apoio. Você pode escolher alguém confiável e começar dizendo apenas que gostaria de conversar."},
-    {"entrada": "Estou com medo de falhar num projeto.", "resposta": "Falhar é uma possibilidade, mas não a única. Talvez seja útil definir um primeiro passo pequeno e também pensar no que você faria caso precisasse ajustar o plano."},
-    {"entrada": "Recebi uma mensagem difícil e não sei como responder.", "resposta": "Você não precisa responder imediatamente se está abalado. Leia de novo quando estiver mais tranquilo e pense no que gostaria de comunicar com clareza."},
-    {"entrada": "Tenho medo de decepcionar minha família.", "resposta": "Parece que você está carregando uma expectativa importante. O que você realmente deseja e o que sente que esperam de você? Separar essas coisas pode ajudar."},
-    {"entrada": "Estou ansioso com uma consulta médica.", "resposta": "É comum ficar inquieto antes de uma consulta. Anotar suas dúvidas e levar alguém de confiança, se isso for permitido e confortável, pode ajudar você a se sentir mais preparado."},
-    {"entrada": "Não sei qual decisão tomar.", "resposta": "Quando há incerteza, a mente tenta prever todos os resultados. Vamos olhar para as opções, o que você sabe de fato e qual decisão pode ser revista depois."},
-    {"entrada": "Estou com medo de andar sozinho à noite.", "resposta": "Sua sensação de segurança importa. Se puder, escolha um trajeto movimentado, avise alguém de confiança e considere outro meio de transporte se isso deixar você mais tranquilo."},
-    {"entrada": "Meu amigo não respondeu minha mensagem.", "resposta": "A falta de resposta pode deixar espaço para muitas preocupações, mas ainda não sabemos o motivo. Talvez seja melhor dar um tempo antes de tirar conclusões."},
-    {"entrada": "Acho que vou cometer um erro no trabalho.", "resposta": "É útil conferir o que está sob seu controle, sem exigir certeza absoluta. Revise as etapas importantes ou peça uma segunda opinião se isso for possível."},
-    {"entrada": "Estou preocupado com dinheiro.", "resposta": "Preocupação financeira pode pesar bastante. Se conseguir, anote despesas e prazos concretos; ter os números à vista costuma ser mais útil do que tentar prever tudo de cabeça."},
-    {"entrada": "Vou viajar e estou nervoso.", "resposta": "Viajar pode trazer várias incertezas. Conferir documentos, horários e como chegar ao destino pode diminuir parte do desconhecido."},
-    {"entrada": "Tenho medo de terminar um relacionamento.", "resposta": "Uma decisão assim pode trazer insegurança e tristeza. Pense no que você precisa e, se houver risco para sua segurança, converse com alguém de confiança antes de agir."},
-    {"entrada": "Não consigo parar de pensar no pior.", "resposta": "Quando o pensamento acelera, tente voltar ao que está acontecendo agora: o que você vê, ouve e sabe com certeza? Depois, escolha uma ação pequena que ajude neste momento."},
-    {"entrada": "Estou com medo e não sei o que fazer.", "resposta": "Sinto muito que você esteja se sentindo assim. Primeiro, veja se há algum perigo imediato; se não houver, respire devagar e conte a alguém de confiança o que está acontecendo."}
-  ]
+  "por_intencao": {
+    "saudacao": "Oi! Eu ouvi um “oi” de volta ou foi o rangido da cadeira?",
+    "despedida": "Tchau… essa porta sempre fez esse barulho quando fecha?",
+    "nao_entendi": "Pera, perdi um pedaço! Era importante? Me conta de novo que eu tô de olho.",
+    "estudos_trabalho": "Tem alguma aba com meu nome nessa tarefa ou essa planilha só tá me encarando?",
+    "relacionamentos": "Chegou o “oi” pontuado com ponto final. Meu detector de climão acendeu inteiro.",
+    "decisoes_mudancas": "Tem duas portas. Por que eu consigo jurar que uma delas rangeu sem ninguém tocar?",
+    "cotidiano": "Isso é o barulho do começo de uma história ou o alerta de que vai dar plot twist?"
+  },
+  "por_cenario": {
+    "prova": "PROVA?! E se der branco logo na primeira questão? E se cair justo o que a gente pulou?! Meu coração já pediu segunda chamada!",
+    "apresentacao": "O microfone fez um chiado. Ele percebeu que eu tô olhando pra ele, percebeu?",
+    "sobrecarga": "Eu contei as tarefas três vezes e na terceira tinha uma a mais. Isso não é normal, né?",
+    "entrevista": "E se a câmera abrir antes do “bom dia” e gravar minha cara procurando o botão?",
+    "conflito": "A conversa deu uma pausa compriiiida. Tem alguém digitando ou foi meu celular que piscou?",
+    "limites": "A palavra “não” saiu e eu fiquei esperando até o eco responder.",
+    "conexao": "E se eu soltar um “oi” e vierem dois “ois” ao mesmo tempo? Qual eu respondo primeiro?",
+    "conversa": "“A gente precisa conversar” devia vir com gênero de filme. Meu cérebro sempre escolhe suspense.",
+    "curso": "A tela tá pedindo pra confirmar a troca. Por que o botão parece tão vermelho?!",
+    "cidade": "Mudança de cidade e o primeiro mistério: de todos esses interruptores, qual acende o corredor?",
+    "oportunidade": "Cadê o asterisco? Proposta bonita assim sempre me faz procurar um asterisco.",
+    "incerteza": "E se a escolha errada também tiver um botão escrito “tem certeza?” e eu apertar só pra ver?",
+    "jogo_vitoria": "AAAA, GANHAMOS?! Meu coração deslogou. A tela brilhou e eu jurei que vinha outra fase!",
+    "jogo_derrota": "A tela de derrota apareceu tão rápido que eu deixei o controle cair. Ele tá olhando pra mim do chão.",
+    "role": "Só de ler “o lugar é surpresa” eu já escutei uma porta rangendo. É um lugar normal, né?",
+    "comida": "Essa mordida vai fazer croc ou ploc? Desculpa, eu gosto de saber qual é o efeito especial.",
+    "imprevisto": "Isso foi um imprevisto só ou a prévia do próximo? Por que tudo ficou tão quieto?",
+    "conquista": "Parabéns! Agora a gente pode relaxar? Espera, isso foi um barulho de fase bônus?",
+    "susto": "O QUE FOI ISSO? …Tá. Devolve o controle do meu coração que eu largo o braço do sofá."
+  },
+  "sinais_por_cenario": {
+    "prova": [
+      "medo de esquecer o conteúdo na prova"
+    ],
+    "apresentacao": [
+      "medo de travar na hora de apresentar"
+    ],
+    "sobrecarga": [
+      "medo de não entregar tudo no prazo"
+    ],
+    "entrevista": [
+      "medo de ir mal na entrevista"
+    ],
+    "conflito": [
+      "medo de perder amizade depois da briga"
+    ],
+    "limites": [
+      "medo da reação se disser não"
+    ],
+    "conexao": [
+      "medo de ser rejeitado pelo grupo"
+    ],
+    "conversa": [
+      "medo de falar algo errado numa conversa"
+    ],
+    "curso": [
+      "medo de trocar de curso e me arrepender"
+    ],
+    "cidade": [
+      "medo de morar longe e ficar sem apoio"
+    ],
+    "oportunidade": [
+      "medo de aceitar proposta sem saber as condições"
+    ],
+    "incerteza": [
+      "medo de errar numa decisão importante"
+    ],
+    "jogo_vitoria": [
+      "acertei a jogada da vitória",
+      "ganhei minha primeira partida"
+    ],
+    "jogo_derrota": [
+      "me eliminaram da partida",
+      "perdi na última fase"
+    ],
+    "role": [
+      "marcar um rolê com amigos",
+      "desmarcaram de sair com a galera"
+    ],
+    "comida": [
+      "pedi comida e veio errado",
+      "primeira mordida no lanche"
+    ],
+    "imprevisto": [
+      "perrengue no caminho",
+      "esqueci a chave em casa"
+    ],
+    "conquista": [
+      "consegui completar uma meta",
+      "aprendi finalmente"
+    ],
+    "susto": [
+      "pulei de susto",
+      "barulho inesperado"
+    ]
+  },
+  "por_continuacao": {
+    "estudos_trabalho": "Essa aba nova apareceu sozinha ou fui eu que cliquei sem ver?",
+    "relacionamentos": "E chegou outro “digitando…”. Vou apertar o braço da cadeira pra ninguém perceber.",
+    "decisoes_mudancas": "O botão de confirmar ainda tá ali. Parece que ele piscou pra mim.",
+    "cotidiano": "Ah, tinha mais?! Eu tinha acabado de tirar a mão do braço do sofá."
+  }
 }

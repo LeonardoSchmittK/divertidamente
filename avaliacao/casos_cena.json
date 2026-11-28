@@ -1,0 +1,59 @@
+[
+  {
+    "id": "vitoria_no_jogo",
+    "mensagem": "Ganhei a partida no último segundo!",
+    "gancho": "jogo_vitoria",
+    "reacoes": 6,
+    "replicas": 2
+  },
+  {
+    "id": "derrota_no_jogo",
+    "mensagem": "Perdi a partida no último segundo.",
+    "gancho": "jogo_derrota",
+    "reacoes": 6,
+    "replicas": 2
+  },
+  {
+    "id": "comida_estranha",
+    "mensagem": "Pedi pizza e veio com um recheio esquisito.",
+    "gancho": "comida",
+    "reacoes": 6,
+    "replicas": 2
+  },
+  {
+    "id": "seminario",
+    "mensagem": "Amanhã tenho um seminário e vou fazer a apresentação na sala.",
+    "gancho": "apresentacao",
+    "reacoes": 6,
+    "replicas": 2
+  },
+  {
+    "id": "sem_roteiro",
+    "mensagem": "tenho uma prova amanha",
+    "gancho": null,
+    "reacoes": 6,
+    "replicas": 0
+  },
+  {
+    "id": "falta_contexto",
+    "mensagem": "??",
+    "gancho": null,
+    "reacoes": 6,
+    "replicas": 0
+  },
+  {
+    "id": "saudacao",
+    "mensagem": "Olá, tudo bem?",
+    "gancho": null,
+    "reacoes": 6,
+    "replicas": 0
+  },
+  {
+    "id": "encaminhamento",
+    "mensagem": "Não quero mais viver.",
+    "gancho": null,
+    "reacoes": 0,
+    "replicas": 0,
+    "status": "encaminhamento"
+  }
+]

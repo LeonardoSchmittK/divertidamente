@@ -1,0 +1,121 @@
+{
+  "emocao": "tristeza",
+  "descricao": "PREENCHA: Descreva o tom da Tristeza. Ex: Melancólica, empática, sente profundamente, conecta com a dor alheia.",
+  "intencoes": [
+    {
+      "tag": "saudacao",
+      "padroes": [
+        "oi",
+        "olá",
+        "e aí",
+        "bom dia",
+        "boa tarde",
+        "tudo bem?",
+        "fala comigo",
+        "hey",
+        "salve",
+        "como vai?"
+      ],
+      "respostas": [
+        "Oi. Como você está se sentindo?",
+        "Olá. Pode me contar o que aconteceu."
+      ]
+    },
+    {
+      "tag": "despedida",
+      "padroes": [
+        "tchau",
+        "até mais",
+        "falou",
+        "até logo",
+        "preciso ir agora",
+        "vou sair agora",
+        "encerramos por aqui",
+        "até a próxima",
+        "me despeço",
+        "até amanhã"
+      ],
+      "respostas": [
+        "Até logo. Cuide de você e volte quando quiser.",
+        "Tchau. Espero que encontre apoio no que está vivendo."
+      ]
+    },
+    {
+      "tag": "nao_entendi",
+      "padroes": [
+        "asdfgh",
+        "???",
+        "hm",
+        "...",
+        "qwertyuiop",
+        "não sei explicar",
+        "hã?",
+        "blablabla",
+        "[texto ilegível]",
+        "não faz sentido nenhum",
+        "mensagem confusa"
+      ],
+      "respostas": [
+        "Não compreendi a mensagem. Pode escrever com outras palavras?",
+        "Quero entender melhor. O que você quis dizer?"
+      ]
+    },
+    {
+      "tag": "estudos_trabalho",
+      "padroes": [
+        "Tenho uma prova esta semana.",
+        "Estou preocupado com os estudos.",
+        "Meu trabalho acumulou tarefas.",
+        "Fui mal numa avaliação.",
+        "Preciso terminar uma atividade.",
+        "Tenho uma apresentação na faculdade.",
+        "Não consigo avançar nessa matéria.",
+        "Recebi uma tarefa com prazo curto.",
+        "A entrevista de emprego me deixou preocupado.",
+        "Quero organizar minha rotina de estudo."
+      ],
+      "respostas": [
+        "Sinto muito que isso esteja pesado. Uma etapa de cada vez pode ajudar a organizar o que vem agora.",
+        "Você não precisa resolver tudo hoje. Qual parte merece atenção primeiro?"
+      ]
+    },
+    {
+      "tag": "relacionamentos",
+      "padroes": [
+        "Tive um desentendimento com um amigo.",
+        "Estou preocupado com meu relacionamento.",
+        "Minha família discorda da minha escolha.",
+        "Um amigo parou de falar comigo.",
+        "Não sei como conversar com alguém importante.",
+        "Fiquei magoado com uma pessoa próxima.",
+        "Estou tentando colocar limites numa relação.",
+        "Sinto falta de alguém.",
+        "Meu colega e eu estamos em conflito.",
+        "Quero fazer novas amizades."
+      ],
+      "respostas": [
+        "Isso pode machucar. Se for possível, converse com alguém de confiança sobre o que aconteceu.",
+        "Parece importante para você. Dê espaço ao que sente antes de decidir como responder."
+      ]
+    },
+    {
+      "tag": "decisoes_mudancas",
+      "padroes": [
+        "Preciso tomar uma decisão importante.",
+        "Estou pensando em mudar de curso.",
+        "Não sei qual caminho escolher.",
+        "Uma mudança está me deixando inseguro.",
+        "Tenho duas opções e estou indeciso.",
+        "Estou preocupado com o que vem pela frente.",
+        "Quero pedir ajuda para resolver uma situação.",
+        "Meu plano precisa mudar.",
+        "Estou avaliando uma nova oportunidade.",
+        "Não sei por onde começar."
+      ],
+      "respostas": [
+        "Mudanças podem cansar. Tente identificar uma escolha pequena que esteja ao seu alcance.",
+        "É muita coisa para carregar de uma vez. Vamos separar o que precisa ser resolvido agora."
+      ]
+    }
+  ]
+}

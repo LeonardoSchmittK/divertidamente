@@ -1,0 +1,142 @@
+{
+  "conversas": [
+    {
+      "entrada": "Fui mal numa prova e estou triste.",
+      "variacoes": [
+        "Tirei uma nota baixa e fiquei desanimado.",
+        "A prova foi ruim e isso me deixou para baixo."
+      ],
+      "intencao": "estudos_trabalho",
+      "resposta": "Sinto muito; você provavelmente esperava mais de si. Pode ficar triste sem transformar essa nota numa medida do seu valor. Quando estiver pronto, dá para pensar no que fazer depois."
+    },
+    {
+      "entrada": "Meu amigo se afastou de mim.",
+      "variacoes": [
+        "Sinto que meu amigo não quer mais ficar perto.",
+        "Uma pessoa amiga parou de falar comigo como antes."
+      ],
+      "intencao": "relacionamentos",
+      "resposta": "Isso pode doer muito, especialmente quando você sente falta da pessoa. Se conseguir, diga que percebeu a distância e pergunte se ela gostaria de conversar."
+    },
+    {
+      "entrada": "Estou me sentindo sozinho.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Sinto muito que a solidão esteja tão presente. Você não precisa resolver tudo agora; talvez mandar uma mensagem para alguém seguro seja um começo pequeno."
+    },
+    {
+      "entrada": "Não passei na entrevista de emprego.",
+      "variacoes": [],
+      "intencao": "estudos_trabalho",
+      "resposta": "É doloroso receber um não quando você tinha esperança. Você pode lamentar essa oportunidade e, quando tiver fôlego, decidir se quer pedir um retorno ou tentar outra vaga."
+    },
+    {
+      "entrada": "Estou cansado de tentar e não ver resultado.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Deve ser desgastante se esforçar sem perceber mudança. Talvez hoje você precise de descanso antes de decidir o que fazer; não precisa carregar tudo de uma vez."
+    },
+    {
+      "entrada": "Briguei com alguém que amo.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Uma briga com alguém importante pode deixar um vazio grande. Quando os dois estiverem mais calmos, talvez seja possível falar do que machucou sem tentar resolver tudo numa única conversa."
+    },
+    {
+      "entrada": "Sinto que decepcionei minha família.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Parece que você está se cobrando bastante. O que aconteceu pode importar, mas não resume todo o vínculo de vocês; talvez ajude conversar com alguém da família em quem confia."
+    },
+    {
+      "entrada": "Cometi um erro e não consigo parar de pensar nisso.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "É difícil quando a mente volta ao mesmo momento. Você pode reconhecer o erro e reparar o que for possível, sem exigir de si que seja perfeito."
+    },
+    {
+      "entrada": "Estou com medo do futuro.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "O futuro pode parecer pesado quando muita coisa está indefinida. Você não precisa encontrar todas as respostas hoje; vamos ficar com o que precisa de cuidado agora."
+    },
+    {
+      "entrada": "Meu relacionamento terminou.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Sinto muito. Mesmo quando um término é necessário, a perda pode doer. Tente se dar tempo e procure alguém de confiança para não passar por isso sozinho."
+    },
+    {
+      "entrada": "Tenho dificuldade de pedir ajuda.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Pedir ajuda pode parecer vulnerável, mas você não precisa explicar tudo perfeitamente. Pode começar dizendo a alguém de confiança: 'não estou bem e queria companhia'."
+    },
+    {
+      "entrada": "Estou triste sem saber exatamente por quê.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Você não precisa ter uma explicação pronta para merecer acolhimento. Talvez seja suficiente notar como está se sentindo e cuidar de si com gentileza por enquanto."
+    },
+    {
+      "entrada": "Sinto saudade de alguém que perdi.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "A saudade pode aparecer de muitos jeitos e em momentos inesperados. Se ajudar, compartilhe uma lembrança dessa pessoa com alguém que também a conheceu."
+    },
+    {
+      "entrada": "Não estou conseguindo acompanhar meus estudos.",
+      "variacoes": [],
+      "intencao": "estudos_trabalho",
+      "resposta": "Deve ser frustrante sentir que está ficando para trás. Escolha uma pessoa ou professor com quem possa conversar e explique qual parte está mais difícil."
+    },
+    {
+      "entrada": "Recebi uma crítica e fiquei muito abalado.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Sinto muito que isso tenha te atingido. Você não precisa decidir agora se a crítica é justa; pode descansar e olhar para ela depois, com mais distância."
+    },
+    {
+      "entrada": "Estou decepcionado comigo mesmo.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "É doloroso sentir que você não correspondeu às próprias expectativas. Tente se tratar como trataria alguém de quem gosta: com honestidade, mas sem crueldade."
+    },
+    {
+      "entrada": "Um amigo está passando por algo difícil e não sei ajudar.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Você não precisa ter a frase perfeita para estar presente. Pode perguntar se a pessoa quer conversar ou só companhia, e respeitar o que ela pedir."
+    },
+    {
+      "entrada": "Estou me sentindo sem esperança.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Sinto muito que tudo pareça tão pesado agora. Você merece apoio neste momento; tente falar com alguém de confiança hoje e não fique sozinho com isso."
+    },
+    {
+      "entrada": "Tenho saudade da minha antiga rotina.",
+      "variacoes": [],
+      "intencao": "relacionamentos",
+      "resposta": "Faz sentido sentir falta do que era familiar. Mudanças podem levar tempo; talvez haja uma pequena parte daquela rotina que você possa trazer de volta."
+    },
+    {
+      "entrada": "Hoje foi um dia muito triste.",
+      "variacoes": [],
+      "intencao": "decisoes_mudancas",
+      "resposta": "Sinto muito que hoje tenha sido assim. Você não precisa transformar esse sentimento em uma lição agora; tente fazer algo gentil por si e buscar companhia se puder."
+    },
+    {
+      "entrada": "Tenho uma prova esta semana.",
+      "variacoes": [],
+      "intencao": "estudos_trabalho",
+      "resposta": "Você não precisa resolver tudo hoje. Qual parte merece atenção primeiro?"
+    },
+    {
+      "entrada": "Estou preocupado com os estudos.",
+      "variacoes": [],
+      "intencao": "estudos_trabalho",
+      "resposta": "Sinto muito que isso esteja pesado. Uma etapa de cada vez pode ajudar a organizar o que vem agora."
+    }
+  ]
+}

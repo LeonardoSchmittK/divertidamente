@@ -1,0 +1,46 @@
+{
+  "versao": 1,
+  "arquivo": "dados/intencoes.json",
+  "sha256_do_arquivo": "b294459f7e931a63d55e0043379e102fb3b3f2287a9ac2c474946829cf62dded",
+  "fontes": {
+    "tatoeba": {
+      "nome": "Tatoeba",
+      "natureza": "Frases de exemplo publicadas por colaboradores humanos",
+      "url": "https://tatoeba.org/pt-br/downloads",
+      "termos_url": "https://tatoeba.org/en/terms_of_use",
+      "licenca": "CC BY 2.0 FR",
+      "licenca_url": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "autorizacao_redistribuicao": true,
+      "acesso_em": "2026-11-25",
+      "registros": 125,
+      "criterios": "Frases originais em português no corpus, com campo-base igual a zero e perfil com português brasileiro declarado. A curadoria selecionou frases adequadas ao português brasileiro, eliminou identificadores pessoais do conteúdo e preservou texto e pontuação da publicação. O DivertIA acrescentou as anotações de intenção, família e partição.",
+      "atribuicao": "Os campos autor e referencia creditam o perfil registrado no corpus e a página de origem. Contribuidores incluídos: Ricardo14, MacGyver, JGEN, ska2 e bill.",
+      "exportacoes": [
+        {
+          "url": "https://downloads.tatoeba.org/exports/per_language/por/por_sentences_detailed.tsv.bz2",
+          "publicacao_utc": "2026-11-21T06:30:12Z",
+          "sha256": "801bcb759061280471a5ccded5a9ba759b6df44937fcd575d6076ed2f8aacf73",
+          "uso": "ID, texto original, perfil registrado e datas"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/sentences_base.tar.bz2",
+          "publicacao_utc": "2026-11-21T06:28:49Z",
+          "sha256": "8de112f9f4678ae122bd5cd09608e9e62027d97afbc5f76361f34af854b2a3fc",
+          "uso": "Verificação de frases originais no corpus"
+        },
+        {
+          "url": "https://downloads.tatoeba.org/exports/user_languages.tar.bz2",
+          "publicacao_utc": "2026-11-21T06:28:09Z",
+          "sha256": "7752863c15bdae22b5a4ee4489f625492bb3d0a62f0c395307c822660dae00bb",
+          "uso": "Declaração de proficiência e variedade linguística dos perfis selecionados"
+        }
+      ]
+    },
+    "autoral": {
+      "nome": "Exemplos simulados do DivertIA",
+      "natureza": "Textos elaborados para o projeto com apoio de IA generativa",
+      "registros": 273,
+      "criterios": "Entradas escritas a partir de cenários fictícios plausíveis para preencher lacunas de cobertura. A curadoria manteve expressões coloquiais e incluiu jogos, rolês, comida, sustos e outros episódios cotidianos. A intenção cotidiano foi composta integralmente de exemplos simulados elaborados com apoio de IA generativa."
+    }
+  }
+}
