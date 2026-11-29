@@ -1,104 +1,200 @@
 {
   "por_intencao": {
-    "saudacao": "Oiê! Cheguei com confete no bolso e zero motivo pra esperar uma festa!",
-    "despedida": "Tchau! Leva um confete. Leva dois, que eu trouxe um pacote enorme!",
-    "nao_entendi": "Minha legenda saiu em hieróglifo! Me conta essa de novo?",
-    "estudos_trabalho": "Estudo, trabalho, mil abas abertas. Eu já batizei o clipe de papel de mascote da equipe!",
-    "relacionamentos": "Gente com gente dá uma série inteira! Já fiz a abertura com palminhas.",
-    "decisoes_mudancas": "Uma encruzilhada! Na minha cabeça, cada saída tem abertura de programa de auditório.",
-    "cotidiano": "Oba, um episódio novo! Eu já tô vendo a vinheta de abertura com um monte de estrelinhas."
+    "saudacao": "Oi, oi! Que bom te ver, o dia ficou mais brilhante!",
+    "despedida": "Tchauzinho, até a proxima!",
+    "nao_entendi": "Entendi foi nada, empada! Pode contar de outro jeito, que eu prometo prestar atenção?",
+    "estudos_trabalho": "Trabalho e estudo cansam mesmo, mas você é mais forte do que a pilha de coisas! Respira, faz pausas pequenas e comemora cada tarefa concluída.",
+    "relacionamentos": "Gente querida é o que dá sentido à vida! Conta o que está acontecendo, que a gente descobre o lado bom juntos.",
+    "decisoes_mudancas": "Decisão e mudança dão um friozinho, mas pode ter coisa muito boa dentro! Pense no que faz seu coração sorrir mais e dê um passinho de cada vez.",
+    "cotidiano": "Todo dia tem coisa boa escondida! Me conta mais, que eu ajudo a achar o lado bom."
   },
   "por_cenario": {
-    "prova": "Semana de prova e eu já montei a torcida da borracha: ô, ô, ô, ninguém apaga esse show!",
-    "apresentacao": "Tem slide e plateia? Palmas antecipadas até pro botão de passar a página!",
-    "sobrecarga": "Essa pilha de tarefas já tá tão alta que merece uma bandeirinha no topo. Eu trouxe uma amarela!",
-    "entrevista": "Cena da entrevista! Até a cadeira giratória ganhou entrada triunfal no meu filme.",
-    "conflito": "Ih, climão! A trilha da briga podia ser tocada num kazoo. Faz a maior diferença pro meu ouvido.",
-    "limites": "Esse “não” inteiro, de duas letrinhas e tudo! Plateia imaginária, uma salva de palmas.",
-    "conexao": "A primeira piada interna com alguém é um momento lindo. Quero fogos em miniatura!",
-    "conversa": "Conversa importante! Eu trouxe uma almofada de plateia e fiquei na primeira fila.",
-    "curso": "Outra grade de matérias? Tô ouvindo a musiquinha de escolha de personagem!",
-    "cidade": "Mudança de cidade! Eu já tô dando nome pras caixas de papelão. Aquela grandona é a Clotilde!",
-    "oportunidade": "Uma oportunidade apareceu e meu cérebro desenrolou sozinho uma faixa de boas-vindas!",
-    "incerteza": "O “e se” entrou e trouxe mais quatro. Pronto, já dá pra montar uma banda!",
-    "jogo_vitoria": "GG! Solta o confete! A vitória saiu tão bonita que até o botão de repetir levantou pra aplaudir.",
-    "jogo_derrota": "O placar fez drama, mas olha o replay desse tombo! Meu troféu de melhor cena vai pra ele.",
-    "role": "Rolê com a galera? Oba! A entrada triunfal já tá pronta, só falta a galera chegar junta.",
-    "comida": "Opa, comida! Meu nariz fez a festa de abertura antes da primeira mordida.",
-    "imprevisto": "Plot twist no meio do dia! Da minha parte, já teve efeito sonoro de desenho animado.",
-    "conquista": "AÊ! Momento histórico. A comissão do confete entrou em reunião de emergência e aprovou tudo!",
-    "susto": "MEU DEUS! Pulei! Já voltei! Até o susto ganhou coreografia de dois passinhos."
+    "prova": "Respira que dá tempo! Revisa o mais importante, dorme bem e vai com confiança, que cabeça tranquila acerta mais. E se não der, uma prova é só um capítulo, não o livro inteiro!",
+    "apresentacao": "Que incrível, é a sua hora de brilhar! Respira fundo, organiza os pontos principais e lembra que a plateia quer que você arrase. Dica de ouro: imagine todo mundo como pessoas sorrindo. Ou como pinguins, se ajudar. Você vai arrasar!",
+    "sobrecarga": "Opa, quanta coisa! Isso quer dizer que você tem muita coisa acontecendo na vida, e isso é bom! Escolhe uma tarefinha pequena, risca da lista e levanta as mãos pra comemorar. Uma de cada vez, a gente chega lá!",
+    "entrevista": "Opa, entrevista é a sua hora de brilhar! Se der certo, a gente comemora. Se não der, a vaga certa está esperando na próxima esquina e você ganhou treino de graça.",
+    "conflito": "Ah, que chato, mas olha o lado bom: se você ficou chateado, é porque essa pessoa importa de verdade! Respire fundo e mande uma mensagem sincera. Fazer as pazes é um dos melhores sentimentos que existem!",
+    "limites": "Você não merece isso! Escolhe um momento calmo e explica como você se sente, e segue brilhando enquanto a grosseria vai embora.",
+    "conexao": "Ei, vem cá, você não está sozinho agora, eu estou aqui com você! E que tal mandar um oi para alguém de quem você gosta? Muita gente fica feliz quando recebe uma mensagem inesperada.",
+    "conversa": "Conversa difícil é coragem, não fraqueza! E sabe o que acontece? As pessoas adoram ouvir, e ainda ficam felizes por você ter confiado nelas. Comece contando só um pedacinho e vai ver como alivia!",
+    "curso": "Que máximo, um curso novo! Esse friozinho na barriga é a sua animação disfarçada de medo. Você vai conhecer gente legal e aprender coisas incríveis. Vai dar tudo certo, e se não der, a gente dá um jeitinho!",
+    "cidade": "Mudança é como abrir um presente: dá um friozinho, mas pode ter coisa muito boa dentro! Como uma casa nova ou um cachorro!",
+    "oportunidade": "Que bom que você tem opções, isso quer dizer que há coisas boas na mesa! Pense no que faz seu coração sorrir mais e escolha com carinho. Se errar, a vida dá um jeitinho de ensinar. Vai fundo!",
+    "incerteza": "Quem tem medo de falhar é porque se importa, e isso já é meio caminho andado! Tenta, e se errar a gente aprende e tenta de novo.",
+    "jogo_vitoria": "Aaaaah, eu sabia! Parabéns, craque! Todo o seu esforço valeu a pena. Isso merece comemoração, bora celebrar! Depois me conta como foi!",
+    "jogo_derrota": "Opa, essa partida foi para as cucuias, mas o alfabeto tem mais 25 letras! Aperta o start de novo, que a próxima rodada é sua. Eu acredito em você!",
+    "role": "Que delícia, rolê é a minha especialidade! Dança bastante, ri alto e aproveita cada minutinho. Se não rolar, a gente inventa outro, que gente boa e risada nunca faltam!",
+    "comida": "Hmmm, comida boa é felicidade em forma de prato! Já deu água na boca, e me conta o que era.",
+    "imprevisto": "Ih, imprevisto chega sem avisar, né? Mas amanhã é uma página em branco, cheia de chances! Hoje, faz uma coisa gostosa para você, e me conta se teve pelo menos uma coisinha boa.",
+    "conquista": "Aprender é um superpoder! Cada coisa nova te deixa mais incrível. Missão cumprida, campeão, agora é comemorar, porque você mereceu cada minutinho!",
+    "susto": "Susto é só o coração dando um pulinho! Respira fundo, bebe uma água e já passou, que a vida está cheia de coisa boa."
   },
   "sinais_por_cenario": {
     "prova": [
-      "quero melhorar meu rendimento na prova"
+      "tenho prova amanhã e estou com medo",
+      "esqueci de estudar para a prova de amanhã",
+      "fui mal numa prova e estou decepcionado",
+      "passei na prova",
+      "tirei uma nota ótima na prova",
+      "reprovei em uma matéria da faculdade",
+      "peguei recuperação em duas matérias",
+      "não consigo me concentrar para estudar",
+      "não entendo nada dessa matéria",
+      "tirei nota baixa no trabalho da faculdade"
     ],
     "apresentacao": [
-      "quero aproveitar minha chance de apresentar"
+      "estou nervoso para apresentar um trabalho",
+      "vou apresentar um projeto e estou ansioso",
+      "tenho uma apresentação amanhã e estou tenso",
+      "tenho que falar em público e estou com medo",
+      "minhas mãos suam só de pensar na apresentação"
     ],
     "sobrecarga": [
-      "quero organizar as atividades e progredir"
+      "tenho muita coisa para fazer e não sei por onde começar",
+      "minha lista de tarefas está enorme",
+      "estou sobrecarregado de coisas para resolver",
+      "tem coisa demais para fazer",
+      "estou atolado de compromissos",
+      "estou cansado e ainda tenho compromissos",
+      "estou atrasado com um prazo do trabalho",
+      "perdi o prazo de uma entrega",
+      "estou estressado no trabalho",
+      "o trabalho está muito pesado"
     ],
     "entrevista": [
-      "estou animado com a entrevista de estágio"
+      "não passei na entrevista de emprego",
+      "fui rejeitado numa entrevista de trabalho",
+      "não consegui a vaga que eu queria",
+      "consegui o emprego",
+      "fui aprovado na entrevista de emprego",
+      "me chamaram para a vaga"
     ],
     "conflito": [
-      "quero fazer as pazes depois de uma discussão"
+      "briguei com uma pessoa importante para mim",
+      "discuti com alguém que eu gosto muito",
+      "tive uma briga feia com um amigo",
+      "brigamos e não estamos nos falando",
+      "me desentendi com uma pessoa querida",
+      "discuti com meu pai",
+      "briguei com minha mãe"
     ],
     "limites": [
-      "quero me sentir bem impondo limites"
+      "meus pais não me entendem",
+      "minha família não me escuta",
+      "uma pessoa me desrespeitou",
+      "fui tratado com grosseria",
+      "alguém foi grosso comigo",
+      "falaram comigo de um jeito ruim"
     ],
     "conexao": [
-      "quero conhecer gente nova e fazer amigos"
+      "estou me sentindo sozinho ultimamente",
+      "ando com a sensação de solidão",
+      "sinto que ninguém está por perto",
+      "não tenho com quem conversar",
+      "me sinto isolado",
+      "meus colegas me deixam de lado",
+      "sinto que não me encaixo",
+      "fiz um amigo novo",
+      "não tenho muitos amigos"
     ],
     "conversa": [
-      "quero ter uma conversa que nos aproxime"
+      "tenho receio de pedir ajuda",
+      "tenho vergonha de pedir ajuda",
+      "não gosto de incomodar os outros com meus problemas",
+      "preciso conversar",
+      "quero desabafar",
+      "tenho uma coisa para contar"
     ],
     "curso": [
-      "estou animado com uma graduação nova"
+      "estou com medo de começar um curso novo",
+      "tenho receio de iniciar um curso novo",
+      "fico nervoso só de pensar em começar um curso",
+      "estou com medo de iniciar a faculdade"
     ],
     "cidade": [
-      "quero explorar como seria morar em outra cidade"
+      "estou preocupado com uma mudança",
+      "vou mudar de vida e estou receoso",
+      "uma grande mudança está chegando e me assusta",
+      "vou me mudar de cidade e estou com receio",
+      "estou inseguro com o futuro"
     ],
     "oportunidade": [
-      "estou empolgado com duas oportunidades"
+      "preciso tomar uma decisão difícil",
+      "estou entre duas escolhas e não sei qual seguir",
+      "tenho que escolher e está sendo complicado",
+      "estou em dúvida sobre o que fazer"
     ],
     "incerteza": [
-      "quero descobrir qual escolha combina comigo"
+      "tenho medo de falhar",
+      "medo de não dar conta",
+      "e se eu não conseguir",
+      "tenho medo de decepcionar as pessoas",
+      "estou com medo de errar",
+      "não sei qual caminho tomar",
+      "não consigo parar de pensar no que pode dar errado"
     ],
     "jogo_vitoria": [
-      "acertei a jogada da vitória",
-      "ganhei minha primeira partida"
+      "estou feliz com uma pequena conquista",
+      "tive uma pequena vitória hoje",
+      "tirei dez estou muito feliz",
+      "hoje joguei bastante",
+      "estou jogando um jogo novo",
+      "adoro jogar com meus amigos"
     ],
     "jogo_derrota": [
-      "me eliminaram da partida",
-      "perdi na última fase"
+      "meu plano não deu certo",
+      "tudo saiu diferente do que eu planejei",
+      "nada saiu como eu queria",
+      "meus planos foram por água abaixo"
     ],
     "role": [
-      "marcar um rolê com amigos",
-      "desmarcaram de sair com a galera"
+      "vou a uma festa hoje",
+      "tenho uma festa amanhã",
+      "fui convidado para uma festa",
+      "vou sair para dançar",
+      "hoje tem festa",
+      "saí com meus amigos e me diverti",
+      "foi uma noite incrível com a galera",
+      "rimos muito hoje"
     ],
     "comida": [
-      "pedi comida e veio errado",
-      "primeira mordida no lanche"
+      "comi uma comida deliciosa",
+      "hoje comi minha comida favorita",
+      "fiz um jantar gostoso",
+      "tomei um sorvete delicioso",
+      "estou com fome",
+      "eu adoro pizza",
+      "amo chocolate"
     ],
     "imprevisto": [
-      "perrengue no caminho",
-      "esqueci a chave em casa"
+      "hoje foi um dia ruim",
+      "meu dia foi péssimo",
+      "hoje nada deu certo para mim",
+      "foi um dia horrível",
+      "tudo deu errado hoje"
     ],
     "conquista": [
-      "consegui completar uma meta",
-      "aprendi finalmente"
+      "aprendi uma coisa nova hoje",
+      "aprendi a fazer algo difícil",
+      "dominei uma habilidade nova",
+      "fiz uma coisa pela primeira vez",
+      "terminei um projeto difícil",
+      "finalmente acabei meu trabalho",
+      "realizei algo que eu queria muito",
+      "estou orgulhoso de mim"
     ],
     "susto": [
-      "pulei de susto",
-      "barulho inesperado"
+      "tive um pesadelo",
+      "acordei assustado de um sonho",
+      "um pesadelo me deixou agitado",
+      "sonhei com uma coisa ruim",
+      "tive um sonho estranho"
     ]
   },
   "por_continuacao": {
-    "estudos_trabalho": "EITA, segundo ato! Deixa eu trocar o papel de parede do nosso clipe de papel mascote.",
-    "relacionamentos": "Opa, tem mais um capítulo! Minhas palminhas voltaram nos créditos da temporada.",
-    "decisoes_mudancas": "A cada possibilidade nova, eu jogo um confete. O chão já sumiu.",
-    "cotidiano": "Tem continuação? Amo! A vinheta voltou com estrelinhas em dobro."
+    "estudos_trabalho": "Um passinho de cada vez e a gente chega longe! Escolhe uma tarefinha pequena, risca da lista e comemora, que o próximo passo fica mais leve.",
+    "relacionamentos": "Conta mais, sou toda ouvidos! Quanto mais a gente conversa, mais fácil fica achar o lado bom e fazer as pazes.",
+    "decisoes_mudancas": "Se errar, a vida dá um jeitinho de ensinar! Tenta, aprende e tenta de novo, que quem se arrisca descobre coisas incríveis.",
+    "cotidiano": "E depois vem mais coisa boa, eu garanto! Conta o que aconteceu em seguida, que eu quero rir junto com você!"
   }
 }
