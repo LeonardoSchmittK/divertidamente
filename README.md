@@ -1,64 +1,362 @@
 # DivertIA
 
-Mande uma situação e veja seis personagens reagirem. Alegria faz festa, Raiva se indigna, Medo ouve sirenes, Nojinho torce o nariz, Tristeza faz drama e Ansiedade já imaginou o próximo episódio. Em cenas como uma vitória no jogo, as emoções também respondem umas às outras. É um chatbot de entretenimento para público jovem, com humor e perspectivas ficcionais sobre a mesma mensagem.
+Mande uma situação e veja seis personagens reagirem. Alegria faz festa, Raiva se indigna, Medo ouve sirenes, Nojinho torce o nariz, Tristeza faz drama e Ansiedade já imaginou o próximo episódio.
+
+Em situações como uma vitória no jogo, as emoções também podem responder umas às outras, criando pequenas cenas com diálogos entre os personagens.
+
+O DivertIA é um chatbot de entretenimento em português, desenvolvido para o público jovem. Seu objetivo é transformar situações do cotidiano em reações bem-humoradas, apresentadas por seis perspectivas emocionais fictícias sobre uma mesma mensagem.
 
 ## Rodar a primeira cena
 
-No Windows, use Python 3.12 de 64 bits. Se a pasta `.venv` já existir, comece pela instalação das dependências. [Downloads do Python](https://www.python.org/downloads/)
+No Windows, utilize Python 3.12 de 64 bits. Se a pasta `.venv` já existir, comece pela instalação das dependências.
 
-~~~powershell
+[Downloads do Python](https://www.python.org/downloads/)
+
+```powershell
 py -3.12 -m venv .venv
 $python = '.\.venv\Scripts\python.exe'
 & $python -m pip install -r requirements.txt
 & $python chatbot.py
-~~~
+```
 
-Experimente **Ganhei a partida no último segundo!** e em seguida **Contem mais!**. O terminal mostra as falas na ordem e aguarda entre elas. Use `--ritmo rapido`, `--ritmo pausado` ou `--ritmo instantaneo` para ajustar a leitura. `--emocao medo --debug` mostra a voz de referência isoladamente. Para macOS ou Linux, crie o ambiente com `python3.12 -m venv .venv` e use `.venv/bin/python`.
+Se o ambiente virtual já existir, basta definir o interpretador e executar o chatbot:
 
-Medo tem pesos próprios treinados e publicados. As outras cinco vozes funcionam na demonstração com suas bases de falas e a classificação de Medo. Cada integrante ainda treina e valida sua perspectiva. O [passo a passo individual](docs/treinamento.md) começa pela base pronta e indica os arquivos que cada pessoa deve entregar.
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+& $python chatbot.py
+```
 
-## API e ritmo da cena
+Experimente:
 
-Execute `& $python servidor.py` para abrir a API em `http://127.0.0.1:5000`.
+- `Ganhei a partida no último segundo!`
+- `Contem mais!`
+
+O terminal apresenta as falas na ordem da cena e aguarda o tempo recomendado entre elas.
+
+É possível ajustar a velocidade de exibição:
+
+```powershell
+& $python chatbot.py --ritmo rapido
+& $python chatbot.py --ritmo pausado
+& $python chatbot.py --ritmo instantaneo
+```
+
+Para visualizar uma emoção isoladamente, utilize:
+
+```powershell
+& $python chatbot.py --emocao nojinho --debug
+```
+
+Para macOS ou Linux, crie o ambiente com `python3.12 -m venv .venv` e utilize `.venv/bin/python` no lugar do interpretador do Windows.
+
+## Treinamento das emoções
+
+O DivertIA possui uma estrutura que permite desenvolver e treinar as perspectivas de cada emoção individualmente. Cada personagem conta com dados de entrada, sinais de reconhecimento e respostas próprias.
+
+Atualmente, Medo possui pesos próprios treinados e publicados. As demais emoções também possuem suas bases de falas e podem passar pelo processo individual de treinamento e validação. O tutorial do Nojinho documenta esse procedimento na prática.
+
+### Como funciona o treinamento do Nojinho
+
+O processo envolve três arquivos principais:
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `dados/intencoes.json` | Exemplos de frases utilizados pelo classificador para aprender as intenções. |
+| `dados/cenarios.json` | Cenários compartilhados e sinais utilizados para reconhecer situações específicas. |
+| `emocoes/nojinho/dados_respostas.json` | Falas gerais e específicas que representam a personalidade do Nojinho. |
+
+O desenvolvimento de uma nova situação segue estas etapas:
+
+**1. Adicionar exemplos de entrada**
+
+São incluídas novas frases em `dados/intencoes.json`, identificadas por campos como `id`, `texto`, `intencao`, `particao`, `fonte` e `grupo`.
+
+As frases são separadas em três partições:
+
+- `treino`: exemplos utilizados para ensinar o classificador.
+- `validacao`: exemplos utilizados para ajustar o modelo.
+- `teste`: exemplos reservados para avaliar o resultado final.
+
+Exemplos de um mesmo grupo não devem ser distribuídos entre partições diferentes.
+
+**2. Criar ou ampliar cenários**
+
+Em `dados/cenarios.json`, cada cenário possui um identificador, uma intenção e pelo menos dois sinais de reconhecimento.
+
+Esses sinais representam diferentes maneiras pelas quais uma situação pode aparecer em uma conversa.
+
+**3. Escrever as respostas do personagem**
+
+O arquivo `emocoes/nojinho/dados_respostas.json` organiza as falas em quatro categorias:
+
+- `por_intencao`: respostas gerais para cada intenção.
+- `por_cenario`: respostas específicas para situações reconhecidas.
+- `sinais_por_cenario`: expressões utilizadas para recuperar respostas específicas.
+- `por_continuacao`: respostas para mensagens como "e depois?" e "conta mais".
+
+As falas devem ter entre 4 e 80 palavras, mantendo a personalidade exagerada do personagem e respeitando as pessoas.
+
+**4. Atualizar os hashes dos dados**
+
+Após modificar `dados/intencoes.json`, é necessário atualizar o SHA-256 correspondente em `dados/fontes.json`.
+
+```powershell
+Get-FileHash .\dados\intencoes.json -Algorithm SHA256
+```
+
+Esse procedimento permite relacionar os dados utilizados ao identificador de sua versão.
+
+**5. Validar os dados**
+
+```powershell
+& $python validar_dados.py
+```
+
+A validação verifica campos obrigatórios, intenções, partições, fontes, duplicações, hashes, cenários e respostas.
+
+**6. Treinar o modelo**
+
+```powershell
+& $python treinar.py nojinho --seed 42
+```
+
+Os pesos e resultados do treinamento são salvos em `emocoes/nojinho/modelo.json`.
+
+A utilização da mesma semente ajuda a reproduzir o treinamento.
+
+**7. Avaliar o resultado**
+
+```powershell
+& $python avaliar.py --emocao nojinho
+```
+
+Os resultados são gerados em `avaliacao/resultados/nojinho/`, incluindo métricas, matriz de confusão, casos classificados, diálogos, cenas e registros de revisão humana.
+
+O mesmo fluxo pode ser utilizado como referência para o desenvolvimento das demais emoções.
+
+Consulte o [tutorial de treinamento do Nojinho](docs/tutorial-nojinho.md) para obter os exemplos completos e as instruções de cada etapa.
+
+## API e ritmo das cenas
+
+O projeto também disponibiliza uma API para integração com outras aplicações, incluindo uma futura interface em React.
+
+Inicie o servidor:
+
+```powershell
+& $python servidor.py
+```
+
+A API ficará disponível em:
+
+`http://127.0.0.1:5000`
+
+### Rotas disponíveis
 
 | Rota | Operação |
 | --- | --- |
-| `GET /api/emocoes` | Mostra disponibilidade e `modo_modelo` de cada voz. `base` usa a referência e `treinado` indica pesos próprios. |
-| `POST /api/pensamento` | Recebe uma mensagem e devolve `respostas` por emoção e a sequência em `cena`. |
+| `GET /api/emocoes` | Informa a disponibilidade e o `modo_modelo` de cada emoção. |
+| `POST /api/pensamento` | Recebe uma mensagem e retorna as respostas e a sequência da cena. |
 | `POST /api/pensamento/emocao/<emocao>` | Retorna uma reação individual. |
 | `POST /api/sessoes` | Cria uma sessão e devolve o UUID `sessao_id`. |
-| `DELETE /api/sessoes/<sessao_id>` | Apaga a sessão e seu contexto. |
+| `DELETE /api/sessoes/<sessao_id>` | Exclui uma sessão e seu contexto. |
 
-~~~powershell
+O campo `modo_modelo` indica a situação de cada personagem:
+
+- `base`: utiliza a configuração de referência.
+- `treinado`: possui pesos próprios treinados.
+
+### Exemplo de utilização da API
+
+Com o servidor em execução, utilize o PowerShell:
+
+```powershell
 $api = 'http://127.0.0.1:5000/api'
+
 $sessao = (Invoke-RestMethod "$api/sessoes" -Method Post).sessao_id
-$json = @{ pensamento = 'Ganhei a partida no último segundo!'; sessao_id = $sessao } | ConvertTo-Json
-$cena = Invoke-RestMethod "$api/pensamento" -Method Post -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($json))
+
+$json = @{
+    pensamento = 'Ganhei a partida no último segundo!'
+    sessao_id = $sessao
+} | ConvertTo-Json
+
+$cena = Invoke-RestMethod "$api/pensamento" `
+    -Method Post `
+    -ContentType 'application/json; charset=utf-8' `
+    -Body ([Text.Encoding]::UTF8.GetBytes($json))
+
 $cena.cena.eventos | Format-Table tipo, emocao, alvo, inicio_ms, duracao_ms, texto
+
 Invoke-RestMethod "$api/sessoes/$sessao" -Method Delete
-~~~
+```
 
-`cena.eventos` é a lista em ordem de exibição. Cada elemento inclui `tipo` (`reacao` ou `replica`), `emocao`, `texto`, `inicio_ms` e `duracao_ms`. A réplica indica também `alvo`. `cena.gancho` identifica o cenário que disparou o diálogo, quando houver. `cena.duracao_ms` é o fim do último evento. O tempo recomendado é proporcional à fala, com 210 ms por palavra e mínimo de 1.600 ms. A API devolve a sequência imediatamente. O terminal aplica os tempos e a futura interface pode usar o mesmo cronograma.
+### Estrutura dos eventos
 
-`pensamento` aceita até 2.000 caracteres. O `sessao_id` é opcional. Com ele, o SQLite guarda até seis turnos e 2.400 caracteres por sessão e emoção, até 600 por turno. `contexto` continua aceitando itens como `{"papel":"user","texto":"..."}` em chamadas avulsas. Rode o terminal com `--sessao nova` e depois `--sessao UUID` para reaproveitar uma conversa entre processos. O arquivo padrão é `var/memoria.sqlite3` e pode ser escolhido via `DIVERTIA_MEMORIA_DB`. A exclusão de sessão é explícita.
+A propriedade `cena.eventos` contém a sequência de exibição das falas.
 
-O React pode integrar o agregado para exibir a cena inteira e enviar o UUID da sessão a cada mensagem. A rota individual continua atendendo o contrato atual.
+Cada evento apresenta:
 
-## Como o chatbot decide
+| Campo | Descrição |
+| --- | --- |
+| `tipo` | Identifica uma `reacao` ou `replica`. |
+| `emocao` | Personagem responsável pela fala. |
+| `texto` | Conteúdo da resposta. |
+| `inicio_ms` | Momento de início do evento. |
+| `duracao_ms` | Tempo recomendado para exibição. |
+| `alvo` | Personagem ao qual uma réplica é direcionada. |
 
-1. A validação confere a entrada. Uma regra prioritária reconhece algumas declarações explícitas de risco e devolve encaminhamento, com a cena vazia.
-2. A regressão logística classifica o assunto a partir de TF-IDF de palavras e caracteres. As quatro categorias de conteúdo são cotidiano, estudos e trabalho, relações e decisões. Saudações, despedidas e mensagens com informação insuficiente têm rotas próprias.
-3. A recuperação por similaridade compara a entrada a sinais de cenários. Cada emoção tem seus próprios sinais e falas. Afirmações sem categoria aceita podem produzir uma reação livre, e entradas curtas ou perguntas incompreendidas pedem contexto em personagem.
-4. O motor encadeia as seis reações. Um cenário com roteiro recebe até duas réplicas se houver convergência entre as vozes e as falas envolvidas forem do mesmo assunto.
+A cena também pode apresentar:
 
-A base tem **398 entradas versionadas**, entre 271 de treino, 61 de validação e 66 de teste. Há 125 frases humanas do Tatoeba e 273 exemplos simulados com apoio de IA. As seis vozes cobrem 19 cenários. Nove deles têm réplicas autorais. [Dados e atribuição](dados/README.md)
+- `cena.gancho`: identifica o cenário que originou o diálogo, quando disponível.
+- `cena.duracao_ms`: indica o término do último evento.
+
+O tempo recomendado é proporcional ao tamanho da fala, utilizando 210 ms por palavra, com duração mínima de 1.600 ms.
+
+A API retorna a sequência imediatamente. O terminal aplica os intervalos de exibição, permitindo que uma futura interface utilize o mesmo cronograma.
+
+## Memória e continuidade das conversas
+
+O chatbot permite manter o contexto de uma conversa por meio de sessões identificadas por UUID.
+
+O campo `sessao_id` é opcional. Quando informado, o SQLite armazena:
+
+- Até seis turnos por sessão.
+- Até 2.400 caracteres por sessão e emoção.
+- Limite de 600 caracteres por turno.
+
+Também é possível enviar o campo `contexto` em chamadas individuais, utilizando itens como:
+
+```json
+{
+  "papel": "user",
+  "texto": "Ganhei a partida no último segundo!"
+}
+```
+
+Para reutilizar uma sessão entre diferentes execuções do terminal:
+
+```powershell
+& $python chatbot.py --sessao nova
+& $python chatbot.py --sessao UUID
+```
+
+O banco de memória padrão é `var/memoria.sqlite3`, podendo ser alterado pela variável de ambiente `DIVERTIA_MEMORIA_DB`.
+
+A exclusão da sessão é explícita e pode ser realizada pela rota `DELETE /api/sessoes/<sessao_id>`.
+
+## Como funciona o mecanismo de PLN
+
+O DivertIA possui um mecanismo próprio de Processamento de Linguagem Natural (PLN), combinando validação, classificação supervisionada, recuperação por similaridade e montagem de respostas por regras.
+
+O funcionamento é dividido em quatro etapas principais:
+
+**1. Validação da entrada**
+
+A mensagem passa por verificações iniciais. Uma regra prioritária reconhece algumas declarações explícitas de risco e retorna um encaminhamento apropriado, sem gerar uma cena.
+
+**2. Classificação supervisionada**
+
+O sistema utiliza regressão logística com TF-IDF de palavras e caracteres para identificar o assunto da mensagem.
+
+As categorias de conteúdo são:
+
+- Cotidiano.
+- Estudos e trabalho.
+- Relacionamentos.
+- Decisões e mudanças.
+
+Saudações, despedidas e mensagens com informações insuficientes possuem tratamentos específicos.
+
+**3. Recuperação por similaridade**
+
+Após a classificação, o sistema compara a mensagem com sinais previamente cadastrados para recuperar cenários e respostas relacionadas.
+
+Cada emoção possui seus próprios sinais e falas. Quando não existe uma categoria aceita, o sistema pode gerar uma reação livre ou solicitar mais contexto em personagem.
+
+**4. Montagem das cenas**
+
+O motor organiza as seis reações e verifica a possibilidade de criar interações entre os personagens.
+
+Quando existe um cenário com roteiro, podem ser adicionadas até duas réplicas, desde que haja convergência entre as emoções e as falas estejam relacionadas ao mesmo assunto.
+
+## Base de dados e organização
+
+A base utilizada pelo projeto possui 398 entradas versionadas, distribuídas da seguinte maneira:
+
+| Partição | Quantidade |
+| --- | ---: |
+| Treino | 271 |
+| Validação | 61 |
+| Teste | 66 |
+| **Total** | **398** |
+
+Quanto à origem dos exemplos:
+
+- 125 frases humanas provenientes do Tatoeba.
+- 273 exemplos simulados com apoio de inteligência artificial.
+
+As seis emoções abrangem 19 cenários, sendo nove deles com réplicas autorais.
+
+Os dados possuem identificação de origem e organização por partições, permitindo acompanhar sua utilização durante o treinamento e a avaliação.
+
+Consulte [Dados e atribuição](dados/README.md) para mais informações.
 
 ## Verificar a entrega A3
 
-~~~powershell
+Antes de considerar as alterações concluídas, execute as verificações:
+
+```powershell
 & $python validar_dados.py
 & $python -m unittest discover -s tests -v
 & $python avaliar.py --emocao medo
-~~~
+& $python avaliar.py --emocao nojinho
+```
 
-Consulte os [resultados de Medo](avaliacao/resultados/medo/analise.md), o [roteiro de defesa](docs/plano-a3.md) e o [relatório técnico](docs/relatorio-tecnico.pdf). A avaliação automática mede intenção, contexto, sequência da cena e presença de réplicas. A graça, o contraste das vozes e o tempo percebido fazem parte da revisão humana.
+Os testes automatizados verificam o funcionamento das diferentes partes do sistema, enquanto a avaliação individual permite observar o desempenho de cada emoção.
+
+Os resultados de treinamento e avaliação ficam organizados em `avaliacao/resultados/`.
+
+Documentos complementares:
+
+- [Resultados de Medo](avaliacao/resultados/medo/analise.md)
+- [Tutorial de treinamento do Nojinho](docs/tutorial-nojinho.md)
+- [Roteiro de defesa](docs/plano-a3.md)
+- [Relatório técnico](docs/relatorio-tecnico.pdf)
+
+A avaliação automática considera intenção, contexto, sequência das cenas e presença de réplicas. Já aspectos como humor, contraste entre personagens, identidade emocional e respeito precisam também passar por revisão humana.
+
+## Próximos passos
+
+Para ampliar o projeto, algumas melhorias podem ser desenvolvidas:
+
+- Treinar e validar as seis emoções com pesos próprios.
+- Ampliar os exemplos de linguagem natural e suas reformulações.
+- Desenvolver novos cenários e diálogos entre personagens.
+- Avaliar o comportamento do chatbot em diferentes sessões.
+- Ampliar os testes com usuários do público-alvo.
+- Reforçar o monitoramento de respostas que possam fugir do contexto seguro do entretenimento.
+
+O objetivo é tornar as seis personalidades cada vez mais distintas, mantendo a coerência das respostas e a qualidade das interações.
+
+## Contribuição
+
+Para contribuir com o projeto, confira primeiro as alterações realizadas:
+
+```powershell
+git status --short
+git diff --stat
+```
+
+Adicione somente os arquivos relacionados à sua contribuição. Por exemplo, para o treinamento do Nojinho:
+
+```powershell
+git add dados/intencoes.json dados/cenarios.json dados/fontes.json
+git add emocoes/nojinho/dados_respostas.json
+git add emocoes/nojinho/modelo.json
+git add avaliacao/resultados/nojinho
+
+git diff --cached --stat
+git commit -m "treino: configura a perspectiva nojinho"
+git push
+```
+
+Não inclua ambientes virtuais, arquivos temporários ou dados locais desnecessários no repositório.
