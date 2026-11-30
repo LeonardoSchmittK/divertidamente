@@ -37,16 +37,34 @@
       "cansa ser julgado na apresentação do seminário"
     ],
     "sobrecarga": [
-      "me irrita receber tantas tarefas de uma vez"
+      "me irrita receber tantas tarefas de uma vez",
+      "estou fazendo tudo sozinho",
+      "ningu?m divide as tarefas comigo",
+      "tenho tarefas demais para resolver",
+      "estou sobrecarregado com tantas responsabilidades",
+      "ningu?m me ajuda com o trabalho",
+      "estou cansado de carregar tudo nas costas"
     ],
     "entrevista": [
       "o recrutador não foi claro sobre a vaga"
     ],
     "conflito": [
-      "fiquei com raiva depois da briga"
+      "fiquei com raiva depois da briga",
+      "meu amigo mentiu para mim",
+      "me enganaram e ainda me culparam",
+      "colocaram a culpa em mim",
+      "mentiram na minha cara",
+      "meu amigo me traiu e mentiu",
+      "fui acusado por algo que n?o fiz"
     ],
     "limites": [
-      "estou irritado com quem ignora meu limite"
+      "estou irritado com quem ignora meu limite",
+      "n?o respeitam meus limites",
+      "ignoram quando digo n?o",
+      "continuam insistindo depois da minha recusa",
+      "n?o aceitam que eu n?o quero",
+      "invadem meu espa?o mesmo depois de pedir para parar",
+      "ningu?m respeita minha decis?o"
     ],
     "conexao": [
       "é chato quando sempre me deixam fora do grupo"
@@ -84,7 +102,10 @@
     ],
     "imprevisto": [
       "perrengue no caminho",
-      "esqueci a chave em casa"
+      "esqueci a chave em casa",
+      "meu computador travou novamente",
+      "meu pc congelou",
+      "a tela do computador congelou"
     ],
     "conquista": [
       "consegui completar uma meta",
