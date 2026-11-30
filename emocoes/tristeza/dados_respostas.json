@@ -1,104 +1,144 @@
 {
   "por_intencao": {
-    "saudacao": "Oi… trouxe uma playlist tão triste que o fone pediu colo.",
-    "despedida": "Tchau… vou deixar o cursor piscando. É meu jeito de acenar.",
-    "nao_entendi": "Perdi o fio da história. Me conta de novo antes que ele vire novelo?",
-    "estudos_trabalho": "Minha caneta já deitou de lado. Faz parte da decoração do drama acadêmico.",
-    "relacionamentos": "Eu já coloquei um pianinho de fundo. A conversa encostou no botão de nota menor.",
-    "decisoes_mudancas": "Toda escolha tem uma opção que fica olhando pela janela. Já desenhei gotinhas no vidro dela.",
-    "cotidiano": "Então tá. Vou pôr essa cena na minha coletânea de dias com efeito de garoa."
+    "saudacao": "Oi, estou aqui com você. Como está se sentindo neste momento?",
+    "despedida": "Cuide de você com carinho. Espero que encontre um pouco de conforto hoje.",
+    "nao_entendi": "Não consegui compreender muito bem. Você pode me contar de outra forma?",
+    "estudos_trabalho": "Parece que essa situação está pesando bastante. Quer me contar o que aconteceu?",
+    "relacionamentos": "Relações podem mexer muito com nossos sentimentos. Estou aqui para te ouvir.",
+    "decisoes_mudancas": "Mudanças e decisões podem trazer insegurança. Vamos conversar sobre o que está te preocupando?",
+    "cotidiano": "Sinto que isso deixou seu dia mais difícil. Quer conversar um pouco sobre isso?"
   },
   "por_cenario": {
-    "prova": "Quando alguém diz “podem virar a folha”, minha alma toca uma nota longa no piano.",
-    "apresentacao": "O botão de mudar o slide fica tão sozinho ali. Eu me emociono antes mesmo do título.",
-    "sobrecarga": "Se eu chorar em cima da lista, será que a tinta borra três tarefas?",
-    "entrevista": "Todo “a gente entra em contato” tem um eco comprido. O meu tá em dó menor.",
-    "conflito": "O climão ficou sentado na mesa, balançando os pés. Nem sabe a saudade que faz uma conversa leve.",
-    "limites": "O meu “não” saiu baixinho. Mesmo assim, merece um piano de cauda inteiro.",
-    "conexao": "Já toquei uma nota triste pra cadeira vazia. Ela é ótima ouvinte, a cadeira.",
-    "conversa": "Minha fala imaginária veio com um intervalo enorme. Até a vírgula precisou sentar.",
-    "curso": "A grade antiga tá olhando minha mala como quem percebe que acabou a temporada.",
-    "cidade": "Quero saber se o barulhinho do portão cabe numa caixa. É o que eu guardava primeiro.",
-    "oportunidade": "A proposta chegou e eu já tô com saudade da versão de mim que ainda não sabia dela.",
-    "incerteza": "As duas opções na janela e eu no meio, com uma pasta chamada “talvez final definitivo”.",
-    "jogo_vitoria": "Que bonito. Até o placar me emocionou… e agora ele vai sumir quando fechar a tela.",
-    "jogo_derrota": "Meu controle ficou deitado de lado. Acho que a gente tá vivendo o luto pelo último ponto.",
-    "role": "Todo rolê tem um banco de praça que fica pra trás. Eu já compus a música dele.",
-    "comida": "A parte mais triste do lanche é a última mordida. A segunda é ouvir a embalagem vazia.",
-    "imprevisto": "O imprevisto entrou e a minha playlist trocou de faixa sozinha. Agora tem violoncelo.",
-    "conquista": "Ai, que bonito. Vou chorar um pouquinho. Dessa vez a lágrima veio toda convencida.",
-    "susto": "Foi só um susto. Agora meu coração tá fazendo um solo lento em cima da bateria."
+    "prova": "É frustrante quando uma prova não sai como esperávamos. Isso não define sua capacidade, nem apaga tudo o que você estudou.",
+    "apresentacao": "Apresentar algo pode ser muito difícil quando estamos inseguros. Mesmo que não tenha sido perfeito, você enfrentou esse momento.",
+    "sobrecarga": "Parece que você está tentando carregar coisa demais ao mesmo tempo. Você merece uma pausa e não precisa resolver tudo agora.",
+    "entrevista": "Sinto muito que essa entrevista não tenha dado certo. Uma resposta negativa não significa que você não seja capaz ou merecedor.",
+    "conflito": "Discussões com alguém importante podem deixar um vazio doloroso. Seus sentimentos merecem espaço, mesmo que ainda não saiba como resolver isso.",
+    "limites": "É difícil estabelecer limites quando temos medo de decepcionar alguém. Cuidar de si também é importante, mesmo que isso seja desconfortável.",
+    "conexao": "Sentir falta de conexão pode ser muito solitário. Você merece relações em que possa ser ouvido e acolhido de verdade.",
+    "conversa": "Parece que aquela conversa ficou atravessada dentro de você. Às vezes precisamos de tempo para entender o que sentimos e o que gostaríamos de dizer.",
+    "curso": "Ter dúvidas sobre o curso pode ser angustiante. Você não precisa decidir todo o seu futuro de uma vez; podemos pensar nisso aos poucos.",
+    "cidade": "Mudar de cidade ou imaginar essa mudança pode trazer saudade e medo. É compreensível sentir falta do que é familiar.",
+    "oportunidade": "Perder ou deixar passar uma oportunidade pode doer bastante. Isso não significa que todas as portas se fecharam para você.",
+    "incerteza": "Não saber o que vem pela frente pode cansar emocionalmente. Você não precisa ter todas as respostas neste momento.",
+    "jogo_vitoria": "Mesmo em uma vitória, às vezes o sentimento não é tão simples quanto parece. Quer me contar o que ficou faltando para você?",
+    "jogo_derrota": "Perder pode ser decepcionante, principalmente quando você se dedicou. Tente não transformar esse resultado em uma medida do seu valor.",
+    "role": "Parece que esse momento social não foi tão leve quanto você esperava. Tudo bem precisar de um tempo para se recuperar.",
+    "comida": "Às vezes, até uma situação simples do cotidiano pode pesar quando já estamos tristes. Seja gentil consigo enquanto tenta entender o que aconteceu.",
+    "imprevisto": "Um imprevisto pode deixar tudo mais difícil quando você já está no limite. Vamos respirar e pensar apenas no próximo passo possível.",
+    "conquista": "Você conseguiu algo importante, mas talvez esteja difícil sentir alegria agora. Isso não diminui o valor da sua conquista nem o esforço que fez.",
+    "susto": "Levar um susto pode deixar a gente abalado mesmo depois que passa. Tente se acolher e dar um tempo para se sentir seguro novamente."
+  },
+  "por_continuacao": {
+    "estudos_trabalho": "O que mais te machucou nessa situação: o resultado, a cobrança ou a sensação de não ter sido suficiente?",
+    "relacionamentos": "O que você gostaria que essa pessoa entendesse sobre como você se sente?",
+    "decisoes_mudancas": "Qual parte dessa decisão parece mais difícil ou assustadora para você neste momento?",
+    "cotidiano": "O que poderia tornar este momento um pouco mais suportável para você?"
   },
   "sinais_por_cenario": {
     "prova": [
-      "fico desanimado só de pensar na prova"
+      "fui mal e estou triste",
+      "estudei e não consegui",
+      "minha nota me decepcionou",
+      "Fui mal numa prova e estou triste.",
+      "Tirei uma nota baixa e fiquei desanimado.",
+      "A prova foi ruim e isso me deixou para baixo."
     ],
     "apresentacao": [
-      "fiquei triste por não conseguir apresentar"
+      "fiquei nervoso e me senti péssimo",
+      "minha apresentação foi ruim",
+      "estou com vergonha do que aconteceu"
     ],
     "sobrecarga": [
-      "estou sem ânimo com tantas tarefas atrasadas"
+      "estou cansado de tudo",
+      "não consigo dar conta",
+      "sinto que estou no meu limite",
+      "Não estou conseguindo acompanhar meus estudos."
     ],
     "entrevista": [
-      "fiquei desanimado com o resultado da entrevista"
+      "não passei na entrevista",
+      "fui rejeitado no processo",
+      "estou triste por não conseguir a vaga",
+      "Não passei na entrevista de emprego."
     ],
     "conflito": [
-      "a discussão com minha amiga me deixou triste"
+      "briguei com alguém importante",
+      "estou magoado com essa pessoa",
+      "a discussão me deixou triste",
+      "Briguei com alguém que amo."
     ],
     "limites": [
-      "fico triste quando a família ignora meus limites"
+      "não consigo dizer não",
+      "me sinto culpado por impor limites",
+      "tenho medo de decepcionar"
     ],
     "conexao": [
-      "sinto saudade e vontade de ter amigos por perto"
+      "me sinto sozinho",
+      "ninguém parece me entender",
+      "sinto falta de ter alguém por perto",
+      "Meu amigo se afastou de mim.",
+      "Sinto que meu amigo não quer mais ficar perto.",
+      "Uma pessoa amiga parou de falar comigo como antes."
     ],
     "conversa": [
-      "não sei como contar que essa conversa me machucou"
+      "a conversa me deixou mal",
+      "não consegui falar o que sentia",
+      "fiquei pensando no que eu disse"
     ],
     "curso": [
-      "fico triste com a ideia de deixar o curso"
+      "não sei se escolhi o curso certo",
+      "estou desanimado com a faculdade",
+      "tenho medo de estar no caminho errado"
     ],
     "cidade": [
-      "vou sentir saudade se sair da minha cidade"
+      "estou com saudade de casa",
+      "não me adaptei à cidade",
+      "a mudança está sendo difícil"
     ],
     "oportunidade": [
-      "fico triste de ter que deixar uma oportunidade"
+      "perdi uma oportunidade importante",
+      "não consegui essa chance",
+      "estou decepcionado comigo"
     ],
     "incerteza": [
-      "a dúvida me deixa triste com o que posso perder"
+      "tenho medo do futuro",
+      "não sei o que vai acontecer",
+      "essa dúvida está me consumindo"
     ],
     "jogo_vitoria": [
-      "acertei a jogada da vitória",
-      "ganhei minha primeira partida"
+      "ganhei mas não estou feliz",
+      "achei que ia me sentir melhor",
+      "não consigo comemorar"
     ],
     "jogo_derrota": [
-      "me eliminaram da partida",
-      "perdi na última fase"
+      "perdi e fiquei muito triste",
+      "estou frustrado com a derrota",
+      "não consigo aceitar que perdi"
     ],
     "role": [
-      "marcar um rolê com amigos",
-      "desmarcaram de sair com a galera"
+      "me senti deslocado na festa",
+      "não consegui aproveitar o rolê",
+      "voltei para casa me sentindo sozinho"
     ],
     "comida": [
-      "pedi comida e veio errado",
-      "primeira mordida no lanche"
+      "nem isso conseguiu me animar",
+      "estou sem vontade de comer",
+      "fiquei triste com essa situação"
     ],
     "imprevisto": [
-      "perrengue no caminho",
-      "esqueci a chave em casa"
+      "deu tudo errado de repente",
+      "esse imprevisto acabou comigo",
+      "não estava preparado para isso"
     ],
     "conquista": [
-      "consegui completar uma meta",
-      "aprendi finalmente"
+      "consegui mas não consigo ficar feliz",
+      "achei que minha conquista me faria melhor",
+      "não sinto orgulho de mim"
     ],
     "susto": [
-      "pulei de susto",
-      "barulho inesperado"
+      "levei um susto e fiquei abalado",
+      "ainda estou assustado",
+      "me senti muito vulnerável"
     ]
-  },
-  "por_continuacao": {
-    "estudos_trabalho": "Já tá chovendo do lado de dentro do meu estojo também.",
-    "relacionamentos": "O pianinho voltou. Errou a nota e ficou triste consigo mesmo.",
-    "decisoes_mudancas": "Um novo “e se”. Vou guardar do lado dos outros, na seção de finais alternativos.",
-    "cotidiano": "Essa parte vai de bônus depois dos créditos, com a garoa em câmera lenta."
   }
 }
