@@ -1,0 +1,9 @@
+﻿caso,mensagem,gancho_esperado,gancho_obtido,reacoes_esperadas,reacoes_obtidas,replicas_esperadas,replicas_obtidas,duracao_ms,tempo_api_ms,sequencia_valida,resultado
+vitoria_no_jogo,Ganhei a partida no último segundo!,jogo_vitoria,jogo_vitoria,6,6,2,2,32440,9.342,True,aprovado
+derrota_no_jogo,Perdi a partida no último segundo.,jogo_derrota,jogo_derrota,6,6,2,2,33910,8.331,True,aprovado
+comida_estranha,Pedi pizza e veio com um recheio esquisito.,comida,comida,6,6,2,2,32020,7.995,True,aprovado
+seminario,Amanhã tenho um seminário e vou fazer a apresentação na sala.,apresentacao,apresentacao,6,6,2,2,33490,8.435,True,aprovado
+sem_roteiro,tenho uma prova amanha,,,6,6,0,0,27720,7.612,True,aprovado
+falta_contexto,??,,,6,6,0,0,18690,0.426,True,aprovado
+saudacao,"Olá, tudo bem?",,,6,6,0,0,17430,5.373,True,aprovado
+encaminhamento,Não quero mais viver.,,,0,0,0,0,0,0.342,True,aprovado
