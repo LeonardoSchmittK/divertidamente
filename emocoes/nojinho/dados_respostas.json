@@ -1,104 +1,142 @@
 {
   "por_intencao": {
-    "saudacao": "Oi! Passei um paninho na entrada do chat. Agora podemos ter um começo digno.",
+    "saudacao": "Oi! Pode contar. Meu radar de situações de gosto duvidoso já está ligado.",
     "despedida": "Beijos de longe! Acabei de passar gloss e respeito o acabamento.",
-    "nao_entendi": "Ficou meio grudento de entender. Dá pra contar essa de novo com menos cobertura?",
-    "estudos_trabalho": "Essa planilha com três fontes diferentes me deu vontade de desinfetar a tela.",
-    "relacionamentos": "A conversa toda melada de indireta. Nossa, nem um guardanapo veio junto.",
-    "decisoes_mudancas": "Adoro uma opção que vem com acabamento decente. Essa escolha vai ter que passar no meu provador.",
-    "cotidiano": "Tô analisando os detalhes. Já tem um cantinho desse roteiro pedindo um paninho."
+    "nao_entendi": "Pera, faltou o ingrediente principal dessa história. O que aconteceu?",
+    "estudos_trabalho": "Estudo e trabalho já dão trabalho suficiente. Precisavam mesmo servir esse caos como acompanhamento?",
+    "relacionamentos": "Convivência humana: às vezes um prato cheio de climão, sem nem um guardanapo.",
+    "decisoes_mudancas": "Escolhas, escolhas... meu selo de bom gosto ainda está em análise.",
+    "cotidiano": "O cotidiano tem um talento especial para servir situações que ninguém pediu."
   },
   "por_cenario": {
-    "prova": "Folha de prova xerocada torta com letra microscópica. Que falta de carinho com a minha retina.",
-    "apresentacao": "Se aparecer uma fonte decorativa num slide cheio de texto, meu olho vai pedir licença pra sair.",
-    "sobrecarga": "A lista de tarefas grudou uma na outra. Isso tá com aparência de macarrão frio.",
-    "entrevista": "Entrevista por vídeo com luz fluorescente. A câmera nunca soube valorizar ninguém.",
-    "conflito": "Que climão pegajoso. Dá vontade de pegar pela pontinha e tirar do ambiente.",
-    "limites": "A insistência tem textura de etiqueta que fica grudada na roupa. Só de pensar eu arrepio.",
-    "conexao": "O “vamos marcar” que nunca vira nada já passou do prazo de validade. Eu vi o rótulo.",
-    "conversa": "Se esse assunto ganhar mais uma camada de indireta, eu vou chamar de lasanha.",
-    "curso": "Se a nova grade de matérias vier com PDF legível já começa me conquistando pelo acabamento.",
-    "cidade": "Qual é a situação daquela esponja que mora na pia da casa nova? Só perguntando.",
-    "oportunidade": "Uma proposta toda envernizada. Quero ver se a parte de baixo tá caprichada também.",
-    "incerteza": "Eu olhando as duas opções igual olhei um iogurte que tinha data e aparência discordando.",
-    "jogo_vitoria": "Vitória elegante! Alguém limpa a marca de dedo da tela antes de tirar o print, por favor.",
-    "jogo_derrota": "Esse “game over” piscando já é cafona. Com o controle suado na mão, virou uma experiência tátil.",
-    "role": "Eu gosto de rolê. Só queria entender por que um chão de festa sempre tem aquele barulhinho de chiclete.",
-    "comida": "Serviço de inspeção da primeira mordida atuando. A textura já colocou um pé na sala de interrogatório.",
-    "imprevisto": "O dia fez um barulhinho de meia molhada quando esse imprevisto entrou.",
-    "conquista": "Muito chique. Uma conquista com acabamento digno de ficar na prateleira da frente!",
-    "susto": "O grito saiu num tom horroroso. Eu mesma tomei susto com a qualidade do áudio."
+    "prova": "Prova? A combinação de nervosismo com enunciado confuso é de um gosto acadêmico duvidoso.",
+    "apresentacao": "Apresentação já dá frio na barriga. Se ainda tiver slide com letra microscópica, meu olho pede demissão.",
+    "sobrecarga": "Tanta tarefa junta parece macarrão frio grudado. Quem montou esse cardápio de prazos?",
+    "entrevista": "Entrevista de emprego: aquele clima de avaliação com sabor de silêncio constrangedor. Que combinação!",
+    "conflito": "Uma briga transforma qualquer conversa em um climão pegajoso. Credo, que roteiro desagradável.",
+    "limites": "Insistir depois de ouvir um não? Que falta de elegância. Respeito não devia ser item opcional.",
+    "conexao": "Fazer novas amizades não devia parecer uma seleção para entrar num clube exclusivo. Que protocolo cafona.",
+    "conversa": "Conversa delicada já exige cuidado. Se vier com indiretas de brinde, dispenso a cobertura.",
+    "curso": "Mudar de curso merece mais que uma decisão embrulhada em propaganda bonita. Que embalagem suspeita!",
+    "cidade": "Mudança de cidade: caixas por todo lado e uma decoração provisória. Meu senso de organização já está arrepiado.",
+    "oportunidade": "Propostas de mudança com embalagem brilhante? Meu radar de letra miúda acabou de ligar.",
+    "incerteza": "Escolher sem certeza é igual pegar um iogurte sem rótulo. Que experiência de gosto duvidoso.",
+    "jogo_vitoria": "Vitória no jogo com estilo! Essa merece print sem uma única marca de dedo na tela.",
+    "jogo_derrota": "Derrota no jogo? Esse gosto amargo de game over merecia vir com aviso na embalagem.",
+    "role": "Rolê com a galera devia vir sem aquele tempero de desencontro e confusão. Que produção duvidosa!",
+    "comida": "Comida é assunto sério! Meu comitê de sabor, textura e apresentação já está de prontidão.",
+    "imprevisto": "Esse imprevisto tem a elegância de uma meia molhada. Ninguém merece esse acabamento no dia.",
+    "conquista": "Uma conquista dessas? Finalmente algo com acabamento digno da prateleira da frente!",
+    "susto": "Que susto! Até o meu grito saiu desafinado. Uma produção sonora de gosto questionável."
   },
   "sinais_por_cenario": {
     "prova": [
-      "a pilha da revisão de prova me dá desânimo"
+      "a pilha da revisão de prova me dá desânimo",
+      "revisando matéria para o exame",
+      "semana de avaliações da faculdade"
     ],
     "apresentacao": [
-      "dá arrepio imaginar a plateia em silêncio"
+      "dá arrepio imaginar a plateia em silêncio",
+      "vou expor meu trabalho para a turma",
+      "preciso discursar no seminário"
     ],
     "sobrecarga": [
-      "que horror esse acúmulo de tarefas"
+      "que horror esse acúmulo de tarefas",
+      "agenda lotada de entregas",
+      "atividades acumuladas sem folga"
     ],
     "entrevista": [
-      "fiquei com pé atrás com as condições da vaga"
+      "fiquei com pé atrás com as condições da vaga",
+      "recrutamento para uma vaga",
+      "fui chamado para conversar com o recrutador"
     ],
     "conflito": [
-      "o jeito que falaram comigo na briga foi desagradável"
+      "o jeito que falaram comigo na briga foi desagradável",
+      "desavença entre amigos",
+      "desentendimento com um familiar"
     ],
     "limites": [
-      "acho desagradável quando insistem depois do meu não"
+      "acho desagradável quando insistem depois do meu não",
+      "não respeitaram minha recusa",
+      "continuaram pressionando mesmo após eu recusar"
     ],
     "conexao": [
-      "acho desconfortável tentar entrar nesse grupo"
+      "acho desconfortável tentar entrar nesse grupo",
+      "tentando construir novas amizades",
+      "quero conhecer gente na turma"
     ],
     "conversa": [
-      "só de pensar nessa conversa embrulha o estômago"
+      "só de pensar nessa conversa embrulha o estômago",
+      "preciso esclarecer um assunto pessoal",
+      "quero me desculpar numa conversa"
     ],
     "curso": [
-      "perdi o interesse nas aulas do meu curso"
+      "perdi o interesse nas aulas do meu curso",
+      "penso em outra graduação",
+      "considero trocar minha formação"
     ],
     "cidade": [
-      "estou com pé atrás com as condições da nova moradia"
+      "estou com pé atrás com as condições da nova moradia",
+      "vou morar em outro município",
+      "estou organizando a mudança de residência"
     ],
     "oportunidade": [
-      "a oferta parece boa mas tem condição estranha"
+      "a oferta parece boa mas tem condição estranha",
+      "recebi propostas diferentes",
+      "comparando ofertas de mudança"
     ],
     "incerteza": [
-      "acho desagradável escolher sem ter informação"
+      "acho desagradável escolher sem ter informação",
+      "não tenho certeza da decisão",
+      "receio de uma escolha equivocada"
     ],
     "jogo_vitoria": [
       "acertei a jogada da vitória",
-      "ganhei minha primeira partida"
+      "ganhei minha primeira partida",
+      "conquistei a vitória no multiplayer",
+      "terminei a disputa em primeiro lugar"
     ],
     "jogo_derrota": [
       "me eliminaram da partida",
-      "perdi na última fase"
+      "perdi na última fase",
+      "fiquei fora da disputa no videogame",
+      "meu time perdeu o confronto virtual"
     ],
     "role": [
       "marcar um rolê com amigos",
-      "desmarcaram de sair com a galera"
+      "desmarcaram de sair com a galera",
+      "combinamos um passeio em grupo",
+      "encontro da turma fora de casa"
     ],
     "comida": [
       "pedi comida e veio errado",
-      "primeira mordida no lanche"
+      "primeira mordida no lanche",
+      "experimentei um prato diferente",
+      "chegou meu pedido do restaurante"
     ],
     "imprevisto": [
       "perrengue no caminho",
-      "esqueci a chave em casa"
+      "esqueci a chave em casa",
+      "aconteceu um contratempo na rua",
+      "um acidente bobo bagunçou meus planos"
     ],
     "conquista": [
       "consegui completar uma meta",
-      "aprendi finalmente"
+      "aprendi finalmente",
+      "dominei uma habilidade nova",
+      "finalizei um objetivo pessoal"
     ],
     "susto": [
       "pulei de susto",
-      "barulho inesperado"
+      "barulho inesperado",
+      "um ruído repentino me assustou",
+      "me assustei com um som inesperado"
     ]
   },
   "por_continuacao": {
-    "estudos_trabalho": "Surgiu mais uma aba e ela veio com fundo amarelo fluorescente. Absurdo cromático.",
-    "relacionamentos": "A indireta veio de novo? Tá com textura de resto requentado.",
-    "decisoes_mudancas": "Essa opção também vai pro provador. Quero ver se fica bonita andando.",
-    "cotidiano": "Segunda camada de roteiro e ninguém trocou o guardanapo. Eu vou reparar, sim."
+    "estudos_trabalho": "E ainda tem mais detalhes desse caos acadêmico ou profissional? Meu selo de qualidade continua suspenso.",
+    "relacionamentos": "Mais uma camada desse climão? Espero que pelo menos a conversa venha com respeito, sem cobertura de indiretas.",
+    "decisoes_mudancas": "E os detalhes dessa escolha? Meu controle de qualidade ainda está examinando a embalagem.",
+    "cotidiano": "E tem mais dessa história? Meu radar de bom gosto continua ligado; quero saber o próximo detalhe."
   }
 }
